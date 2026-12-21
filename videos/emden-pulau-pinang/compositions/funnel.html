@@ -1,0 +1,50 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:Poppins,sans-serif}
+.bg{position:absolute;inset:0}
+.abs{position:absolute}
+.row{position:absolute;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.label{background:#2B2522;color:#F6EBD3;font-weight:700;font-size:36px;line-height:1.15;padding:12px 26px;border-radius:8px;box-shadow:0 6px 0 rgba(0,0,0,.18);white-space:nowrap}
+.label.light{background:#F6EBD3;color:#2B2522}
+.title{font-family:'Archivo Black',sans-serif;font-size:104px;line-height:1;color:#F6EBD3;text-align:center;text-shadow:0 8px 0 #2B2522;white-space:nowrap}
+.title.gold{color:#F2B544}
+.title.big{font-size:150px}
+.title.ink{color:#2B2522;text-shadow:0 7px 0 rgba(255,248,232,.85)}
+.title.redink{color:#B8412E;text-shadow:0 7px 0 #2B2522}
+.stamp{font-family:'Archivo Black',sans-serif;font-size:76px;line-height:1;color:#F6EBD3;background:#B8412E;padding:14px 34px;border:6px solid #F6EBD3;box-shadow:0 0 0 6px #B8412E,0 14px 0 rgba(0,0,0,.25);border-radius:10px;white-space:nowrap}
+.stamp.gold{background:#F2B544;color:#2B2522;box-shadow:0 0 0 6px #F2B544,0 14px 0 rgba(0,0,0,.25);border-color:#2B2522}
+.tag{background:#F6EBD3;color:#2B2522;font-family:'Archivo Black',sans-serif;font-size:40px;padding:8px 20px;border-radius:8px;border:4px solid #2B2522;white-space:nowrap}
+</style>
+  <div id="root" data-composition-id="funnel" data-width="1080" data-height="1920">
+
+    <div class="bg" style="background:#F4CFA6"></div><svg class="abs" style="left:-660px;top:-1040px;width:2400px;height:4000px" viewBox="-660 -1040 2400 4000" data-layout-ignore><g class="rays"><path d="M540,960 L2940,960 L2880,1494 Z M540,960 L2702,2001 L2416,2456 Z M540,960 L2036,2836 L1581,3122 Z M540,960 L1074,3300 L540,3360 Z M540,960 L6,3300 L-501,3122 Z M540,960 L-956,2836 L-1336,2456 Z M540,960 L-1622,2001 L-1800,1494 Z M540,960 L-1860,960 L-1800,426 Z M540,960 L-1622,-81 L-1336,-536 Z M540,960 L-956,-916 L-501,-1202 Z M540,960 L6,-1380 L540,-1440 Z M540,960 L1074,-1380 L1581,-1202 Z M540,960 L2036,-916 L2416,-536 Z M540,960 L2702,-81 L2880,426 Z" fill="#EDB68A" opacity="0.55"/></g></svg>
+    <div class="abs" style="left:100px;top:780px"><svg id="f-fun0" width="140" height="560" viewBox="0 0 140 560" style="overflow:visible"><rect x="0" y="20" width="140" height="520" rx="8" fill="#4A423E"/><rect x="0" y="20" width="140" height="44" fill="#2B2522"/><rect x="0" y="230" width="140" height="22" fill="#E9DCC0" opacity=".35"/></svg></div><div class="abs" style="left:330px;top:780px"><svg id="f-fun1" width="140" height="560" viewBox="0 0 140 560" style="overflow:visible"><rect x="0" y="20" width="140" height="520" rx="8" fill="#4A423E"/><rect x="0" y="20" width="140" height="44" fill="#2B2522"/><rect x="0" y="230" width="140" height="22" fill="#E9DCC0" opacity=".35"/></svg></div><div class="abs" style="left:560px;top:780px"><svg id="f-fun2" width="140" height="560" viewBox="0 0 140 560" style="overflow:visible"><rect x="0" y="20" width="140" height="520" rx="8" fill="#4A423E"/><rect x="0" y="20" width="140" height="44" fill="#2B2522"/><rect x="0" y="230" width="140" height="22" fill="#E9DCC0" opacity=".35"/></svg></div><div class="abs" style="left:790px;top:780px"><svg id="f-fun3" width="140" height="560" viewBox="0 0 140 560" style="overflow:visible"><rect x="0" y="20" width="140" height="520" rx="8" fill="#8C7B66"/><rect x="0" y="20" width="140" height="44" fill="#2B2522"/><rect x="0" y="230" width="140" height="22" fill="#E9DCC0" opacity=".35"/><g id="f-stitch" opacity="0"><path d="M10,80 H130 M10,200 H130 M10,320 H130 M10,440 H130" stroke="#7A6A55" stroke-width="5" stroke-dasharray="14 10"/><path d="M70,30 V500" stroke="#7A6A55" stroke-width="5" stroke-dasharray="14 10"/></g></svg></div>
+    <div class="bg" style="top:1300px;background:#5A4F49"></div>
+    <div class="abs" style="top:1300px;left:0;width:1080px;height:26px;background:#2B2522"></div>
+    <div class="abs" style="left:740px;top:740px"><svg width="240" height="660" viewBox="0 0 240 660"><ellipse id="f-ring" cx="120" cy="330" rx="112" ry="318" fill="none" stroke="#B8412E" stroke-width="10" stroke-dasharray="12 14" pathLength="100" style="stroke-dasharray:100 120;stroke-dashoffset:110"/></svg></div>
+    <div class="row" style="top:330px"><div id="f-l1" class="label" >Tapi cerobong keempat itu...</div></div>
+    <div class="row" style="top:450px"><div id="f-palsu" class="stamp" style="font-size:120px">PALSU!</div></div>
+
+  </div>
+  <script>
+    const S = 13.65;
+    const T = (t) => Math.max(0, +(t - S).toFixed(3));
+    const tl = gsap.timeline({ paused: true });
+    const pop = (sel, t, extra = {}) => tl.fromTo(sel, { autoAlpha: 0, scale: 0.6, y: 20 }, Object.assign({ autoAlpha: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(2.2)" }, extra), T(t));
+    const out = (sel, t, d = 0.25) => tl.to(sel, { autoAlpha: 0, y: -16, duration: d, ease: "power2.in" }, T(t));
+    const stamp = (sel, t, rot = -8) => tl.fromTo(sel, { autoAlpha: 0, scale: 2.2, rotation: rot - 6 }, { autoAlpha: 1, scale: 1, rotation: rot, duration: 0.28, ease: "power4.in" }, T(t));
+    const count = (sel, t, to, d, suffix = "") => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v) + suffix; } }, T(t)); };
+
+    tl.fromTo(".rays", { rotation: 0, transformOrigin: "1200px 2000px" }, { rotation: 10, duration: 3.4, ease: "none" }, 0);
+    tl.fromTo(["#f-fun0", "#f-fun1", "#f-fun2", "#f-fun3"], { y: 220, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.08, ease: "back.out(1.6)" }, 0);
+    pop("#f-l1", 13.7);
+    tl.to("#f-ring", { strokeDashoffset: 0, autoRound: false, duration: 0.6, ease: "power2.out" }, T(14.74));
+    tl.to(["#f-fun0", "#f-fun1", "#f-fun2"], { opacity: 0.45, duration: 0.4 }, T(14.9));
+    tl.to("#f-stitch", { opacity: 1, duration: 0.25 }, T(16.2));
+    stamp("#f-palsu", 16.05, -7);
+    tl.fromTo("#f-fun3", { rotation: 0, transformOrigin: "50% 100%" }, { rotation: 7, duration: 0.12, ease: "power1.inOut", yoyo: true, repeat: 3 }, T(16.4));
+    tl.to("#f-fun3", { rotation: -9, y: 20, duration: 0.3, ease: "power2.in" }, T(16.62));
+
+    window.__timelines["funnel"] = tl;
+  </script>
+</template>

@@ -1,0 +1,15 @@
+<template>
+  <style>#root{position:absolute;inset:0;pointer-events:none}</style>
+  <div id="root" data-composition-id="paper" data-width="1080" data-height="1920" data-layout-ignore>
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;mix-blend-mode:multiply;opacity:.22">
+      <filter id="pp-n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .30  0 0 0 .9 0"/></filter>
+      <rect width="1080" height="1920" filter="url(#pp-n)"/>
+    </svg>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(40,25,15,.38) 100%)"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set({}, {}, 60.4);
+    window.__timelines["paper"] = tl;
+  </script>
+</template>
