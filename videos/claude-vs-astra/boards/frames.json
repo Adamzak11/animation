@@ -1,16 +1,114 @@
 [
-{"title":"Cangkuk","time":"0.0–2.3","vo":"Sebelas Disember. OpenAI lancarkan...","screen":"Kalendar 11 Disember; dua robot peninju berdepan, cop VS","sound":"Gong tinju, muzik mula tegang","still":"frame-00-at-0.3s.png"},
-{"title":"Astra masuk","time":"2.3–3.7","vo":"...GPT Astra...","screen":"Robot Astra naik ke pentas","sound":"Langkah robot, hentak","still":"frame-01-at-3.4s.png"},
-{"title":"Nama model","time":"3.7–5.2","vo":"...enam point tiga.","screen":"GPT ASTRA 6.3","sound":"Pop","still":"frame-02-at-4.6s.png"},
-{"title":"Paling hebat OpenAI","time":"5.2–6.8","vo":"Model paling hebat mereka.","screen":"Cop PALING HEBAT OPENAI","sound":"Cop, kertas koyak","still":"frame-03-at-6.1s.png"},
-{"title":"10 hari kemudian","time":"6.8–8.4","vo":"Sepuluh hari kemudian...","screen":"Kalendar berputar 11 ke 21","sound":"Helaian kertas diselak","still":"frame-04-at-7.6s.png"},
-{"title":"Claude muncul","time":"8.4–10.6","vo":"Claude Opus lima point enam muncul.","screen":"Robot Claude jatuh dari atas; cop PENCABAR BARU","sound":"Hentakan berat, cop","still":"frame-05-at-9.9s.png"},
-{"title":"Astra: 61","time":"10.6–14.2","vo":"Dalam indeks kecerdasan bebas, Astra dapat enam puluh satu.","screen":"Podium Astra naik, angka mengira ke 61","sound":"Kaunter berdetik","still":"frame-06-at-13.6s.png"},
-{"title":"Claude: 65","time":"14.2–16.0","vo":"Claude? Enam puluh lima!","screen":"Podium Claude naik lebih tinggi, mahkota jatuh ke kepala","sound":"Sorakan penonton, ding","still":"frame-07-at-15.4s.png"},
-{"title":"Ujian koding","time":"16.0–18.2","vo":"Ujian koding pun, Claude di depan.","screen":"Tetingkap kod; bar 73.2% lawan 66.2%","sound":"Papan kekunci ditaip","still":"frame-08-at-17.4s.png"},
-{"title":"Syiling kos","time":"18.2–20.3","vo":"Dan untuk markah setara Astra...","screen":"Syiling Astra bertimbun","sound":"Syiling jatuh","still":"frame-09-at-19.6s.png"},
-{"title":"1/3 kos","time":"20.3–21.8","vo":"...kosnya cuma satu pertiga.","screen":"9 syiling lawan 3 syiling; 1/3 KOS SAJA","sound":"Mesin tunai","still":"frame-10-at-21.2s.png"},
-{"title":"Pusingan","time":"21.8–23.6","vo":"Tapi yang ramai tak tahu...","screen":"Latar kuning, dua tabung uji kosong","sound":"Muzik berhenti sekejap","still":"frame-11-at-22.9s.png"},
-{"title":"Astra menang sains","time":"23.6–26.5","vo":"...dalam ujian sains bebas, Astra masih menang.","screen":"Tabung terisi 82.9% lawan 77.6%; cop ASTRA MENANG","sound":"Cecair berbuih, cop","still":"frame-12-at-25.7s.png"},
-{"title":"Follow","time":"26.5–30.0","vo":"Follow untuk lebih banyak kisah AI yang ramai tak tahu.","screen":"Butang Follow diklik, KISAH AI, sticker anda","sound":"Klik, muzik penutup","still":"frame-13-at-29s.png"}
+ {
+  "title": "Cangkuk",
+  "time": "0.0–2.3",
+  "vo": "Sebelas Disember. OpenAI lancarkan...",
+  "screen": "Kalendar 11 Disember; dua robot peninju berdepan, cop VS",
+  "sound": "Gong tinju, muzik mula tegang",
+  "still": "frame-00-at-0.3s.png"
+ },
+ {
+  "title": "Astra masuk",
+  "time": "2.3–3.7",
+  "vo": "...GPT Astra...",
+  "screen": "Robot Astra naik ke pentas",
+  "sound": "Langkah robot, hentak",
+  "still": "frame-01-at-3.4s.png"
+ },
+ {
+  "title": "Nama model",
+  "time": "3.7–5.2",
+  "vo": "...enam point tiga.",
+  "screen": "GPT ASTRA 6.3",
+  "sound": "Pop",
+  "still": "frame-02-at-4.6s.png"
+ },
+ {
+  "title": "Paling hebat OpenAI",
+  "time": "5.2–6.8",
+  "vo": "Model paling hebat mereka.",
+  "screen": "Cop PALING HEBAT OPENAI",
+  "sound": "Cop, kertas koyak",
+  "still": "frame-03-at-6.1s.png"
+ },
+ {
+  "title": "10 hari kemudian",
+  "time": "6.8–8.4",
+  "vo": "Sepuluh hari kemudian...",
+  "screen": "Kalendar berputar 11 ke 21",
+  "sound": "Helaian kertas diselak",
+  "still": "frame-04-at-7.6s.png"
+ },
+ {
+  "title": "Claude muncul",
+  "time": "8.4–10.6",
+  "vo": "Claude Opus lima point enam muncul.",
+  "screen": "Robot Claude jatuh dari atas; cop PENCABAR BARU",
+  "sound": "Hentakan berat, cop",
+  "still": "frame-05-at-9.9s.png"
+ },
+ {
+  "title": "Astra: 61",
+  "time": "10.6–14.2",
+  "vo": "Dalam indeks kecerdasan bebas, Astra dapat enam puluh satu.",
+  "screen": "Podium Astra naik, angka mengira ke 61",
+  "sound": "Kaunter berdetik",
+  "still": "frame-06-at-13.6s.png"
+ },
+ {
+  "title": "Claude: 65",
+  "time": "14.2–16.0",
+  "vo": "Claude? Enam puluh lima!",
+  "screen": "Podium Claude naik lebih tinggi, mahkota jatuh ke kepala",
+  "sound": "Sorakan penonton, ding",
+  "still": "frame-07-at-15.4s.png"
+ },
+ {
+  "title": "Ujian koding",
+  "time": "16.0–18.2",
+  "vo": "Ujian koding pun, Claude di depan.",
+  "screen": "Tetingkap kod; bar 73.2% lawan 66.2%",
+  "sound": "Papan kekunci ditaip",
+  "still": "frame-08-at-17.4s.png"
+ },
+ {
+  "title": "Syiling kos",
+  "time": "18.2–20.3",
+  "vo": "Dan untuk markah setara Astra...",
+  "screen": "Syiling Astra bertimbun",
+  "sound": "Syiling jatuh",
+  "still": "frame-09-at-19.6s.png"
+ },
+ {
+  "title": "1/3 kos",
+  "time": "20.3–21.8",
+  "vo": "...kosnya cuma satu pertiga.",
+  "screen": "9 syiling lawan 3 syiling; 1/3 KOS SAJA",
+  "sound": "Mesin tunai",
+  "still": "frame-10-at-21.2s.png"
+ },
+ {
+  "title": "Pusingan",
+  "time": "21.8–23.6",
+  "vo": "Tapi yang ramai tak tahu...",
+  "screen": "Latar kuning, dua tabung uji kosong",
+  "sound": "Muzik berhenti sekejap",
+  "still": "frame-11-at-22.9s.png"
+ },
+ {
+  "title": "Astra menang sains",
+  "time": "23.6–26.5",
+  "vo": "...dalam ujian sains bebas, Astra masih menang.",
+  "screen": "Tabung terisi 82.9% lawan 77.6%; baris jadual Anthropic 79.3% lawan 78.9%; cop ASTRA MENANG",
+  "sound": "Cecair berbuih, cop",
+  "still": "frame-12-at-25.7s.png"
+ },
+ {
+  "title": "Follow",
+  "time": "26.5–30.0",
+  "vo": "Follow untuk lebih banyak kisah AI yang ramai tak tahu.",
+  "screen": "Butang Follow diklik, KISAH AI, sticker anda",
+  "sound": "Klik, muzik penutup",
+  "still": "frame-13-at-29s.png"
+ }
 ]

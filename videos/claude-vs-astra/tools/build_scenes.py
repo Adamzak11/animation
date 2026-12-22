@@ -209,15 +209,16 @@ body = f"""
 {row("n-l0", 560, "Tapi yang ramai<br>tak tahu...", "title ink", 'style="font-size:88px;line-height:1.1"')}
 {row("n-t", 330, "UJIAN SAINS", "title ink", 'style="font-size:86px"')}
 {row("n-src", 450, "Terminal-Bench-Science · Artificial Analysis", "label", SRC)}
+{row("n-an", 514, "Jadual Anthropic: Claude 79.3%, Astra 78.9%", "label light", 'style="font-size:28px;padding:8px 18px"')}
     <div class="abs" style="left:330px;top:790px;width:200px;display:flex;justify-content:center"><div id="n-na" class="tag" style="font-size:44px">82.9%</div></div>
     <div class="abs" style="left:570px;top:790px;width:200px;display:flex;justify-content:center"><div id="n-nc" class="tag" style="font-size:44px">77.6%</div></div>
-    <div class="row" style="top:580px"><div id="n-st" class="stamp" style="font-size:84px">ASTRA MENANG</div></div>
+    <div class="row" style="top:614px"><div id="n-st" class="stamp" style="font-size:84px">ASTRA MENANG</div></div>
 """
 script = f"""
     {RAYS.format(r=10, d=D)}
     pop("#n-l0", 21.9); out("#n-l0", 23.55, 0.15);
     tl.fromTo(["#n-ra", "#n-rc"], {{ y: 0 }}, {{ y: -14, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 3 }}, T(21.95));
-    pop("#n-t", 23.7); pop("#n-src", 23.95);
+    pop("#n-t", 23.65); pop("#n-src", 23.75); pop("#n-an", 23.9);
     tl.fromTo("#n-a", {{ y: 480 }}, {{ y: 0, duration: 1.3, ease: "power2.out" }}, T(23.9));
     tl.fromTo("#n-c", {{ y: 480 }}, {{ y: 0, duration: 1.3, ease: "power2.out" }}, T(23.9));
     pop("#n-na", 24.75); pop("#n-nc", 24.9);
