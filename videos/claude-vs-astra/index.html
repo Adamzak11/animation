@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Claude Opus 5.6 vs GPT-6.3 Astra</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #2b2522; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.0" data-width="1080" data-height="1920">
+      <div id="astra" class="clip" data-composition-id="astra" data-composition-src="compositions/astra.html" data-start="0" data-duration="6.75" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="claude" class="clip" data-composition-id="claude" data-composition-src="compositions/claude.html" data-start="6.75" data-duration="3.85" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="indeks" class="clip" data-composition-id="indeks" data-composition-src="compositions/indeks.html" data-start="10.6" data-duration="5.35" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="koding" class="clip" data-composition-id="koding" data-composition-src="compositions/koding.html" data-start="15.95" data-duration="2.2" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="kos" class="clip" data-composition-id="kos" data-composition-src="compositions/kos.html" data-start="18.15" data-duration="3.65" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="sains" class="clip" data-composition-id="sains" data-composition-src="compositions/sains.html" data-start="21.8" data-duration="4.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="cta" class="clip" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="26.5" data-duration="3.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="wipes" class="clip" data-composition-id="wipes" data-composition-src="compositions/wipes.html" data-start="0" data-duration="30.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:20"></div>
+      <div id="paper" class="clip" data-composition-id="paper" data-composition-src="compositions/paper.html" data-start="0" data-duration="30.0" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:30"></div>
+      <audio id="vo" class="clip" src="assets/audio/voiceover.mp3" data-start="0" data-duration="29.82" data-track-index="3" data-volume="1"></audio>
+      <audio id="rip0" class="clip" src="assets/audio/sfx_paper_a.mp3" data-start="6.37" data-duration="0.84" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="rip1" class="clip" src="assets/audio/sfx_paper_b.mp3" data-start="10.22" data-duration="0.84" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="rip2" class="clip" src="assets/audio/sfx_paper_a.mp3" data-start="15.57" data-duration="0.84" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="rip3" class="clip" src="assets/audio/sfx_paper_b.mp3" data-start="17.77" data-duration="0.84" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="rip4" class="clip" src="assets/audio/sfx_paper_a.mp3" data-start="21.42" data-duration="0.84" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="rip5" class="clip" src="assets/audio/sfx_paper_b.mp3" data-start="26.12" data-duration="0.84" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="stamp0" class="clip" src="assets/audio/sfx_stamp.mp3" data-start="5.45" data-duration="0.52" data-track-index="5" data-volume="0.7"></audio>
+      <audio id="stamp1" class="clip" src="assets/audio/sfx_stamp.mp3" data-start="9.35" data-duration="0.52" data-track-index="5" data-volume="0.7"></audio>
+      <audio id="stamp2" class="clip" src="assets/audio/sfx_stamp.mp3" data-start="25.25" data-duration="0.52" data-track-index="5" data-volume="0.7"></audio>
+      <audio id="click" class="clip" src="assets/audio/sfx_click.mp3" data-start="27.22" data-duration="0.35" data-media-start="0.17" data-track-index="5" data-volume="0.8"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
