@@ -236,6 +236,19 @@ audio = [dict(id="vo", src=A + "voiceover.mp3", start=0, dur=29.82, track=3, vol
 audio += [dict(id=f"rip{i}", src=A + f"sfx_paper_{'ab'[i % 2]}.mp3", start=round(t - 0.38, 2), dur=0.84, track=6, vol=0.5) for i, t in enumerate(CUTS)]
 audio += [dict(id=f"stamp{i}", src=A + "sfx_stamp.mp3", start=t, dur=0.52, track=5, vol=0.7) for i, t in enumerate([5.45, 9.35, 25.25])]
 audio += [dict(id="click", src=A + "sfx_click.mp3", start=27.22, dur=0.35, track=5, vol=0.8, media_start=0.17)]
+audio += [dict(id=i, src=A + f, start=t, dur=d, track=tr, vol=v) for i, f, t, d, tr, v in [
+    ("bgm", "music.mp3", 0, 30.0, 4, 0.55),
+    ("gong", "sfx_gong.mp3", 0, 1.9, 7, 0.55),           # hook: round one
+    ("land-a", "sfx_land.mp3", 2.8, 1.2, 7, 0.45),       # Astra steps up
+    ("flip", "sfx_flip.mp3", 7.05, 1.05, 7, 0.6),        # calendar 11 -> 21
+    ("land-c", "sfx_land.mp3", 8.6, 1.2, 7, 0.75),       # Claude drops in
+    ("cheer", "sfx_cheer.mp3", 15.6, 1.6, 8, 0.28),      # after "lima", kept under the voice
+    ("type", "sfx_type.mp3", 16.1, 1.7, 7, 0.5),
+    ("coins-a", "sfx_coins.mp3", 18.88, 1.2, 7, 0.6),    # Astra's stack
+    ("coins-c", "sfx_coins.mp3", 20.12, 0.45, 7, 0.6),   # Claude's three coins
+    ("kaching", "sfx_kaching.mp3", 20.47, 1.4, 8, 0.6),  # 1/3
+    ("pour", "sfx_pour.mp3", 23.85, 1.4, 7, 0.55),       # tubes fill
+]]
 k.index("Claude Opus 5.6 vs GPT-6.3 Astra", TOTAL,
         [("astra", 0, 6.75), ("claude", 6.75, 3.85), ("indeks", 10.6, 5.35), ("koding", 15.95, 2.2), ("kos", 18.15, 3.65), ("sains", 21.8, 4.7), ("cta", 26.5, 3.5)], audio)
 print("built")
