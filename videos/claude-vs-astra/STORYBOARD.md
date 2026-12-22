@@ -104,7 +104,7 @@ arc: cangkuk → pencabar → markah → kos → pusingan → follow
 - status: diluluskan
 
 ## Frame 13 — Astra menang sains
-- scene: Tabung terisi 82.9% lawan 77.6%; baris jadual Anthropic 79.3% lawan 78.9%; cop ASTRA MENANG
+- scene: Tabung terisi 82.9% lawan 77.6%; cop ASTRA MENANG
 - duration: 23.6–26.5 s
 - voiceover: “...dalam ujian sains bebas, Astra masih menang.”
 - reads: boards/stills/frame-12-at-25.7s.jpg
