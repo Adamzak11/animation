@@ -28,6 +28,8 @@ for i,(t,db,pan) in enumerate(((9.8,0,-.4),(10.9,-2,.5),(15.4,3,.6),(16.4,1,-.6)
 m=L('assets/audio/muzik.wav')[:N]; t=np.arange(len(m))/sr
 m=m*10**(np.interp(t,[0,13.9,14.6,17.95,18.02,18.7,20,40.6,43.5,46],[0,0,-1,-1,-3,-1,0,0,9,11])/20)[:,None]
 y=out*.8; y[:len(m)]+=m*1.12; y*=np.interp(np.arange(N)/sr,[0,45.2,46],[1,1,0])[:,None]
+# saat 6-8 dipadatkan menjadi 6-7: buang 1 s dalam bahagian senyap, drop jatuh pada 7.0 s
+c0,c1,f=int(6.6*sr),int(7.6*sr),int(.05*sr); q=np.linspace(0,1,f)[:,None]; y=np.concatenate([y[:c0],y[c0:c0+f]*(1-q)+y[c1:c1+f]*q,y[c1+f:]])
 w=wave.open('assets/audio/campuran-mentah.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(y/max(1,np.abs(y).max()/.98),-1,1)*32767).astype('<i2').tobytes()); w.close()
 q=subprocess.run(['ffmpeg','-hide_banner','-y','-i','assets/audio/campuran-mentah.wav','-af','loudnorm=I=-13.5:TP=-1.3:LRA=14:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
 import json; j=json.loads(q[q.rindex('{'):]); print({k:j[k] for k in ('input_i','input_tp','input_lra')})
