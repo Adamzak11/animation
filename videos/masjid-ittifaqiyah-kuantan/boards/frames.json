@@ -1,0 +1,106 @@
+[
+ {
+  "id": "01",
+  "t": "0–3.5 s",
+  "n": "Imbasan bermula",
+  "k": "Rendah di pintu masuk, kamera maju perlahan",
+  "a": "Skrin gelap. Menara dibina dari bawah ke atas dalam garisan biru.",
+  "b": "Dengung rendah + bunyi imbasan"
+ },
+ {
+  "id": "02",
+  "t": "3.5–7 s",
+  "n": "Seluruh kawasan diimbas",
+  "k": "Naik dan undur",
+  "a": "Masjid, rumah dan hutan muncul sebagai peta 3D biru.",
+  "b": "Denyut elektronik makin laju"
+ },
+ {
+  "id": "03",
+  "t": "7–10 s",
+  "n": "Gelombang warna",
+  "k": "Mengelilingi menara",
+  "a": "Gelang cahaya merebak dari menara dan tukar biru kepada warna sebenar.",
+  "b": "Dentuman besar, muzik masuk"
+ },
+ {
+  "id": "04",
+  "t": "10–14 s",
+  "n": "Taman Seri Inderapura",
+  "k": "Terbang laju atas bumbung rumah",
+  "a": "Langit mendung. Gelanggang futsal dan masjid di hadapan.",
+  "b": "Angin + dram",
+  "x": [
+   "KUANTAN, PAHANG",
+   ""
+  ]
+ },
+ {
+  "id": "05",
+  "t": "14–17 s",
+  "n": "Hujan turun",
+  "k": "Menjunam rendah melepasi papan tanda",
+  "a": "Jemaah berpayung, jalan basah, air di lensa.",
+  "b": "Hujan lebat"
+ },
+ {
+  "id": "06",
+  "t": "17–20 s",
+  "n": "Kilat",
+  "k": "Berpusing di selatan masjid",
+  "a": "Kilat menyambar di belakang menara, satu kawasan terang sekejap.",
+  "b": "Guruh tepat pada kilat"
+ },
+ {
+  "id": "07",
+  "t": "20–25 s",
+  "n": "Awan pecah",
+  "k": "Pusingan naik keliling menara",
+  "a": "Hujan berhenti, cahaya petang masuk, bumbung hijau masih basah.",
+  "b": "Muzik reda, piano"
+ },
+ {
+  "id": "08",
+  "t": "25–28 s",
+  "n": "Kubah emas",
+  "k": "Rapat, gerak perlahan",
+  "a": "Kubah dan bulan sabit bertemu matahari.",
+  "b": "String naik"
+ },
+ {
+  "id": "09",
+  "t": "28–33 s",
+  "n": "Senja atas rumah",
+  "k": "Undur atas bumbung",
+  "a": "Matahari rendah. Bumbung dan kereta berkilau, bayang makin panjang.",
+  "b": "Orkestra penuh"
+ },
+ {
+  "id": "10",
+  "t": "33–37 s",
+  "n": "Sungai Belat",
+  "k": "Meluncur rendah atas air",
+  "a": "Selekoh sungai memantulkan langit senja.",
+  "b": "Air + string"
+ },
+ {
+  "id": "11",
+  "t": "37–41 s",
+  "n": "Maghrib",
+  "k": "Rendah di halaman, maju ke dewan",
+  "a": "Lampu masjid menyala. Dalam video, jemaah akan berjalan masuk.",
+  "b": "Muzik senyap, cengkerik"
+ },
+ {
+  "id": "12",
+  "t": "41–45 s",
+  "n": "Penutup",
+  "k": "Undur dan naik, kemudian diam",
+  "a": "Seluruh masjid waktu maghrib, menara bercahaya di depan hutan yang gelap.",
+  "b": "Nota akhir yang panjang",
+  "x": [
+   "MASJID ITTIFAQIYAH",
+   "Taman Seri Inderapura, Kuantan"
+  ]
+ }
+]
