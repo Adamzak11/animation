@@ -3,7 +3,7 @@
 import json, os, urllib.request, concurrent.futures as cf
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
 UA = {'User-Agent': 'texture-fetch/1.0'}
-TEX = 'asphalt_02 gravel_concrete_03 gravel_floor_02 leafy_grass sparse_grass aerial_grass_rock roof_tiles_14 plastered_wall_04 brick_wall_10 concrete_floor_worn_001 palm_tree_bark rusty_metal_sheet'.split()
+TEX = 'asphalt_02 gravel_concrete_03 gravel_floor_02 leafy_grass sparse_grass aerial_grass_rock roof_tiles_14 plastered_wall_04 brick_wall_10 concrete_floor_worn_001 palm_tree_bark rusty_metal_sheet weathered_brown_planks'.split()
 SKY = 'kloofendal_48d_partly_cloudy_puresky overcast_soil_puresky evening_road_01_puresky belfast_sunset_puresky wasteland_clouds_puresky'.split()
 MOD = 'jacaranda_tree island_tree_02 shrub_04 searsia_lucida'.split()
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=100).read()

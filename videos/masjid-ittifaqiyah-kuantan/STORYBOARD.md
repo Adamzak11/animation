@@ -1,4 +1,4 @@
-# Masjid Ittifaqiyah, Kuantan: storyboard versi 3
+# Masjid Ittifaqiyah, Kuantan: storyboard versi 3.1
 
 Video 3D gaya dron FPV, kira-kira 45 saat, 9:16. Dibina dengan Three.js. Rujukan gaya: `reports/threads-syukri-dun-sarawak/`.
 
@@ -26,6 +26,7 @@ Dalam container tanpa GPU, 12 gambar 1080x1920 siap dalam kira-kira 55 saat deng
 - **Cahaya**: langit HDR foto menerangi model, dan matahari ikut kedudukan sebenar dalam langit itu. Bayang sudut dikira awal (`data/ao.png`).
 - **Pokok**: model imbasan sebenar, dibakar jadi papan gambar (`scene/bakar.mjs`).
 - **Hujan**: jalan basah memantulkan menara dan papan tanda.
+- **Pondok kayu** di tepi gelanggang: bumbung zink dua belah, tiang kayu dan pangkin, ikut bingkai dron 32 dan 36 s. Tinggi pangkin dan cerun belakang ialah anggaran.
 - **Papan tanda**: dialih ke hujung pagar selatan dan dikecilkan kepada kira-kira 3.6 m, ikut bingkai dron 30 s dan satelit.
 
 ## Diukur daripada rakaman dron
