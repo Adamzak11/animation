@@ -1,106 +1,118 @@
 [
  {
-  "id": "01",
   "t": "0–3.5 s",
-  "n": "Imbasan bermula",
-  "k": "Rendah di pintu masuk, kamera maju perlahan",
+  "n": "Menara diimbas",
+  "s": "ukur",
+  "k": "Rendah di pintu masuk, maju perlahan",
   "a": "Skrin gelap. Menara dibina dari bawah ke atas dalam garisan biru.",
-  "b": "Dengung rendah + bunyi imbasan"
+  "b": "Dengung rendah + bunyi imbasan",
+  "id": "01"
  },
  {
-  "id": "02",
   "t": "3.5–7 s",
-  "n": "Seluruh kawasan diimbas",
+  "n": "Seluruh masjid diimbas",
+  "s": "ganti",
   "k": "Naik dan undur",
-  "a": "Masjid, rumah dan hutan muncul sebagai peta 3D biru.",
-  "b": "Denyut elektronik makin laju"
+  "a": "Bumbung, khemah dan kereta muncul sebagai peta 3D. Rumah tidak lagi jadi fokus.",
+  "b": "Denyut elektronik makin laju",
+  "id": "02"
  },
  {
-  "id": "03",
   "t": "7–10 s",
   "n": "Gelombang warna",
+  "s": "ukur",
   "k": "Mengelilingi menara",
   "a": "Gelang cahaya merebak dari menara dan tukar biru kepada warna sebenar.",
-  "b": "Dentuman besar, muzik masuk"
+  "b": "Dentuman besar, muzik masuk",
+  "id": "03"
  },
  {
-  "id": "04",
   "t": "10–14 s",
-  "n": "Taman Seri Inderapura",
-  "k": "Terbang laju atas bumbung rumah",
-  "a": "Langit mendung. Gelanggang futsal dan masjid di hadapan.",
+  "n": "Sudut dron anda",
+  "s": "ganti",
+  "k": "Hampir sama sudut dengan rakaman anda",
+  "a": "Bumbung hijau dan kuning, khemah, kanopi dan parkir. Ganti syot atas rumah.",
   "b": "Angin + dram",
   "x": [
    "KUANTAN, PAHANG",
    ""
-  ]
+  ],
+  "id": "04"
  },
  {
-  "id": "05",
   "t": "14–17 s",
-  "n": "Hujan turun",
-  "k": "Menjunam rendah melepasi papan tanda",
-  "a": "Jemaah berpayung, jalan basah, air di lensa.",
-  "b": "Hujan lebat"
+  "n": "Hujan di papan tanda",
+  "s": "ukur",
+  "k": "Menjunam rendah ke pintu masuk",
+  "a": "Papan tanda granit dan menara dalam hujan.",
+  "b": "Hujan lebat",
+  "id": "05"
  },
  {
-  "id": "06",
   "t": "17–20 s",
   "n": "Kilat",
+  "s": "ukur",
   "k": "Berpusing di selatan masjid",
-  "a": "Kilat menyambar di belakang menara, satu kawasan terang sekejap.",
-  "b": "Guruh tepat pada kilat"
+  "a": "Kilat menyambar di belakang menara, bumbung terang sekejap.",
+  "b": "Guruh tepat pada kilat",
+  "id": "06"
  },
  {
-  "id": "07",
   "t": "20–25 s",
   "n": "Awan pecah",
+  "s": "ukur",
   "k": "Pusingan naik keliling menara",
-  "a": "Hujan berhenti, cahaya petang masuk, bumbung hijau masih basah.",
-  "b": "Muzik reda, piano"
+  "a": "Hujan berhenti, cahaya petang masuk.",
+  "b": "Muzik reda, piano",
+  "id": "07"
  },
  {
-  "id": "08",
   "t": "25–28 s",
   "n": "Kubah emas",
+  "s": "ukur",
   "k": "Rapat, gerak perlahan",
-  "a": "Kubah dan bulan sabit bertemu matahari.",
-  "b": "String naik"
+  "a": "Kubah, bulan sabit dan pembesar suara bertemu matahari.",
+  "b": "String naik",
+  "id": "08"
  },
  {
-  "id": "09",
   "t": "28–33 s",
-  "n": "Senja atas rumah",
-  "k": "Undur atas bumbung",
-  "a": "Matahari rendah. Bumbung dan kereta berkilau, bayang makin panjang.",
-  "b": "Orkestra penuh"
+  "n": "Atas perabung",
+  "s": "ganti",
+  "k": "Meluncur rendah atas bumbung ke arah menara",
+  "a": "Bayang menara jatuh atas bumbung. Ganti syot atas rumah.",
+  "b": "Orkestra penuh",
+  "id": "09"
  },
  {
-  "id": "10",
   "t": "33–37 s",
-  "n": "Sungai Belat",
-  "k": "Meluncur rendah atas air",
-  "a": "Selekoh sungai memantulkan langit senja.",
-  "b": "Air + string"
+  "n": "Gelanggang futsal",
+  "s": "ganti",
+  "k": "Rendah dari penjuru gelanggang",
+  "a": "Gelanggang hijau berbingkai kuning, masjid di belakang. Ganti Sungai Belat.",
+  "b": "Angin + string",
+  "id": "10"
  },
  {
-  "id": "11",
   "t": "37–41 s",
-  "n": "Maghrib",
-  "k": "Rendah di halaman, maju ke dewan",
-  "a": "Lampu masjid menyala. Dalam video, jemaah akan berjalan masuk.",
-  "b": "Muzik senyap, cengkerik"
+  "n": "Menara dan khemah",
+  "s": "ganti",
+  "k": "Rendah di halaman, maju ke menara",
+  "a": "Pintu menara dan khemah putih waktu senja. Ganti lampu malam yang saya reka.",
+  "b": "Muzik makin senyap",
+  "id": "11"
  },
  {
-  "id": "12",
   "t": "41–45 s",
   "n": "Penutup",
+  "s": "ganti",
   "k": "Undur dan naik, kemudian diam",
-  "a": "Seluruh masjid waktu maghrib, menara bercahaya di depan hutan yang gelap.",
+  "a": "Matahari terbenam di atas hutan seberang lebuh raya.",
   "b": "Nota akhir yang panjang",
   "x": [
    "MASJID ITTIFAQIYAH",
    "Taman Seri Inderapura, Kuantan"
-  ]
+  ],
+  "id": "12"
  }
 ]

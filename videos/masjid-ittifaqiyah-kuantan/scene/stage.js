@@ -27,8 +27,8 @@ const sunL = new THREE.DirectionalLight('#fff', 3); sunL.castShadow = true; sunL
 const hemi = new THREE.HemisphereLight('#fff', '#444', 1); scene.add(hemi);
 const flash = new THREE.PointLight('#bcd0ff', 0, 900, 1.2); scene.add(flash);
 const warm = [[-31, -27, 5], [-20, -14, 3], [4, -12, 3.5], [-44, -24, 4], [-24, 6, 4]].map(p => { const l = new THREE.PointLight('#ffb35c', 0, 60, 1.6); l.position.set(p[0], p[2], -p[1]); scene.add(l); return l; });
-const upl = [0, 1, 2, 3].map(i => { const l = new THREE.SpotLight('#cfe0ff', 0, 45, .5, .8, 1); const a = i * Math.PI / 2 - .38; l.position.set(MIN.x + Math.sin(a) * 9, .4, -MIN.n + Math.cos(a) * 9); l.target.position.set(MIN.x, 13, -MIN.n); scene.add(l, l.target); return l; });
-const world = build(scene, await (await fetch('/data/osm-roads.json')).json());
+const upl = [0, 1, 2, 3].map(i => { const l = new THREE.SpotLight('#cfe0ff', 0, 45, .5, .8, 1); const a = i * Math.PI / 2 - .38; l.position.set(MIN.x + Math.sin(a) * 8, .4, -MIN.n + Math.cos(a) * 8); l.target.position.set(MIN.x, 11, -MIN.n); scene.add(l, l.target); return l; });
+const J = async f => (await fetch(f)).json(), world = build(scene, await J('/data/osm-roads.json'), await J('/data/ukur.json'));
 const pm = new THREE.PMREMGenerator(R);
 const comp = new EffectComposer(R, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 })); comp.addPass(new RenderPass(scene, cam));
 const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .4, .7, .9); comp.addPass(bloom); comp.addPass(new OutputPass());
@@ -50,13 +50,14 @@ const MOOD = {
 let bolt; const rs = (s => () => ((s = s * 16807 % 2147483647) - 1) / 2147483646)(99);
 function mkBolt(x, n, h) { const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: new THREE.Color(9, 10, 14), fog: false }); const seg = (a, b, r) => { const d = b.clone().sub(a), q = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 5), m); q.position.copy(a).add(b).multiplyScalar(.5); q.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); g.add(q); }; const run = (p, k, r, dx) => { let a = p.clone(); for (let i = 0; i < k; i++) { const b = a.clone().add(new THREE.Vector3((rs() - .5) * 22 + dx, -h / 17 * (.7 + rs() * .6), (rs() - .5) * 14)); seg(a, b, r); if (r > .5 && rs() > .72) run(b, 4 + rs() * 4 | 0, r * .4, (rs() - .5) * 22); a = b; if (a.y < 0) break; } }; run(new THREE.Vector3(x, h, -n), 22, .75, 0); return g; }
 window.shot = s => {
-  const m = MOOD[s.mood], C = (u, c) => u.value.set(c); C(skyU.top, m.top); C(skyU.hor, m.hor); C(skyU.cl, m.cl); C(skyU.cd, m.cd); C(skyU.sunC, m.sun); skyU.cover.value = m.cover; skyU.t.value = s.seed || 0; skyU.sun.value.copy(sunAt(m.az, m.el));
+  if (s.p) { const [e, n, z, y, t, r] = s.p; s = { ...s, cam: [e, n, z], look: [e + Math.sin(y) * Math.cos(t) * 50, n + Math.cos(y) * Math.cos(t) * 50, z + Math.sin(t) * 50], roll: -r * 57.29578, fov: 2 * Math.atan(360 / s.f) * 57.29578 }; }
+  const m = { ...MOOD[s.mood], ...(s.set || {}) }, C = (u, c) => u.value.set(c); C(skyU.top, m.top); C(skyU.hor, m.hor); C(skyU.cl, m.cl); C(skyU.cd, m.cd); C(skyU.sunC, m.sun); skyU.cover.value = m.cover; skyU.t.value = s.seed || 0; skyU.sun.value.copy(sunAt(m.az, m.el));
   scene.fog = new THREE.FogExp2(m.fog[0], m.fog[1]); R.toneMappingExposure = m.ex * (s.ex || 1);
   U.wave.value = s.wave ?? 1e5; U.scanH.value = s.scanH ?? 1e4;
   const c = s.at || [-20, -5]; sunL.target.position.set(c[0], 0, -c[1]); sunL.position.copy(sunL.target.position).addScaledVector(sunAt(m.az, Math.max(m.el, 5)), 420); sunL.intensity = m.sl; sunL.color.set(m.slc || '#000'); hemi.intensity = m.hm; hemi.color.set(m.hs || '#123'); hemi.groundColor.set(m.hg || '#000');
   const rt = pm.fromScene(new THREE.Scene().add(sky.clone())); scene.environment = rt.texture; scene.environmentIntensity = m.env;
   const lit = m.lit || 0; glass.emissiveIntensity = lit * 2.2; lamp.emissiveIntensity = lit * 3; warm.forEach(l => l.intensity = lit * 34); upl.forEach(l => l.intensity = lit * 34);
-  if (bolt) scene.remove(bolt); flash.intensity = 0; if (s.bolt) { bolt = mkBolt(...s.bolt); scene.add(bolt); flash.position.set(s.bolt[0] * .6, 90, -s.bolt[1] * .6); flash.intensity = 1100; hemi.intensity *= 2.1; }
+  if (bolt) scene.remove(bolt); flash.intensity = 0; if (s.bolt) { bolt = mkBolt(...s.bolt); scene.add(bolt); flash.position.set(s.bolt[0] * .6, 90, -s.bolt[1] * .6); flash.intensity = 420; hemi.intensity *= 2.1; }
   world.umbG.visible = !!s.rain; const wet = s.wet ?? (s.rain ? 1 : 0); world.gravel.roughness = 1 - .72 * wet; world.asphalt.roughness = .93 - .72 * wet; world.gravel.color.setScalar(1 - .42 * wet); world.asphalt.color.setScalar(1 - .4 * wet);
   cam.position.set(s.cam[0], s.cam[2], -s.cam[1]); cam.fov = s.fov || 58; cam.updateProjectionMatrix(); cam.up.set(0, 1, 0); cam.lookAt(s.look[0], s.look[2], -s.look[1]); cam.rotateZ((s.roll || 0) * Math.PI / 180); sky.position.copy(cam.position);
   bloom.strength = m.bl[0]; bloom.threshold = m.bl[1]; film.uniforms.drops.value = s.drops || 0; film.uniforms.rain.value = s.rain || 0; film.uniforms.t.value = s.seed || 0;
