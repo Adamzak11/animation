@@ -4,7 +4,7 @@ Video 3D gaya dron FPV, kira-kira 45 saat, 9:16. Dibina dengan Three.js. Rujukan
 
 - Helaian: `boards/storyboard.jpg`, gambar pegun: `boards/stills/`, teks panel: `boards/frames.json`
 - Kamera dan suasana setiap panel: `scene/shots.json`
-- Status: **diluluskan. Video akhir 45 s, 1080×1920, 60 fps.**
+- Status: **diluluskan. Video akhir 44 s, 1080×1920, 60 fps.**
 
 ## Render video akhir
 
@@ -12,17 +12,14 @@ Video 3D gaya dron FPV, kira-kira 45 saat, 9:16. Dibina dengan Three.js. Rujukan
 npm install && python3 tools/ambil-bahan.py          # tekstur, langit dan pokok (tidak disimpan dalam git)
 python3 tools/muzik.py                               # susun muzik ikut bar, kira rentak
 python3 tools/laluan.py                              # laluan dron + semakan langgar
-node scene/filem.mjs 1080 renders/filem 0-2699       # bingkai; boleh disambung, boleh dibahagi kepada 3 proses
-python3 tools/kabur.py renders/filem renders/filem-kabur   # kabur zum pada sentakan 6-7 s
+node scene/filem.mjs 1080 renders/filem 0-2639       # bingkai; boleh disambung, boleh dibahagi kepada 3 proses
 node tools/tajuk.mjs && python3 tools/bunyi.py       # tajuk dan campuran bunyi
-bash tools/gabung.sh renders/filem-kabur renders/masjid-ittifaqiyah-final.mp4
+bash tools/gabung.sh renders/filem renders/masjid-ittifaqiyah-final.mp4
 ```
 
-Muzik 120 BPM (1 rentak = 30 bingkai). Sentakan (`scene/sentak.mjs`): zum masuk ke menara pada 6.0, 6.5, 6.75 dan 6.875 s, pecah keluar pada 7.0 s.
+Muzik 120 BPM (1 rentak = 30 bingkai). Titik kunci dalam video: 6 s drop pertama dan warna merebak, 12 s ribut, 16 s dan 17.5 s kilat, 18 s hujan reda, 26 s drop kedua dan terjunan, 32 s pusing balik, 38 s pukulan akhir dan tajuk.
 
-Titik kunci dalam video: 7 s drop pertama dan warna merebak, 13 s ribut, 17 s dan 18.5 s kilat, 19 s hujan reda, 27 s drop kedua dan terjunan, 33 s pusing balik, 39 s pukulan akhir dan tajuk.
-
-`laluan.py` dan masa dalam `bunyi.py` masih ikut garis masa asal 46 s. Saat 6-8 dipadatkan menjadi 6-7 dalam `filem.mjs` (gambar) dan di hujung `bunyi.py` (bunyi).
+`laluan.py` dan masa dalam `bunyi.py` masih ikut garis masa asal 46 s. Saat 4-8 dipadatkan menjadi 4-6 dalam `filem.mjs` (gambar) dan di hujung `bunyi.py` (bunyi).
 
 Peta jalan daripada OpenStreetMap (ODbL). Kredit "Peta © OpenStreetMap contributors" ditulis di bawah sekali pada babak akhir.
 
