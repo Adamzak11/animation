@@ -19,7 +19,7 @@ bash tools/gabung.sh renders/filem renders/masjid-ittifaqiyah-final.mp4
 
 Muzik 120 BPM (1 rentak = 30 bingkai). Titik kunci: 8 s drop pertama dan warna merebak, 14 s ribut, 18 s dan 19.5 s kilat, 20 s hujan reda, 28 s drop kedua dan terjunan, 34 s pusing balik, 40 s pukulan akhir dan tajuk.
 
-Peta jalan daripada OpenStreetMap (ODbL). Kredit "© OpenStreetMap contributors" perlu ada dalam kapsyen, sebab ia tidak ditulis dalam video.
+Peta jalan daripada OpenStreetMap (ODbL). Kredit "Peta © OpenStreetMap contributors" ditulis di bawah sekali pada babak akhir.
 
 ## Render gambar pegun
 
