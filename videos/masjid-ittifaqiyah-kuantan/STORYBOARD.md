@@ -1,4 +1,4 @@
-# Masjid Ittifaqiyah, Kuantan: storyboard versi 2
+# Masjid Ittifaqiyah, Kuantan: storyboard versi 3
 
 Video 3D gaya dron FPV, kira-kira 45 saat, 9:16. Dibina dengan Three.js. Rujukan gaya: `reports/threads-syukri-dun-sarawak/`.
 
@@ -10,13 +10,23 @@ Video 3D gaya dron FPV, kira-kira 45 saat, 9:16. Dibina dengan Three.js. Rujukan
 
 ```bash
 npm install
+python3 -I tools/ambil-bahan.py                    # muat turun langit, tekstur dan pokok (kira-kira 400 MB, tidak dalam git)
 export PW=$(node -e "console.log(require.resolve('playwright'))")
 node scene/render.mjs 1080 renders/stills          # semua panel
 node scene/render.mjs 540 renders/uji 05,06        # panel tertentu
 node tools/board.cjs                                # susun helaian daripada boards/stills
 ```
 
-Dalam container tanpa GPU, 3 proses serentak mengambil kira-kira 2.3 saat bagi setiap gambar 1080x1920.
+Dalam container tanpa GPU, 12 gambar 1080x1920 siap dalam kira-kira 55 saat dengan 3 proses serentak (4 hingga 5 saat setiap gambar). Pertukaran suasana langit menambah masa bagi gambar pertama.
+
+## Rupa realistik (versi 3)
+
+- **Bumbung dan tanah**: warna diunjur daripada tiga bingkai rakaman dron ke atas model (`data/orto-*`). Kereta dan orang dibuang daripada tekstur tanah. Skrip: `tools/orto/` (dijalankan dari folder kerja yang ada bingkai dron, untuk rujukan).
+- **Bahan**: tekstur PBR Poly Haven untuk batu bata, plaster, turapan, rumput dan genting. Zink ada alur dan kesan kotor.
+- **Cahaya**: langit HDR foto menerangi model, dan matahari ikut kedudukan sebenar dalam langit itu. Bayang sudut dikira awal (`data/ao.png`).
+- **Pokok**: model imbasan sebenar, dibakar jadi papan gambar (`scene/bakar.mjs`).
+- **Hujan**: jalan basah memantulkan menara dan papan tanda.
+- **Papan tanda**: dialih ke hujung pagar selatan dan dikecilkan kepada kira-kira 3.6 m, ikut bingkai dron 30 s dan satelit.
 
 ## Diukur daripada rakaman dron
 
@@ -33,8 +43,8 @@ Ukuran dalam `data/ukur.json` (meter), dikira daripada tiga bingkai dron (30, 32
 
 ## Masih anggaran
 
-- Rumah, pokok dan orang dipermudah, dan hanya jadi latar.
+- Rumah dan kereta dipermudah. Jenis pokok bukan spesies sebenar di situ. Tiada orang.
 - Dinding di bawah bumbung, tingkap dan pintu menara sebahagiannya terlindung dalam rakaman.
-- Motosikal belum dimasukkan.
-- Tompok warna pada bumbung kuning dan hijau dipermudah.
+- Bilangan dan susunan motosikal.
+- Bahagian bumbung yang tidak nampak dalam rakaman diisi dengan warna sekitarnya.
 - Cuaca dan matahari terbenam ialah kesan cerita, bukan daripada rakaman.

@@ -2,3 +2,6 @@ node_modules/
 renders/
 *.mp4
 rujukan/
+assets/pbr/
+assets/sky/
+assets/model/

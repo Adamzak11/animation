@@ -13,7 +13,7 @@
   "n": "Seluruh masjid diimbas",
   "s": "ganti",
   "k": "Naik dan undur",
-  "a": "Bumbung, khemah dan kereta muncul sebagai peta 3D. Rumah tidak lagi jadi fokus.",
+  "a": "Bumbung, khemah dan kereta muncul sebagai peta 3D.",
   "b": "Denyut elektronik makin laju",
   "id": "02"
  },
@@ -31,7 +31,7 @@
   "n": "Sudut dron anda",
   "s": "ganti",
   "k": "Hampir sama sudut dengan rakaman anda",
-  "a": "Bumbung hijau dan kuning, khemah, kanopi dan parkir. Ganti syot atas rumah.",
+  "a": "Bumbung hijau dan kuning, khemah, kanopi dan parkir.",
   "b": "Angin + dram",
   "x": [
    "KUANTAN, PAHANG",
@@ -43,8 +43,8 @@
   "t": "14–17 s",
   "n": "Hujan di papan tanda",
   "s": "ukur",
-  "k": "Menjunam rendah ke pintu masuk",
-  "a": "Papan tanda granit dan menara dalam hujan.",
+  "k": "Rendah di jalan masuk, maju ke menara",
+  "a": "Papan tanda granit di hujung pagar, menara terpantul pada jalan basah.",
   "b": "Hujan lebat",
   "id": "05"
  },
@@ -80,7 +80,7 @@
   "n": "Atas perabung",
   "s": "ganti",
   "k": "Meluncur rendah atas bumbung ke arah menara",
-  "a": "Bayang menara jatuh atas bumbung. Ganti syot atas rumah.",
+  "a": "Bayang menara jatuh atas bumbung.",
   "b": "Orkestra penuh",
   "id": "09"
  },
@@ -88,8 +88,8 @@
   "t": "33–37 s",
   "n": "Gelanggang futsal",
   "s": "ganti",
-  "k": "Rendah dari penjuru gelanggang",
-  "a": "Gelanggang hijau berbingkai kuning, masjid di belakang. Ganti Sungai Belat.",
+  "k": "Dari penjuru gelanggang, naik perlahan",
+  "a": "Gelanggang hijau berbingkai kuning, masjid di belakang.",
   "b": "Angin + string",
   "id": "10"
  },
@@ -98,7 +98,7 @@
   "n": "Menara dan khemah",
   "s": "ganti",
   "k": "Rendah di halaman, maju ke menara",
-  "a": "Pintu menara dan khemah putih waktu senja. Ganti lampu malam yang saya reka.",
+  "a": "Pintu menara dan khemah putih waktu senja.",
   "b": "Muzik makin senyap",
   "id": "11"
  },

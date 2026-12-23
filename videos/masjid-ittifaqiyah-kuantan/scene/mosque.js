@@ -20,9 +20,9 @@ export function mosque({ G, T, MIN, m, box, std, corr, tex, noise, glass, lamp, 
   const post = (p, h, mat = white, r = .09) => { const q = mesh(new THREE.CylinderGeometry(r, r, h, 10), mat); q.position.set(p[0], h / 2, -p[1]); return q; };
   const wall2 = m => { m.side = THREE.DoubleSide; return m; };
 
-  const dk = (c, k = .66) => corr('#' + new THREE.Color(c).multiplyScalar(k).getHexString());
-  const teal = dk('#5a827c'), green = dk('#5c8b6f'), tealD = dk('#11806d'), tealB = dk('#2b9c86'), must = dk('#b39a2a'), olive = dk('#8f8636'), lite = dk('#639a74'), red = dk('#a81d38'), silver = dk('#b9c0cc'), silver2 = dk('#c4d0e2'), cream = dk('#d8d1bf'), blue = dk('#1f62c4'), rust = std('#85705c', { map: tex(256, 256, (g, w, h) => { g.fillStyle = '#c9b9a4'; g.fillRect(0, 0, w, h); noise(g, w, h, 2600, .35); }, .15, .15), side: THREE.DoubleSide });
-  const oliveW = wall2(std('#6d6637')), creamW = wall2(std('#cfc6b0')), brick = wall2(std('#8a4a3c')), yellow = std('#d3b02c'), gut = std('#dfe3e4'), tealP = std('#1b7d86'), steel = std('#c3c8cc', { metalness: .75, roughness: .28 });
+  const dk = (c, k = .8) => corr('#' + new THREE.Color(c).multiplyScalar(k).getHexString());
+  const teal = dk('#5a827c'), green = dk('#5c8b6f'), tealD = dk('#11806d'), tealB = dk('#2b9c86'), must = dk('#b39a2a'), olive = dk('#8f8636'), lite = dk('#639a74'), red = dk('#a81d38'), silver = dk('#b9c0cc'), silver2 = dk('#c4d0e2'), cream = dk('#d8d1bf'), blue = dk('#1f62c4'), rust = std('#85786a', { side: THREE.DoubleSide }, { pbr: 'concrete_floor_worn_001', s: 3, orto: 'r' });
+  const PL = { pbr: 'plastered_wall_04', s: 1.6, dirt: .6, ns: .7 }, oliveW = wall2(std('#6b643c', {}, PL)), creamW = wall2(std('#c4bba4', {}, PL)), brick = wall2(std('#7c4335', {}, { pbr: 'brick_wall_10', s: 1.5, dirt: .3 })), yellow = std('#c79a24', {}, PL), gut = std('#cfd2d2', { roughness: .45 }), tealP = std('#1b6a72', { roughness: .5 }), steel = std('#b9bec2', { metalness: .9, roughness: .3 });
 
   // --- MENARA: lebar 3.45 m, badan 14 m, hujung kubah 18.3 m
   const S = 3.45, H = 14, TW = new THREE.Group(); TW.position.set(MIN.x, 0, -MIN.n); TW.rotation.y = Math.PI / 3; G.add(TW);
@@ -37,9 +37,9 @@ export function mosque({ G, T, MIN, m, box, std, corr, tex, noise, glass, lamp, 
   const prof = [[1.02, 0], [1.04, .16], [1.0, .2], [1.2, .42], [1.3, .75], [1.24, 1.08], [1.02, 1.38], [.7, 1.6], [.4, 1.74], [.2, 1.92], [.06, 2.12], [0, 2.14]].map(p => new THREE.Vector2(...p));
   const dome = mesh(new THREE.LatheGeometry(new THREE.SplineCurve(prof).getPoints(64), 64), gold, TW); dome.position.y = H + 2.16;
   { const y = H + 4.25, a = mesh(new THREE.CylinderGeometry(.03, .045, 1.0, 8), gold, TW); a.position.y = y + .45; const b = mesh(new THREE.SphereGeometry(.12, 16, 12), gold, TW); b.position.y = y + .3; const c = mesh(new THREE.TorusGeometry(.17, .035, 8, 24, 4.6), gold, TW); c.position.y = y + 1.1; c.rotation.z = 2.4; }
-  const horn = std('#e4e2db', { side: THREE.DoubleSide, roughness: .5 }); for (const [a, b] of [[-1, -1], [1, 1], [-1, 1], [1, -1]]) { const h = mesh(new THREE.CylinderGeometry(.21, .05, .5, 24, 1, true), horn, TW); h.position.set(a * (S / 2 - .1), H + .62, b * (S / 2 - .1)); h.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(a, .1, b).normalize()); }
-  { const z = S / 2, r = tb(3.7, .1, 1.35, std('#a8694a'), .1, 3.05, z + .5); r.rotation.x = .2; tb(2.1, 2.9, .12, dark, 0, 0, z - .08); tb(1.3, 1.5, .06, creamW, .1, 1.1, z); tb(.1, 1.7, .1, white, .1, 1, z + .05); for (const x of [-1.6, 1.75]) tb(.08, 2.95, .08, white, x, 0, z + 1.05); }
-  poly(['md1', 'md2', 'md3', 'md4'], std('#5c5f63'), .06); for (const [a, b] of [['md1', 'md2'], ['md2', 'md3'], ['md4', 'md1']]) { bar(up(a, .3), up(b, .3), .22, .6, white); }
+  const horn = std('#cfccc2', { side: THREE.DoubleSide, roughness: .45 }, { clean: 1 }); for (const [a, b] of [[-1, -1], [1, 1], [-1, 1], [1, -1]]) { const h = mesh(new THREE.CylinderGeometry(.21, .05, .5, 24, 1, true), horn, TW); h.position.set(a * (S / 2 - .1), H + .62, b * (S / 2 - .1)); h.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(a, .1, b).normalize()); }
+  { const z = S / 2, r = tb(3.7, .1, 1.35, std('#96512f', { roughness: .6 }, { pbr: 'roof_tiles_14', s: 1.6 }), .1, 3.05, z + .5); r.rotation.x = .2; tb(2.1, 2.9, .12, dark, 0, 0, z - .08); tb(1.3, 1.5, .06, creamW, .1, 1.1, z); tb(.1, 1.7, .1, white, .1, 1, z + .05); for (const x of [-1.6, 1.75]) tb(.08, 2.95, .08, white, x, 0, z + 1.05); }
+  poly(['md1', 'md2', 'md3', 'md4'], std('#77777a', {}, { ground: 1, pbr: 'concrete_floor_worn_001', s: 2.5 }), .06); for (const [a, b] of [['md1', 'md2'], ['md2', 'md3'], ['md4', 'md1']]) { bar(up(a, .3), up(b, .3), .22, .6, white); }
 
   // --- DEWAN SOLAT
   const g2 = lerp('mSE', 'gable', .36);
@@ -66,17 +66,17 @@ export function mosque({ G, T, MIN, m, box, std, corr, tex, noise, glass, lamp, 
   // kanopi kecil, kabin besi, bumbung rata
   poly(['canW', 'canN', 'canE', 'canS'], tealD); for (const k of ['canW', 'canN', 'canE', 'canS']) { const c = lerp(lerp('canW', 'canE', .5), k, .92); post(c, P(k)[2] - .1, tealP); }
   poly(['conWN', 'conEN', 'conES', 'conWS'], dk('#a9bdd2', .75)); walls(['conWN', 'conEN', 'conES', 'conWS'], creamW, .25, .05);
-  poly(['fl1', 'fl2', 'fl3', 'fl4'], rust); walls(['fl1', 'fl2', 'fl3', 'fl4'], wall2(std('#8c8062')), .15, .05);
+  poly(['fl1', 'fl2', 'fl3', 'fl4'], rust); walls(['fl1', 'fl2', 'fl3', 'fl4'], wall2(std('#857a5e', {}, PL)), .15, .05);
   for (const [k, r] of [['tank2', .55], ['tank3', .55]]) { const p = P(k), q = mesh(new THREE.CylinderGeometry(r, r, 1.7, 20), steel); q.rotation.z = Math.PI / 2; q.rotation.y = .45; q.position.set(p[0], p[2] + .1, -p[1]); }
-  { const p = P('tower'); box(2, 4.1, 2, std('#3f7fd0'), p[0], 0, p[1], .5); box(2.9, .18, 2.9, white, p[0], 4.1, p[1], .5); const t = mesh(new THREE.SphereGeometry(.75, 20, 14), steel); t.position.set(p[0], 5.0, -p[1]); }
+  { const p = P('tower'); box(2, 4.1, 2, std('#2f69b8', {}, PL), p[0], 0, p[1], .5); box(2.9, .18, 2.9, white, p[0], 4.1, p[1], .5); const t = mesh(new THREE.SphereGeometry(.75, 20, 14), steel); t.position.set(p[0], 5.0, -p[1]); }
   // dua khemah kanopi
-  { const tent = std('#c9ced8', { roughness: .6, side: THREE.DoubleSide }), a = P('tNW'), b = P('tNE'), c = P('tSE'), d = [a[0] + c[0] - b[0], a[1] + c[1] - b[1]], e = 2.25, ap = 4.05; const pt = (p, z = e) => [p[0], p[1], z], mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, e], t1 = mid(a, b), t2 = mid(d, c);
+  { const tent = std('#dfe3ea', { roughness: .62, side: THREE.DoubleSide }, { clean: 1 }), a = P('tNW'), b = P('tNE'), c = P('tSE'), d = [a[0] + c[0] - b[0], a[1] + c[1] - b[1]], e = 2.25, ap = 4.05; const pt = (p, z = e) => [p[0], p[1], z], mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, e], t1 = mid(a, b), t2 = mid(d, c);
     for (const q of [[pt(a), t1, t2, pt(d)], [t1, pt(b), pt(c), t2]]) { const cx = q.reduce((s, p) => s + p[0], 0) / 4, cy = q.reduce((s, p) => s + p[1], 0) / 4, top = [cx, cy, ap], v = []; for (let i = 0; i < 4; i++) { const p = q[i], r = q[(i + 1) % 4], N = 6; const at = s => { const k = Math.pow(s, 1.25); return z => 0; }; for (let s = 0; s < N; s++) { const f = t => [t, Math.pow(t, 1.35)], [u0, h0] = f(s / N), [u1, h1] = f((s + 1) / N), L = (p, u, h) => [p[0] + (cx - p[0]) * u, e + (ap - e) * h, -(p[1] + (cy - p[1]) * u)]; const A = L(p, u0, h0), B = L(r, u0, h0), C = L(r, u1, h1), D = L(p, u1, h1); v.push(...A, ...B, ...C, ...A, ...C, ...D); } post(p, e, gut, .04); bar(p, r, .04, .28, tent); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); mesh(g, tent); } }
 
   // --- bangsal motosikal
   poly(['ms1', 'ms2', 'ms6', 'ms5'], lite); poly(['ms2', 'ms3', 'ms4', 'ms6'], lite); for (let i = 0; i <= 6; i++) { const p = lerp('ms6', 'ms4', i / 6); post(p, 2.55, gut, .06); }
-  poly(['pd1', 'pd2', 'pd3', 'pd4'], std('#b9ab98'), .05);
+  poly(['pd1', 'pd2', 'pd3', 'pd4'], std('#b9ab98', {}, { ground: 1, pbr: 'concrete_floor_worn_001', s: 3 }), .05);
 
   // --- blok utara
   poly(['crSW', 'crSE', 'crNE', 'crNW'], red); walls(['crSW', 'crSE', 'crNE', 'crNW'], brick, .7); for (let i = 0; i < 14; i++) { const s = [P('crSW')[0] + .45, P('crSW')[1] + .5], e = [P('crSE')[0] - .3, P('crSE')[1] + .5]; face(s, e, .05 + i * .066, 1.9, 1, 2, white, .2); face(s, e, .05 + i * .066, 1.75, .85, 2, dark, .26); }
@@ -88,16 +88,11 @@ export function mosque({ G, T, MIN, m, box, std, corr, tex, noise, glass, lamp, 
   // --- gelanggang futsal (empat penjuru diukur)
   const cN = ['courtNW', 'courtNE', 'courtSE', 'courtSW'], cen = lerp(lerp('courtNW', 'courtSE', .5), lerp('courtNE', 'courtSW', .5), .5), fl = (ks, mt, y) => { const q = poly(ks.map(k => { const p = P(k); return [p[0], p[1], 0]; }), mt, y); q.castShadow = false; };
   const ins = d => cN.map(k => { const p = P(k), L = Math.hypot(p[0] - cen[0], p[1] - cen[1]); return lerp(p, cen, d / L); }), g0 = { ground: 1 }, I = ins(2.1), J = ins(5), pt = std('#dfe9dc', {}, g0);
-  fl(cN, std('#d99a10', {}, g0), .06); fl(I, std('#fff', { map: tex(512, 512, (g, w, h) => { g.fillStyle = '#43884b'; g.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(205,200,160,${rnd2(i) * .5})`; g.fillRect(rnd2(i + 9) * w, rnd2(i + 77) * h, 3 + rnd2(i + 5) * 34, 2 + rnd2(i + 3) * 5); } }, .06, .06) }, g0), .1);
-  const line = (a, b) => { const q = bar([a[0], a[1], .13], [b[0], b[1], .13], .12, .02, pt); q.castShadow = false; }; for (let i = 0; i < 4; i++) line(J[i], J[(i + 1) % 4]); line(lerp(J[0], J[3], .5), lerp(J[1], J[2], .5));
   poly(['sr1', 'sr2', 'sr3', 'sr4'], dk('#7d8a8c')); { const o = P('sr2').map((v, i) => v + (i < 2 ? (P('sr2')[i] - P('sr1')[i]) * .7 : -.5)), q = P('sr3').map((v, i) => v + (i < 2 ? (P('sr3')[i] - P('sr4')[i]) * .7 : -.5)); poly(['sr2', o, q, 'sr3'], dk('#7d8a8c')); for (const p of [P('sr1'), P('sr4'), o, q]) post(p, 2.6, dark, .07); }
   const netM = std('#8fa39b', { transparent: true, opacity: .28, side: THREE.DoubleSide }); for (const [a, b] of [['courtNW', 'courtNE'], ['courtNE', 'courtSE'], ['courtSE', 'courtSW']]) { const o = (k) => { const p = P(k), L = Math.hypot(p[0] - cen[0], p[1] - cen[1]); return lerp(cen, p, 1 + 1.6 / L); }, A = o(a), B = o(b), n = quad(A, B, 0, 3.6, 3.6, netM); n.castShadow = false; for (let i = 0; i <= 8; i++) post(lerp(A, B, i / 8), 3.7, std('#7d8c86'), .05); }
 
   // --- wakaf berbumbung jingga
-  const orange = std('#a8492a'); for (const [x, n, r] of [[...px(505, 899), .25], [T.gazSW[0], T.gazSW[1], .25], [T.gazS[0], T.gazS[1], .25], [T.gazE[0], T.gazE[1], -.2]]) { const g = new THREE.Group(); g.position.set(x, 0, -n); g.rotation.y = r; G.add(g); for (const s of [-1, 1]) { const q = mesh(new THREE.BoxGeometry(3.9, .08, 2.15), orange, g); q.position.set(0, 2.95, s * .95); q.rotation.x = s * .42; for (const t of [-1, 1]) { const c = mesh(new THREE.BoxGeometry(.14, 2.5, .14), dark, g); c.position.set(t * 1.6, 1.25, s * 1.6); } } const f = mesh(new THREE.BoxGeometry(3.6, .15, 3.6), std('#a89b8a'), g); f.position.y = .08; }
+  const orange = std('#b04a26', { roughness: .7 }, { pbr: 'roof_tiles_14', s: 2 }); for (const [x, n, r] of [[...px(505, 899), .25], [T.gazSW[0], T.gazSW[1], .25], [T.gazS[0], T.gazS[1], .25], [T.gazE[0], T.gazE[1], -.2]]) { const g = new THREE.Group(); g.position.set(x, 0, -n); g.rotation.y = r; G.add(g); for (const s of [-1, 1]) { const q = mesh(new THREE.BoxGeometry(3.9, .08, 2.15), orange, g); q.position.set(0, 2.95, s * .95); q.rotation.x = s * .42; for (const t of [-1, 1]) { const c = mesh(new THREE.BoxGeometry(.14, 2.5, .14), dark, g); c.position.set(t * 1.6, 1.25, s * 1.6); } } const f = mesh(new THREE.BoxGeometry(3.6, .15, 3.6), std('#a89b8a'), g); f.position.y = .08; }
 
-  // --- tompok tanah jingga
-  const soil = std('#fff', { transparent: true, map: tex(256, 256, (g, w, h) => { for (let i = 0; i < 40; i++) { const x = w / 2 + (rnd2(i) - .5) * 110, y = h / 2 + (rnd2(i + 50) - .5) * 110, r = 18 + rnd2(i + 20) * 40, k = g.createRadialGradient(x, y, 0, x, y, r); k.addColorStop(0, 'rgba(150,92,44,.26)'); k.addColorStop(1, 'rgba(176,112,52,0)'); g.fillStyle = k; g.fillRect(0, 0, w, h); } }), depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }, { ground: 1 });
-  for (const [x, n, s] of [[T.patch[0], T.patch[1], 6], [2.5, -15.5, 12], [-22, -27, 5], [-14.5, -34, 5], [-19, -32, 4]]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(s, s), soil); q.rotation.set(-Math.PI / 2, 0, x); q.position.set(x, .045, -n); q.receiveShadow = true; G.add(q); }
 }
 const rnd2 = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
