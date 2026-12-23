@@ -28,7 +28,7 @@ Hanya ada **3 syot sebenar**:
 | B. Bendera Sarawak | 42.0–46 s | Kilauan putih, kira-kira 45.6–46.5 s |
 | C. Pemandangan luas Gunung Serapi | 46–56 s | Gelap perlahan pada saat terakhir |
 
-rea-video mengesan 12 syot. Tiga kilat (16.4, 20.8 dan 23.7 s) menukar kecerahan secara mendadak, jadi pengesan automatik mudah tersilap. Semakan bingkai menunjukkan kamera terus bergerak pada ketiga-tiga masa itu.
+rea-video mengesan 12 syot, tetapi kebanyakannya bukan potongan. Tiga kilat (16.4, 20.8 dan 23.7 s) dikira sebagai syot berasingan kerana kecerahan berubah mendadak. Semakan bingkai menunjukkan kamera terus bergerak pada masa itu.
 
 ## 4. Babak demi babak
 
@@ -67,7 +67,7 @@ Masa dibaca daripada bingkai, tepat dalam lingkungan ±0.5 s.
 | 28–48 s | Orkestra megah. Ada hentakan jelas setiap 4 s: 28, 32, 36, 40, 44 dan 48 s |
 | 48–56 s | Muzik reda dan senyap |
 
-- **Tempo:** hentakan setiap 4 s sepadan dengan 60 atau 120 BPM.
+- **Tempo:** 120 BPM (diukur oleh rea-video), jadi hentakan setiap 4 s jatuh setiap 2 bar.
 - **Sumber:** pembuat kata audio dari ElevenLabs. Muzik dan kesan bunyi tidak dapat dipisahkan dengan pasti daripada video siap.
 - **Suara:** tiada narator. Gemini mendengar korus nyanyian sekitar 28 s, tetapi ini belum disahkan.
 
@@ -104,3 +104,4 @@ Masa dibaca daripada bingkai, tepat dalam lingkungan ±0.5 s.
 - Masjid pada 38–42 s nampak seperti masjid terapung di tebing Waterfront Kuching. Post hanya menyebut "masjid".
 - Resolusi render asal tidak diketahui. Threads memberi versi 720×1280.
 - Kesan hujan dan guruh disimpulkan daripada graf bunyi dan pendengaran Gemini, yang tidak konsisten antara dua percubaan.
+- rea-video dijalankan tanpa penilaian Gemini kerana langkah itu tersangkut. Tanpanya, alat itu meneka 41% video sebagai "video AI" dengan keyakinan rendah. Saya tidak ikut tekaan itu, berdasarkan kenyataan pembuat dan bentuk bangunan yang kekal sama dari semua sudut.
