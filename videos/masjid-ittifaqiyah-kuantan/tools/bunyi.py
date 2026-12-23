@@ -30,6 +30,14 @@ m=m*10**(np.interp(t,[0,13.9,14.6,17.95,18.02,18.7,20,40.6,43.5,46],[0,0,-1,-1,-
 y=out*.8; y[:len(m)]+=m*1.12; y*=np.interp(np.arange(N)/sr,[0,45.2,46],[1,1,0])[:,None]
 # saat 6-8 dipadatkan menjadi 6-7: buang 1 s dalam bahagian senyap, drop jatuh pada 7.0 s
 c0,c1,f=int(6.6*sr),int(7.6*sr),int(.05*sr); q=np.linspace(0,1,f)[:,None]; y=np.concatenate([y[:c0],y[c0:c0+f]*(1-q)+y[c1:c1+f]*q,y[c1+f:]])
+# sentakan: potongan pertama drop diulang pada 6.0, 6.5, 6.75, 6.875 s (sama dengan zum dalam scene/sentak.mjs), sedutan terbalik, senyap 35 ms, kemudian hentaman pada 7.0 s
+i7=7*sr; at=y[i7-int(.004*sr):i7+int(.20*sr)].copy(); at/=np.abs(at).max(); pre=np.zeros_like(y); lv=np.sqrt(np.mean(y[i7:i7+sr//2]**2))/np.sqrt(np.mean(at**2))
+y[int(6.02*sr):i7-int(.12*sr)]*=.3
+for (T0,db,ln,hp) in ((6,-4,.2,30),(6.5,-2.5,.2,60),(6.75,-1.5,.115,110),(6.875,0,.09,180)):
+    h=sosfilt(butter(2,hp/(sr/2),'high',output='sos'),at,axis=0)[:int(ln*sr)]; h=h*np.interp(np.arange(len(h))/sr,[0,ln*.6,ln],[1,.7,0])[:,None]; s0=int(T0*sr); pre[s0:s0+len(h)]+=h*lv*10**(db/20)
+rv=sosfilt(butter(2,300/(sr/2),'high',output='sos'),S['desir'],axis=0)[pk(S['desir']):][:int(.95*sr)][::-1]; rv=rv/np.abs(rv).max()*np.linspace(0,1,len(rv))[:,None]**2; e0=i7-int(.035*sr); pre[e0-len(rv):e0]+=rv*lv*1.1
+pre[e0:i7-int(.004*sr)]=0; y[e0:i7-int(.004*sr)]*=.05; y+=pre
+tt=np.arange(int(.9*sr))/sr; fr=34+70*np.exp(-tt/.07); sub=np.sin(2*np.pi*np.cumsum(fr)/sr)*np.exp(-tt/.28)*np.minimum(1,tt/.003); y[i7:i7+len(sub)]+=(sub*lv*1.5)[:,None]
 w=wave.open('assets/audio/campuran-mentah.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(y/max(1,np.abs(y).max()/.98),-1,1)*32767).astype('<i2').tobytes()); w.close()
 q=subprocess.run(['ffmpeg','-hide_banner','-y','-i','assets/audio/campuran-mentah.wav','-af','loudnorm=I=-13.5:TP=-1.3:LRA=14:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
 import json; j=json.loads(q[q.rindex('{'):]); print({k:j[k] for k in ('input_i','input_tp','input_lra')})
