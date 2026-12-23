@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 export const MIN = { x: -35.85, n: -8.85 }; // kedudukan menara
 const V = v => ({ value: v });
-export const U = { wave: V(1e5), scanH: V(1e4), wet: V(0), sun: V(new THREE.Vector3(0, 1, 0)), sunC: V(new THREE.Color()), ao: V(null), og: V(null), or: V(null), om: V(null), hor: V(null), horG: V(1), horR: V(0), refl: V(null), reflM: V(new THREE.Matrix4()), reflOn: V(0) };
+export const U = { wave: V(1e5), scanH: V(1e4), wet: V(0), sun: V(new THREE.Vector3(0, 1, 0)), sunC: V(new THREE.Color()), ao: V(null), og: V(null), or: V(null), om: V(null), hor: V(null), horG: V(1), horR: V(0), refl: V(null), reflM: V(new THREE.Matrix4()), reflOn: V(0), time: V(0), wind: V(0), rainA: V(0) };
 const TX = {}, AVG = {}, L = new THREE.TextureLoader();
 const load = async (u, srgb, rep = true) => { const t = await L.loadAsync(u); if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
 export async function prep() {
@@ -13,7 +13,7 @@ export async function prep() {
 export const atlas = async n => { const [d, m] = await Promise.all([load(`/data/pokok-${n}.png`, 1, false), load(`/data/pokok-${n}-n.png`, 0, false)]); return { d, m }; };
 
 const COMMON = `
-varying vec3 vW; varying vec2 vU2; uniform float uWave,uScanH,uWet,uHorG,uHorR,uReflOn; uniform vec3 uSun,uSunC; uniform sampler2D uAO,uOG,uOR,uOM,uHor,uRefl; uniform mat4 uReflM;
+varying vec3 vW; varying vec2 vU2; uniform float uWave,uScanH,uWet,uHorG,uHorR,uReflOn,uTime,uRainA; uniform vec3 uSun,uSunC; uniform sampler2D uAO,uOG,uOR,uOM,uHor,uRefl; uniform mat4 uReflM;
 float ln(float v,float w){float f=abs(fract(v-.5)-.5)/max(fwidth(v),1e-4);return 1.-min(f/w,1.);}
 float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
@@ -23,22 +23,22 @@ float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=mat2(1.6,1.2,
 export function dual(m, o = {}) {
   const T = o.pbr && { d: TX[o.pbr + '_diff'], n: TX[o.pbr + '_nor'], a: TX[o.pbr + '_arm'] }, T2 = o.pbr2 && TX[o.pbr2 + '_diff'], f = v => Number(v).toFixed(4);
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uWave: U.wave, uScanH: U.scanH, uWet: U.wet, uSun: U.sun, uSunC: U.sunC, uAO: U.ao, uOG: U.og, uOR: U.or, uOM: U.om, uHor: U.hor, uHorG: U.horG, uHorR: U.horR, uRefl: U.refl, uReflM: U.reflM, uReflOn: U.reflOn });
+    Object.assign(s.uniforms, { uWave: U.wave, uScanH: U.scanH, uWet: U.wet, uSun: U.sun, uSunC: U.sunC, uAO: U.ao, uOG: U.og, uOR: U.or, uOM: U.om, uHor: U.hor, uHorG: U.horG, uHorR: U.horR, uRefl: U.refl, uReflM: U.reflM, uReflOn: U.reflOn, uTime: U.time, uRainA: U.rainA, uWind: U.wind });
     if (T) Object.assign(s.uniforms, { tD: V(T.d), tN: V(T.n), tA: V(T.a), tAv: V(AVG[o.pbr]) }); if (T2) Object.assign(s.uniforms, { tD2: V(T2), tAv2: V(AVG[o.pbr2]) }); if (o.bb) Object.assign(s.uniforms, { bD: V(o.bb.d), bN: V(o.bb.m) });
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec2 vU2;' + (o.bb ? BBV(o.bb) : ''));
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec2 vU2;' + (o.bb ? BBV(o.bb) : 'uniform float uTime,uWind;'));
     if (o.bb) s.vertexShader = s.vertexShader.replace('#include <project_vertex>', 'vec3 bp=bbPos(cameraPosition,false);vW=bp;vU2=vec2(0.);vec4 mvPosition=viewMatrix*vec4(bp,1.);gl_Position=projectionMatrix*mvPosition;').replace('#include <worldpos_vertex>', 'vec4 worldPosition=vec4(vW,1.);');
     else s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       vec4 wq=vec4(transformed,1.);
       #ifdef USE_INSTANCING
       wq=instanceMatrix*wq;
       #endif
-      vW=(modelMatrix*wq).xyz; vU2=uv;`);
+      vW=(modelMatrix*wq).xyz; vU2=uv;${o.leaf ? `{float lh=length(transformed.xz); vW.xz+=uWind*lh*.045*vec2(sin(uTime*2.1+vW.x*.35+vW.z*.2),cos(uTime*1.7+vW.z*.4)); vW.y+=uWind*lh*.03*sin(uTime*3.3+vW.x*1.3+vW.z); mvPosition=viewMatrix*vec4(vW,1.); gl_Position=projectionMatrix*mvPosition;}` : ''}`);
     const F = s.fragmentShader.replace('#include <common>', '#include <common>' + COMMON + (T ? 'uniform sampler2D tD,tN,tA; uniform vec3 tAv;' : '') + (T2 ? 'uniform sampler2D tD2; uniform vec3 tAv2;' : '') + (o.bb ? 'uniform sampler2D bD,bN; varying vec2 vB; varying vec3 bR,bUp,bZ; varying float bH;' : ''))
       .replace('#include <color_fragment>', `#include <color_fragment>
       vec3 gN=normalize(cross(dFdx(vW),dFdy(vW))); vec3 an=abs(gN); vec2 wuv=an.y>.5?vW.xz:(an.x>an.z?vW.zy:vW.xy); float upk=smoothstep(.45,.8,an.y);
       vec2 ou=vec2((vW.x+62.)/140.,1.-(70.+vW.z)/148.); bool inM=ou.x>0.&&ou.x<1.&&ou.y>0.&&ou.y<1.;
       float puddle=0.; vec3 det=vec3(1.); vec3 arm=vec3(1.,.8,0.);
-      ${o.bb ? `vec4 bt=texture2D(bD,vB); float bA=clamp((bt.a-.5)/max(fwidth(bt.a),1e-3)+.5,0.,1.); if(bt.a<.35) discard; diffuseColor.rgb*=bt.rgb/max(bt.a,.5); diffuseColor.a=bA;` : ''}
+      ${o.bb ? `vec4 bt=texture2D(bD,vB); diffuseColor.rgb*=bt.rgb/max(bt.a,.5);` : ''}
       ${T ? `vec2 pu=wuv/${f(o.s || 2)}; vec2 pu2=mat2(.8,.6,-.6,.8)*wuv/${f((o.s || 2) * 3.7)}+.37; arm=texture2D(tA,pu).rgb;
       det=mix(texture2D(tD,pu).rgb,texture2D(tD,pu2).rgb,.42)/tAv; ${T2 ? 'float bl2=smoothstep(.42,.6,fb(vW.xz*.045+3.)); det=mix(det,texture2D(tD2,pu*.8).rgb/tAv2*vec3(1.25,.95,.75),bl2);' : ''} det=mix(vec3(1.),clamp(det,0.,3.),${f(o.amt ?? 1)}); diffuseColor.rgb*=det;` : ''}
       ${o.bb || o.clean ? '' : `diffuseColor.rgb*=.8+.4*fb(wuv*.11+5.); diffuseColor.rgb*=.92+.16*fb(wuv*1.7);`}
@@ -56,18 +56,20 @@ export function dual(m, o = {}) {
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       { vec3 wn=inverseTransformDirection(normal,viewMatrix);
       ${T ? `vec3 tn=texture2D(tN,pu).xyz*2.-1.; tn.xy*=${f(o.ns ?? 1)}*(1.-puddle); wn+=an.y>.5?vec3(tn.x,0.,-tn.y)*sign(wn.y):(an.x>an.z?vec3(0.,tn.y,tn.x):vec3(tn.x,tn.y,0.));` : ''}
-      wn+=ribN*(1.-wk*.2); ${o.pud ? 'if(uWet>.5){vec2 rp=vW.xz*2.3; vec2 ci=floor(rp); float q=hs(ci+floor(uHorR*37.)); vec2 cf=fract(rp)-.5; float d_=length(cf); wn.xz+=normalize(cf+1e-4)*sin(d_*42.-q*20.)*.05*puddle*smoothstep(.5,.1,d_)*step(.45,q);}' : ''}
+      wn+=ribN*(1.-wk*.2); ${o.pud ? 'if(uRainA>.02){vec2 rp=vW.xz*2.3; vec2 ci=floor(rp); float q0=uTime*2.1+hs(ci)*9.,ph=fract(q0); float q=hs(ci+floor(q0)*3.1); vec2 cf=fract(rp)-.5; float d_=length(cf); wn.xz+=normalize(cf+1e-4)*sin((d_-ph*.45)*46.)*.09*uRainA*puddle*smoothstep(.14,.0,abs(d_-ph*.45))*(1.-ph)*step(.35,q);}' : ''}
       ${o.bb ? `vec3 bn=texture2D(bN,vB).xyz*2.-1.; vec3 sph=vec3((vBq.xy)*1.1,.55); bn=normalize(mix(normalize(bn),normalize(sph),.62)); wn=normalize(bR*bn.x+bUp*bn.y+bZ*bn.z); wn=normalize(wn+vec3(0.,.35,0.));` : ''}
       normal=normalize((viewMatrix*vec4(normalize(wn),0.)).xyz); }`)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
       { float a=1.; ${o.bb ? 'a=mix(.3,1.,smoothstep(-.55,.75,vBq.y+.25*length(vBq)))*bH;' : o.noao ? 'a=smoothstep(-.25,.75,vW.y);' : `if(inM){vec3 q=texture2D(uAO,ou).rgb; float hh=q.b*20.; a=mix(q.g,q.r,smoothstep(hh-.55,hh-.3,vW.y)); if(an.y<.5) a=mix(a,max(a,.85),smoothstep(.6,6.,vW.y));}`} ${T ? 'a*=mix(1.,arm.r,.8);' : ''}
-        reflectedLight.indirectDiffuse*=a*(1.+.35*(1.-a)*diffuseColor.rgb); reflectedLight.indirectSpecular*=mix(a*a,1.,${o.noao ? '.6' : '.12'})${o.bb ? '*.35' : ''}; ${o.bb ? 'reflectedLight.directSpecular*=.3;' : o.rib ? 'reflectedLight.directSpecular*=mix(.3,.8,uWet); reflectedLight.indirectSpecular*=mix(.45,1.,uWet);' : o.pbr2 ? 'reflectedLight.directSpecular*=.12; reflectedLight.indirectSpecular*=.3;' : o.ground ? 'reflectedLight.directSpecular*=mix(.14,.55,uWet);' : ''} reflectedLight.directDiffuse*=mix(1.,smoothstep(0.,.35,a),.7);
+        reflectedLight.indirectDiffuse*=a*(1.+.35*(1.-a)*diffuseColor.rgb); reflectedLight.indirectSpecular*=mix(a*a,1.,${o.noao ? '.6' : '.12'})${o.bb ? '*.35' : ''}; ${o.air ? 'reflectedLight.directSpecular*=.12; reflectedLight.indirectSpecular*=.45;' : o.bb ? 'reflectedLight.directSpecular*=.3;' : o.rib ? 'reflectedLight.directSpecular*=mix(.3,.8,uWet); reflectedLight.indirectSpecular*=mix(.45,1.,uWet);' : o.pbr2 ? 'reflectedLight.directSpecular*=.12; reflectedLight.indirectSpecular*=.3;' : o.ground ? 'reflectedLight.directSpecular*=mix(.14,.55,uWet);' : ''} reflectedLight.directDiffuse*=mix(1.,smoothstep(0.,.35,a),.7);
         ${o.bb || o.leaf ? `vec3 vv=normalize(cameraPosition-vW); float tr=pow(max(dot(-vv,uSun),0.),2.5); reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.,1.2,.4)*uSunC*(.02+tr*.24)*a;` : ''} }`)
       .replace('#include <opaque_fragment>', `
       ${o.pud ? `if(uReflOn>0.){vec4 rc=uReflM*vec4(vW,1.); vec2 ru=rc.xy/rc.w+inverseTransformDirection(normal,viewMatrix).xz*.06; vec3 rf=texture2D(uRefl,ru).rgb; float nv=max(dot(normalize(cameraPosition-vW),vec3(0.,1.,0.)),0.); float Fr=.03+.97*pow(1.-nv,5.); outgoingLight=mix(outgoingLight,rf,clamp(Fr*(puddle*1.15+wk*.3),0.,1.)*uReflOn);}` : ''}
       #include <opaque_fragment>
       float dd=distance(vW.xz,vec2(${MIN.x.toFixed(1)},${(-MIN.n).toFixed(1)}));
+      #ifdef IMBAS
       if(vW.y>uScanH && dd<400.) discard;
+      #endif
       float k=smoothstep(uWave-3.,uWave+1.,dd);
       if(k>0.){
         float far=exp(-length(vViewPosition)/260.);
@@ -75,7 +77,7 @@ export function dual(m, o = {}) {
         float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.);
         float sp=step(${o.bb ? '.72' : '.86'},fract(sin(dot(floor(vW*5.),vec3(12.9,78.2,37.7)))*43758.5))*far;
         vec3 sc=vec3(.05,.32,1.)*(${o.ground ? '.018' : '.07+fr*.55+sp*.5'}+g);
-        sc+=vec3(.3,.75,1.)*smoothstep(.7,0.,abs(vW.y-uScanH))*1.1;
+        sc+=vec3(.3,.75,1.)*smoothstep(.7,0.,abs(vW.y-uScanH))*${o.ground ? '.06' : '1.1'};
         gl_FragColor.rgb=mix(gl_FragColor.rgb,sc,k);
       }
       gl_FragColor.rgb+=vec3(.25,.7,1.)*exp(-abs(dd-uWave)*.55)*(uWave>1.&&uWave<9e3?1.3:0.);`)
@@ -90,11 +92,17 @@ export function dual(m, o = {}) {
 }
 // papan pokok: sentiasa menghadap kamera, memilih imej ikut ketinggian pandangan
 const BBV = b => `
-varying vec2 vB; varying vec2 vBQ; varying vec3 bR,bUp,bZ; varying float bH; uniform vec3 uSunB;
+varying vec2 vB; varying vec2 vBQ; varying vec3 bR,bUp,bZ; varying float bH; uniform float uTime,uWind;
 vec3 bbPos(vec3 eye,bool sh){ mat4 im=modelMatrix*instanceMatrix; vec3 c=im[3].xyz; float s=length(im[1].xyz); c.y+=s*${b.cy.toFixed(4)};
  vec3 z=sh?normalize(eye):normalize(eye-c); float el=asin(clamp(z.y,-1.,1.)); if(z.y>.97){z=normalize(vec3(z.x+.001,.97,z.z));}
  vec3 r=normalize(cross(vec3(0.,1.,0.),z)); vec3 u=cross(z,r); bR=r;bUp=u;bZ=z; float h=fract(sin(dot(im[3].xz,vec2(12.9898,78.233)))*43758.5); float row=el<.28?0.:(el<.75?1.:2.); float col=floor(h*4.);
  vBQ=position.xy; float fl=fract(h*7.)>.5?-1.:1.; bR*=1.; vB=vec2((col+.5+position.x*fl*.5*.995)/4.,(row+.5+position.y*.5*.995)/3.); bH=.75+.25*fract(h*31.);
+ if(!sh) c+=r*(position.y+.6)*s*uWind*.035*(sin(uTime*1.6+h*40.)+.5*sin(uTime*3.7+h*90.));
  return c+(r*position.x+u*position.y)*s*${b.r.toFixed(4)}; }`;
-export function bbDepth(b) { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); m.onBeforeCompile = s => { s.uniforms.bD = V(b.d); s.uniforms.uSunS = U.sun; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec3 uSunS;' + BBV(b)).replace('#include <project_vertex>', 'vec3 bp=bbPos(uSunS,true);vec4 mvPosition=viewMatrix*vec4(bp,1.);gl_Position=projectionMatrix*mvPosition;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D bD; varying vec2 vB;').replace('#include <map_fragment>', 'if(texture2D(bD,vB).a<.45) discard;'); }; m.customProgramCacheKey = () => 'bbd' + b.r; return m; }
+// laluan kedalaman: hanya potongan daun, supaya bahan penuh dikira untuk daun yang nampak sahaja
+export function bbPre(b) { const m = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, alphaToCoverage: true, fog: false }); m.colorWrite = false; m.onBeforeCompile = s => { Object.assign(s.uniforms, { bD: V(b.d), uTime: U.time, uWind: U.wind, uScanH: U.scanH }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;' + BBV(b)).replace('#include <project_vertex>', 'vec3 bp=bbPos(cameraPosition,false);vW=bp;vec4 mvPosition=viewMatrix*vec4(bp,1.);gl_Position=projectionMatrix*mvPosition;').replace('#include <worldpos_vertex>', ''); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D bD; uniform float uScanH; varying vec2 vB; varying vec3 vW;').replace('#include <map_fragment>', `float ba=texture2D(bD,vB).a; float bA=clamp((ba-.5)/max(fwidth(ba),1e-3)+.5,0.,1.); if(ba<.35) discard;
+      #ifdef IMBAS
+      if(vW.y>uScanH && distance(vW.xz,vec2(${MIN.x.toFixed(1)},${(-MIN.n).toFixed(1)}))<400.) discard;
+      #endif`).replace('#include <opaque_fragment>', 'gl_FragColor=vec4(0.,0.,0.,bA);'); }; m.customProgramCacheKey = () => 'bbp' + b.r; return m; }
+export function bbDepth(b) { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); m.onBeforeCompile = s => { s.uniforms.bD = V(b.d); s.uniforms.uSunS = U.sun; s.uniforms.uTime = U.time; s.uniforms.uWind = U.wind; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec3 uSunS;' + BBV(b)).replace('#include <project_vertex>', 'vec3 bp=bbPos(uSunS,true);vec4 mvPosition=viewMatrix*vec4(bp,1.);gl_Position=projectionMatrix*mvPosition;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D bD; varying vec2 vB;').replace('#include <map_fragment>', 'if(texture2D(bD,vB).a<.45) discard;'); }; m.customProgramCacheKey = () => 'bbd' + b.r; return m; }
 export const std = (c, o = {}, d) => dual(new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o }), d);
