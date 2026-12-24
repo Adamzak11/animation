@@ -1,6 +1,6 @@
 # Drawbridge Kuala Terengganu: storyboard versi 3
 
-Status: **menunggu kelulusan. Video belum dirender.** Gambar: `boards/storyboard.jpg`, `boards/dekat.jpg`.
+Status: **siap dirender 24 Disember 2026** (`renders/drawbridge-final.mp4`, 44 s, 1080x1920, 60 fps, -13.9 LUFS, tidak masuk git). Gambar: `boards/storyboard.jpg`, `boards/dekat.jpg`.
 44 saat, 9:16, 1080p 60 fps, 120 BPM. Drop pertama 6 s, drop kedua 26 s (lampu menyala), pukulan akhir 38 s.
 
 | # | Masa | Babak | Apa yang berlaku | Bunyi |
@@ -47,3 +47,9 @@ Status: **menunggu kelulusan. Video belum dirender.** Gambar: `boards/storyboard
 
 ## Kesan cerita, bukan rakaman
 - Ribut, kilat, matahari terbenam, laju jambatan diangkat dan masa lampu menyala atau bertukar warna.
+
+## Muzik dan bunyi
+- Muzik: ElevenLabs `eleven_music_v2_5`, satu versi, trailer epik 120 BPM tanpa vokal. Mentah: `assets/audio/muzik-mentah.mp3`, susunan dalam `tapak.json` (`muzik.potong`).
+- Hentakan pada 6, 26 dan 38 s. Pembukaan asal muzik tidak digunakan kerana kedengaran seram.
+- Kain bendera, suis lampu dan deru jambatan dijana dengan kod dalam `tools/bunyi.py`.
+- `data/laluan.json` dalam git ialah laluan yang dirender.
