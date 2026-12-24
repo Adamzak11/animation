@@ -1,0 +1,342 @@
+[
+ {
+  "id": "1d5a7dc0",
+  "L": 4.553,
+  "depan": "z",
+  "rgh": 0.32,
+  "nama": "Honda City RS",
+  "mat": {
+   "material_6": {
+    "cat": "#ffffff",
+    "peta": 1,
+    "met": 0.1,
+    "r": 0.38
+   },
+   "material_7": {
+    "cat": "#ffffff",
+    "peta": 1,
+    "met": 0.1,
+    "r": 0.38
+   },
+   "material_8": {
+    "cat": "#ffffff",
+    "peta": 1,
+    "met": 0.1,
+    "r": 0.38
+   }
+  },
+  "uid": "1d5a7dc0b3674e779bf88afdd2f4fd46",
+  "oleh": "3DHA",
+  "asal": "Honda City RS",
+  "sumber": "https://sketchfab.com/3d-models/1d5a7dc0b3674e779bf88afdd2f4fd46",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-077/1d5a7dc0b3674e779bf88afdd2f4fd46.glb"
+ },
+ {
+  "id": "387f00b5",
+  "L": 4.334,
+  "depan": "z",
+  "nama": "Honda HR-V",
+  "mat": {
+   "Matte__FF808": {
+    "cat": "#d6d7d6",
+    "met": 0.05,
+    "r": 0.4
+   },
+   "vidros__spec": {
+    "kaca": 0.93
+   },
+   "cinza__env_2": {
+    "r": 0.18
+   },
+   "preto__spec": {
+    "c": "#1a1b1c",
+    "m": 0.2,
+    "r": 0.4
+   },
+   "pretin__env": {
+    "c": "#17181a",
+    "m": 0.1,
+    "r": 0.7
+   },
+   "Matte__FF080": {
+    "c": "#1a1a1b",
+    "m": 0,
+    "r": 0.85
+   },
+   "Matte__FF000": {
+    "c": "#8f9499",
+    "m": 0.9,
+    "r": 0.3
+   },
+   "Matte__FFFFF": {
+    "r": 0.25
+   }
+  },
+  "uid": "387f00b59ff142ec850b993e50848e28",
+  "oleh": "timadrianh",
+  "asal": "Honda HRV",
+  "sumber": "https://sketchfab.com/3d-models/387f00b59ff142ec850b993e50848e28",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-008/387f00b59ff142ec850b993e50848e28.glb"
+ },
+ {
+  "id": "218c3c0c",
+  "L": 3.845,
+  "depan": "z",
+  "nama": "Suzuki Swift",
+  "buang": [
+   "Philippine_License_Plate_Recovered"
+  ],
+  "mat": {
+   "Pearl_Ablaze_Red": {
+    "cat": "#a7adb3",
+    "met": 0.75,
+    "r": 0.36
+   },
+   "WHEEL_BLACK_MAT": {
+    "c": "#2a2c2e",
+    "r": 0.35,
+    "m": 0.8
+   },
+   "PARTS_GLASS_MAT": {
+    "kaca": 0.8
+   }
+  },
+  "uid": "218c3c0c6afd4d0eb343bd50d8868fd0",
+  "oleh": "Casacade Models",
+  "asal": "Suzuki Swift",
+  "sumber": "https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-007/218c3c0c6afd4d0eb343bd50d8868fd0.glb"
+ },
+ {
+  "id": "4e261bd2",
+  "L": 4.615,
+  "depan": "-x",
+  "nama": "Nissan Sylphy",
+  "mat": {
+   "wire_008008136_3": {
+    "cat": "#0f1012",
+    "met": 0.2,
+    "r": 0.32
+   },
+   "wire_006134006_10": {
+    "kaca": 0.72
+   },
+   "sentra_wheel_test_default_17": {
+    "r": 0.28,
+    "m": 0.85
+   }
+  },
+  "uid": "4e261bd2d93a438ebdabf8cc6b41cf58",
+  "oleh": "Davidson",
+  "asal": "Nissan Sentra B17",
+  "sumber": "https://sketchfab.com/3d-models/4e261bd2d93a438ebdabf8cc6b41cf58",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-071/4e261bd2d93a438ebdabf8cc6b41cf58.glb"
+ },
+ {
+  "id": "7674a3bd",
+  "L": 4.475,
+  "depan": "z",
+  "nama": "Hyundai Tucson",
+  "mat": {
+   "varnish": {
+    "cat": "#12305c",
+    "met": 0.45,
+    "r": 0.34
+   },
+   "glass": {
+    "kaca": 0.72
+   },
+   "chrome": {
+    "m": 1,
+    "r": 0.12
+   },
+   "metal": {
+    "m": 0.95,
+    "r": 0.28
+   },
+   "metal_dark": {
+    "m": 0.8,
+    "r": 0.35,
+    "c": "#4a4c4f"
+   },
+   "brakelights_red": {
+    "r": 0.15,
+    "c": "#a80a0a"
+   },
+   "brakes": {
+    "c": "#77797b",
+    "m": 0.6,
+    "r": 0.4
+   }
+  },
+  "uid": "7674a3bd168a451daf73fc0a33d39589",
+  "oleh": "razor24",
+  "asal": "2015 Hyundai Tucson",
+  "sumber": "https://sketchfab.com/3d-models/7674a3bd168a451daf73fc0a33d39589",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-037/7674a3bd168a451daf73fc0a33d39589.glb"
+ },
+ {
+  "id": "554a6a4d",
+  "L": 4.4,
+  "depan": "z",
+  "nama": "Nissan NV200",
+  "mat": {
+   "Material.014": {
+    "polos": 1,
+    "cat": "#d6d7d6",
+    "met": 0,
+    "r": 0.42
+   },
+   "puertas_tras": {
+    "polos": 1,
+    "cat": "#d6d7d6",
+    "met": 0,
+    "r": 0.42
+   },
+   "puertas": {
+    "polos": 1,
+    "cat": "#d6d7d6",
+    "met": 0,
+    "r": 0.42
+   },
+   "cofre": {
+    "polos": 1,
+    "cat": "#d6d7d6",
+    "met": 0,
+    "r": 0.42
+   },
+   "Material.006": {
+    "kaca": 0.85
+   },
+   "cristlaatixq": {
+    "kaca": 0.9
+   },
+   "crist_der": {
+    "kaca": 0.9
+   },
+   "critastras": {
+    "kaca": 0.9
+   }
+  },
+  "uid": "554a6a4d30d342f2aca8735aaa69f954",
+  "oleh": "memoov",
+  "asal": "FedEx van",
+  "sumber": "https://sketchfab.com/3d-models/554a6a4d30d342f2aca8735aaa69f954",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-104/554a6a4d30d342f2aca8735aaa69f954.glb"
+ },
+ {
+  "id": "c8c2a4c0",
+  "L": 1.98,
+  "depan": "z",
+  "rgh": 0.42,
+  "nama": "Motosikal 125cc",
+  "buang": [
+   "ground"
+  ],
+  "uid": "c8c2a4c00c464c99969b1fc7503b14d2",
+  "oleh": "Peter Tilley",
+  "asal": "125cc Naked Motorcycle",
+  "sumber": "https://sketchfab.com/3d-models/c8c2a4c00c464c99969b1fc7503b14d2",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-064/c8c2a4c00c464c99969b1fc7503b14d2.glb"
+ },
+ {
+  "id": "2f894eb7",
+  "L": 15,
+  "depan": "x",
+  "selam": 1.55,
+  "nama": "Bot nelayan besar",
+  "uid": "2f894eb760ca49eca14c38c2d49058a1",
+  "oleh": "Aurélien Duval",
+  "asal": "Fishing boat",
+  "sumber": "https://sketchfab.com/3d-models/2f894eb760ca49eca14c38c2d49058a1",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-131/2f894eb760ca49eca14c38c2d49058a1.glb"
+ },
+ {
+  "id": "649c006b",
+  "L": 12,
+  "depan": "x",
+  "selam": 0.72,
+  "rgh": 0.5,
+  "nama": "Bot nelayan kecil",
+  "uid": "649c006b72e748bf84e7cda011faaff2",
+  "oleh": "masterjack20",
+  "asal": "Fishing Boat",
+  "sumber": "https://sketchfab.com/3d-models/649c006b72e748bf84e7cda011faaff2",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-036/649c006b72e748bf84e7cda011faaff2.glb"
+ },
+ {
+  "id": "35038e5b",
+  "L": 9.5,
+  "depan": "z",
+  "selam": 0.5,
+  "nama": "Bot penumpang kayu",
+  "uid": "35038e5b626b4609984f75e4cb978f7d",
+  "oleh": "jorandp",
+  "asal": "Longtail boat",
+  "sumber": "https://sketchfab.com/3d-models/35038e5b626b4609984f75e4cb978f7d",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-124/35038e5b626b4609984f75e4cb978f7d.glb"
+ },
+ {
+  "id": "09a9fc4a",
+  "L": 9,
+  "depan": "-x",
+  "selam": 0.55,
+  "nama": "Bot laju",
+  "mat": {
+   "02___Default": {
+    "r": 0.22,
+    "c": "#dcdddc"
+   },
+   "04___Default": {
+    "r": 0.15
+   },
+   "chrome": {
+    "r": 0.12
+   }
+  },
+  "uid": "09a9fc4a0061464fba1bc3ba76848869",
+  "oleh": "Miguelangelo Rosario",
+  "asal": "Small Yacht",
+  "sumber": "https://sketchfab.com/3d-models/09a9fc4a0061464fba1bc3ba76848869",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-003/09a9fc4a0061464fba1bc3ba76848869.glb"
+ },
+ {
+  "id": "e9d41543",
+  "L": 27,
+  "depan": "x",
+  "selam": 1.25,
+  "nama": "Kapal persiaran 27 m",
+  "mat": {
+   "Paint_1": {
+    "c": "#d9dbdb",
+    "r": 0.22
+   },
+   "Paint_2": {
+    "r": 0.22,
+    "c": "#dcdedd"
+   },
+   "Material_29": {
+    "r": 0.25,
+    "c": "#dcdedd"
+   },
+   "Paint_3": {
+    "c": "#07090b",
+    "r": 0.05
+   },
+   "Metal": {
+    "c": "#c4c8cb",
+    "m": 1,
+    "r": 0.2
+   },
+   "Custom_2": {
+    "c": "#0b1f4e",
+    "r": 0.4
+   }
+  },
+  "uid": "e9d4154300bc4fcb9580e4fea8894758",
+  "oleh": "ahmetksoku",
+  "asal": "peri yacht 27m",
+  "sumber": "https://sketchfab.com/3d-models/e9d4154300bc4fcb9580e4fea8894758",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-127/e9d4154300bc4fcb9580e4fea8894758.glb"
+ }
+]
