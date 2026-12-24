@@ -90,3 +90,10 @@ Abang Din dan Aina ialah watak rekaan. Video itu sendiri menyatakannya dalam tul
 5. **Peta:** sempadan negeri daripada data terbuka, dengan garis laluan yang dilukis ikut masa.
 6. **Kad, cop dan sari kata:** lapisan HTML di atas 3D.
 7. **Gabung:** kilauan putih antara babak, muzik, dan satu kesan bunyi untuk setiap babak.
+
+## 9. Cara semakan dan perkara belum pasti
+
+- **rea-video:** mengesan 9 babak yang sama. Penilaian automatiknya ialah 3D atau kod untuk 8 babak, dengan keyakinan 36–80%. Babak 2 (hujan) diteka "video AI" 57%.
+- **Babak 2 bukan video AI, menurut semakan bingkai.** Tulisan pada papan tanda, segi pada pokok dan bentuk lori kekal tepat sepanjang 7 saat. Hujan dan garis pita video mungkin mengelirukan alat itu.
+- **Laporan penuh rea-video tidak siap.** Semakan Gemini di dalamnya gagal (pelayan sibuk, kemudian kuota habis), jadi saya hentikan. Jadual babak datang daripada semakan bingkai sendiri, dan skrip suara daripada sari kata di skrin yang sepadan dengan transkripsi Gemini.
+- **Belum pasti:** alat sebenar yang digunakan pembuat, sama ada suara itu AI, sumber muzik dan tempo.
