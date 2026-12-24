@@ -19,7 +19,7 @@
   "s": 8.9,
   "t": "7–9 s",
   "n": "Menuju jambatan",
-  "a": "Terbang laju di atas jalan dari arah bandar, ikut arah kereta. Tulisan KUALA TERENGGANU keluar.",
+  "a": "Terbang laju di atas jalan dari arah bandar, bersama Proton Waja dan kapcai. Tulisan KUALA TERENGGANU keluar.",
   "k": "Rendah atas dek, senget ikut selekoh",
   "b": "Rentak penuh",
   "x": "mula"
@@ -44,24 +44,24 @@
   "s": 17.56,
   "t": "16–17.5 s",
   "n": "Kilat",
-  "a": "Dua kilat menyambar di belakang jambatan. Seluruh sungai menyala sekejap.",
-  "k": "Hampir diam, 4 m atas air",
+  "a": "Dua kilat menyambar di belakang jambatan. Dalam hujan, dron nampak bot nelayan dengan bendera ADAMZAK11.",
+  "k": "Mengejar bot dari belakang, 7 m atas air",
   "b": "Guruh tepat pada kilat"
  },
  {
-  "s": 20.6,
-  "t": "18–21 s",
-  "n": "Hujan reda",
-  "a": "Langit terbuka, cahaya petang kena pada corak bintang di menara.",
-  "k": "Naik mengelilingi menara utara",
-  "b": "Muzik perlahan, melodi mula"
+  "s": 18.8,
+  "t": "18–20 s",
+  "n": "Bendera ADAMZAK11",
+  "a": "Hujan reda, matahari petang keluar. Bendera ADAMZAK11 berkibar betul-betul di depan jambatan.",
+  "k": "Ikut rapat di belakang bendera, 6–11 m, kemudian naik melepasinya",
+  "b": "Muzik perlahan, melodi mula, bunyi kain berkibar"
  },
  {
   "s": 23.6,
-  "t": "21–24 s",
+  "t": "20–24 s",
   "n": "Jambatan diangkat",
   "a": "Kereta berhenti beratur dan jambatan mula terbuka.",
-  "k": "Dari atas bumbung, berpusing ke timur",
+  "k": "Naik mengelilingi menara utara, kemudian dari atas bumbung",
   "b": "Muzik membina, dram makin rapat"
  },
  {
@@ -84,7 +84,7 @@
   "s": 27.3,
   "t": "27–28 s",
   "n": "Terjun di celah jambatan",
-  "a": "Terbang di antara dua daun jambatan yang terangkat. Bot bercahaya lalu di bawah.",
+  "a": "Terbang di antara dua daun jambatan yang terangkat. Bot bendera bercahaya di depan.",
   "k": "Laju, 30 m atas air",
   "b": "Rentak penuh, desir"
  },
@@ -124,7 +124,7 @@
   "s": 43,
   "t": "38–44 s",
   "n": "Babak akhir",
-  "a": "Pukulan akhir, dron undur. Jambatan penuh bercahaya dengan pantulan, tajuk keluar.",
+  "a": "Pukulan akhir, dron undur. Jambatan penuh bercahaya dengan pantulan. Tajuk DRAWBRIDGE keluar, tanpa nama.",
   "k": "Undur dan turun perlahan",
   "b": "Pukulan akhir, gema panjang",
   "x": true

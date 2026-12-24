@@ -8,7 +8,9 @@
 - Langit, tekstur dan pokok: Poly Haven, CC0. Langit malam: `qwantani_moonrise_puresky`. Fail besar tidak masuk git: `assets/pbr`, `assets/sky`, `assets/model`.
 
 ## Kereta dan motosikal (calon, belum dimasukkan ke dalam video)
-Berlabel CC Attribution (CC BY 4.0) di Sketchfab, dimuat turun melalui set data Objaverse. Pembuat mesti dikreditkan. Warna diubah oleh kami.
+Berlabel CC Attribution (CC BY 4.0) di Sketchfab, dimuat turun melalui set data Objaverse. Pembuat mesti dikreditkan. Perubahan oleh kami: warna, jumlah segi tiga diringkaskan (`tools/ringkas-model.mjs`, tetapan `data/ringkas-waja.json`), plat hitam tanpa nombor, penunggang ditambah. Fail dalam `assets/kenderaan/`.
+
+Baris kredit untuk kapsyen: `Model 3D: Proton Waja oleh thilath, motosikal oleh Bandit.545 (Sketchfab, CC BY 4.0). Peta © OpenStreetMap contributors`
 
 | Nama | Pembuat | Sumber |
 |---|---|---|

@@ -14,11 +14,15 @@ def titik(az, jauh, z): a = np.radians(az); return (PE + J * jauh * np.sin(a), P
 _r = np.radians(2.7)
 def D(x, y): return (.8 + x * np.cos(_r) - y * np.sin(_r), 1.55 + x * np.sin(_r) + y * np.cos(_r))   # paksi jambatan (x = ke timur merentas jalan, y = ke utara sepanjang jalan) -> dunia
 def b(masa, x, y, z, lx, ly, lz, fov): return (masa, (*D(x, y), z), (*D(lx, ly), lz), fov)
+BT = next(q for q in TP['bot'] if q.get('tanda'))   # bot bendera: bergerak lurus; bendera di buritan
+def bot(masa): (x0, y0), (x1, y1) = BT['p']; l = np.hypot(x1 - x0, y1 - y0); u = (BT['s'] + BT['v'] * masa) / l; return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+def ekor(masa, jauh, sisi, z, lz, fov): e, n = bot(masa); return (masa, (e - 9.05 - jauh, n - 1.36 + sisi, z), (0, 0, lz), fov)   # kamera mengekor bendera: jauh = meter di belakang bendera, sisi = meter ke utara
 KUNCI = [
     b(0, -238, -16, 3.2, 0, 0, 44, 60), b(2.4, -228, -18, 5, 0, 0, 45, 60), b(4.2, -214, -30, 28, 0, 0, 42, 61), b(5.2, -202, -58, 62, 0, 0, 36, 61), b(DROP, -184, -96, 86, 0, 0, 30, 62),   # imbasan dari air, naik
     b(7, -128, -152, 84, 0, -8, 31, 68), b(8, -54, -182, 63, 0, -20, 33, 74), b(8.9, -7, -156, 43, 0, 0, 37, 79), b(9.9, 0, -95, 33.5, 0, 38, 38, 84), b(10.8, 0, -39, 32.5, 0, 70, 37, 86), b(11.7, 0, 24, 33.5, -2, 120, 33, 86),   # menyelinap di bawah dua jambatan kaca
-    b(12.6, -8, 82, 37, -66, 150, 22, 80), b(13.6, -58, 116, 30, -130, 62, 18, 76), b(14.6, -116, 96, 16, -46, 10, 36, 73), b(15.5, -152, 56, 8, 0, 4, 44, 68), b(16.5, -170, 8, 5, 0, 0, 46, 64), b(17.5, -168, -22, 4.2, 0, 0, 47, 62), b(REDA, -165, -28, 4.6, 0, 0, 47, 62),   # rendah atas air dalam ribut
-    b(19.4, -146, 10, 24, 0, 0, 46, 61), b(20.9, -100, 82, 62, 0, 4, 42, 61), b(22.4, -8, 124, 92, 0, 0, 40, 61), b(23.9, 88, 92, 82, 0, 0, 36, 60), b(25.1, 142, 34, 56, 0, 0, 35, 60), b(DROP2, 150, 4, 46, 0, 0, 34, 60),   # naik mengelilingi menara, matahari terbenam, jambatan diangkat
+    b(12.6, -8, 82, 37, -66, 150, 22, 80), b(13.6, -58, 116, 30, -130, 62, 18, 76), b(14.6, -116, 96, 16, -46, 10, 36, 73), b(15.5, -160, 62, 8, 0, 4, 40, 68), b(16.5, -192, 24, 5.6, 0, 0, 34, 64), ekor(17.4, 21, 2.5, 6.6, 26, 62),   # rendah atas air dalam ribut, bot bendera di depan
+    ekor(18.1, 11.5, .9, 7.9, 20, 61), ekor(18.8, 7.6, .4, 8.3, 19, 60), ekor(19.4, 5.6, .7, 8.7, 20, 60), ekor(19.95, -1.5, 4.6, 13, 28, 61),   # mengekor bendera ADAMZAK11, kemudian naik melepasinya
+    b(20.7, -114, 26, 31, 0, 2, 40, 62), b(21.5, -82, 66, 60, 0, 4, 42, 61), b(22.5, -14, 112, 88, 0, 0, 40, 61), b(23.9, 88, 92, 82, 0, 0, 36, 60), b(25.1, 142, 34, 56, 0, 0, 35, 60), b(DROP2, 150, 4, 46, 0, 0, 34, 60),   # naik mengelilingi menara, matahari terbenam, jambatan diangkat
     b(27, 108, 0, 39, 0, 0, 34, 70), b(27.9, 48, -1, 32, -40, -12, 32, 82), b(28.55, 6, -2, 29, -30, -42, 40, 86), b(29.25, -36, -4, 28, -18, -42, 46, 86), b(30.2, -80, -26, 28, -12, -36, 46, 78),   # terjun di celah jambatan terbuka, memusing menara
     b(31.2, -98, 8, 25, 0, -4, 43, 72), b(32.4, -122, 60, 20, 0, 6, 42, 66), b(33.5, -120, 104, 32, 0, 14, 46, 64), b(34.8, -86, 92, 56, 2, 24, 54, 66), b(36, -60, 84, 86, 4, -8, 54, 67), b(37.2, -54, 90, 114, 8, -80, 36, 66), b(AKHIR, -60, 100, 116, 4, -50, 36, 64),   # naik sisi menara, bandar nampak
     b(39.6, -98, 126, 88, 0, -8, 30, 60), b(42, -148, 142, 42, 0, 0, 10, 57), b(T, -160, 148, 32, 0, 0, 7, 56)]   # undur, tajuk
@@ -45,7 +49,7 @@ SI = DROP - 1.4; scanH = np.where(t < SI, .2 + (H + 1.5) * sm(np.clip((t - .2) /
 def kilat(tt): u = t - tt; return np.where(u < 0, 0, np.where(u < .06, 1, np.exp(-np.maximum(u - .06, 0) / .2))) * (u < 1.2)
 tl = np.maximum(t - DROP2, 0); lampR = np.where(t < DROP2, 0, 30 + 95 * tl + 150 * tl ** 2 + 60 * tl ** 3); neon = np.where(t < DROP2, 0, I([DROP2, DROP2 + .05, DROP2 + .1, DROP2 + .17, DROP2 + .24, DROP2 + .5, DROP2 + 1.6], [1.5, 1.4, .35, .3, 1.5, 1.35, 1]))   # jambatan berkelip sekali, kemudian menyala; bandar menyusul
 warna = sm(I([30, 30.12], [0, 1])) + sm(I([34, 34.12], [0, 1])) + sm(I([AKHIR, AKHIR + .6], [0, 1])); buka = sm(I(MS['angkat'], [0, 1])) - sm(I(MS['turun'], [0, 1]))
-O = dict(cam=p, yaw=y, pitch=q, roll=roll, fov=f, mx=mx, wave=wave, scanH=scanH, langit=I([DROP + .2, DROP + 3.2], [0, 2]), rain=sm(I([HUJAN + .1, HUJAN + 1.2], [0, 1])) * (1 - sm(I([REDA, REDA + 1.3], [0, 1]))), drops=.85 * sm(I([HUJAN + .7, HUJAN + 1.6], [0, 1])) * (1 - sm(I([REDA + 1, REDA + 4], [0, 1]))),
+O = dict(cam=p, yaw=y, pitch=q, roll=roll, fov=f, mx=mx, wave=wave, scanH=scanH, langit=I([DROP + .2, DROP + 3.2], [0, 2]), rain=sm(I([HUJAN + .1, HUJAN + 1.2], [0, 1])) * (1 - sm(I([REDA - .5, REDA + .35], [0, 1]))), drops=.85 * sm(I([HUJAN + .7, HUJAN + 1.6], [0, 1])) * (1 - sm(I([REDA - .4, REDA + .4], [0, 1]))),
  wet=sm(I([HUJAN - .1, HUJAN + 1.4], [0, 1])) * I([0, REDA, DROP2, T], [1, 1, .8, .55]), b1=kilat(K1), b2=kilat(K2) * .75, far=kilat(MS['kilatJauh']) * .45, cerah=np.ones(N), naik=sm(I([0, .5], [0, 1])), neon=neon, lampR=lampR, warna=warna, buka=buka, wind=I([0, HUJAN - 1, HUJAN + 1, REDA, REDA + 3, T], [.5, .6, 2, 2, .7, .5]))
 json.dump({'fps': FPS, 'kunci': ['e', 'n', 'z'] + list(O)[1:], 'mood': M, 'data': [[round(float(z), 5) for z in np.concatenate([np.atleast_1d(O[c][i]) for c in O])] for i in range(N)]}, open('data/laluan.json', 'w'), separators=(',', ':'))
 # semakan: jarak 3D dari jambatan (node scene/render.mjs 270 kerja/x bucu -> kerja/bucu0.f32, bucu1.f32), bangunan jiran, air dan tanah, halaju, pusingan
@@ -62,6 +66,13 @@ for i in range(0, N, 3):
     for P_, h_ in KT:
         if z < h_ + 4 and cv2.pointPolygonTest(P_.astype('f4'), (float(e), float(n)), True) > -5: bad.append((t[i], 'bangunan jiran', round(float(h_), 1)))
     if z < (16 if darat else 1.6): bad.append((t[i], 'terlalu rendah atas ' + ('darat' if darat else 'air'), round(float(z), 1)))
+PJB = {'lautDalam': (17, 9.2), 'pukatHijau': (12.5, 6)}; rb = np.full(N, 99.)   # jarak kamera dari kotak setiap bot (bendera termasuk)
+for B in TP['bot']:
+    P_ = np.array(B['p'], float); s_ = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P_, axis=0).T))]); u = B['s'] + B['v'] * t; c = np.stack([np.interp(u, s_, P_[:, i]) for i in (0, 1)], 1); w_ = np.clip(np.searchsorted(s_, u) - 1, 0, len(P_) - 2); h = P_[w_ + 1] - P_[w_]; h /= np.linalg.norm(h, axis=1)[:, None]; L_, H_ = PJB.get(B['jenis'], (9, 3)); q_ = p[:, :2] - c; a_ = (q_ * h).sum(1); m_ = q_[:, 0] * -h[:, 1] + q_[:, 1] * h[:, 0]
+    rb = np.minimum(rb, np.linalg.norm([np.maximum(abs(a_) - L_ / 2, 0), np.maximum(abs(m_) - 2.4, 0), np.maximum(p[:, 2] - H_, 0)], axis=0))
+    if B.get('tanda'): z_ = (a_ + 9.05) * 1.0; print('bendera: jarak kamera', ' '.join(f'{x:.1f}s {np.linalg.norm([z_[int(x * 60)], m_[int(x * 60)] + 1.36, p[int(x * 60), 2] - 7.1]):.1f}m' for x in np.arange(17, 20.6, .4)))
+for i in np.where(rb < 1.4)[0]: bad.append((t[i], 'bot', round(float(rb[i]), 1)))
+print('jarak minimum dari bot', rb.min().round(1), 'm pada', t[rb.argmin()].round(2), 's')
 print('jarak minimum dari jambatan', rasa.min().round(1), 'm pada', t[rasa.argmin()].round(2), 's; halaju maks', sp.max().round(1), 'm/s pada', t[sp.argmax()].round(2), 's; pusingan maks', np.degrees(abs(np.gradient(y, 1 / FPS))).max().round(), 'darjah/s pada', float(t[np.argmax(abs(np.gradient(y)))].round(2)), 's; senget', roll.min().round(), roll.max().round())
 kump = []
 for a, s, x in bad:

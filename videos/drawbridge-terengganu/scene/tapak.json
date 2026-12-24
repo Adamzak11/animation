@@ -248,13 +248,12 @@
  "tajuk": {
   "mula": "KUALA TERENGGANU",
   "tempat": "Kuala Terengganu, Terengganu",
-  "tanda": "Adamzak11",
   "kredit": "Peta © OpenStreetMap contributors"
  },
  "papan": {
   "tajuk": "Drawbridge Kuala Terengganu",
-  "nota": "Storyboard versi 2. 44 saat, 9:16, 1080p 60 fps. Gambar diambil terus daripada model 3D, ikut laluan kamera yang akan digunakan dalam video.",
-  "kaki": "Langit, tekstur dan pokok: Poly Haven (CC0). Jalan, tebing dan bangunan jiran: © OpenStreetMap contributors (ODbL). Hujan, kilat, laju jambatan diangkat dan masa lampu menyala ialah kesan cerita."
+  "nota": "Storyboard versi 3. 44 saat, 9:16, 1080p 60 fps. Gambar diambil terus daripada model 3D, ikut laluan kamera yang akan digunakan dalam video.",
+  "kaki": "Langit, tekstur dan pokok: Poly Haven (CC0). Jalan, tebing dan bangunan jiran: © OpenStreetMap contributors (ODbL). Proton Waja: thilath, CC BY 4.0. Motosikal: Bandit.545, CC BY 4.0. Hujan, kilat, laju jambatan diangkat dan masa lampu menyala ialah kesan cerita."
  },
  "garis": 2.6,
  "imbasJauh": 900,
@@ -1393,31 +1392,23 @@
  ],
  "bot": [
   {
-   "jenis": "persiaran",
-   "s": 132,
-   "v": 5.2,
+   "jenis": "lautDalam",
+   "tanda": "Adamzak11",
+   "s": 58,
+   "v": 7,
    "p": [
     [
      -330,
-     14
-    ],
-    [
-     -60,
-     -4
-    ],
-    [
-     60,
-     -6
+     0
     ],
     [
      420,
-     -40
+     0
     ]
    ]
   },
   {
-   "jenis": "nelayan",
-   "warna": "biru",
+   "jenis": "pantaiBiru",
    "s": 70,
    "v": 6.5,
    "p": [
@@ -1444,13 +1435,12 @@
    ]
   },
   {
-   "jenis": "nelayan",
-   "warna": "merah",
+   "jenis": "pukatHijau",
    "s": 0,
    "v": 0,
    "p": [
     [
-     -150,
+     -152,
      -88
     ],
     [
@@ -1460,24 +1450,22 @@
    ]
   },
   {
-   "jenis": "nelayan",
-   "warna": "hijau",
+   "jenis": "pantaiHijau",
    "s": 0,
    "v": 0,
    "p": [
     [
      -128,
-     -92
+     -95
     ],
     [
      -100,
-     -95
+     -97
     ]
    ]
   },
   {
-   "jenis": "nelayan",
-   "warna": "hijau",
+   "jenis": "pantaiOren",
    "s": 60,
    "v": 4,
    "p": [
@@ -1496,9 +1484,8 @@
    ]
   },
   {
-   "jenis": "nelayan",
-   "warna": "merah",
-   "s": 40,
+   "jenis": "pantaiKuning",
+   "s": 130,
    "v": 3,
    "p": [
     [
@@ -1507,20 +1494,20 @@
     ],
     [
      -420,
-     34
+     50
     ],
     [
      -200,
-     44
+     62
     ],
     [
      -60,
-     60
+     70
     ]
    ]
   },
   {
-   "jenis": "persiaran",
+   "jenis": "lautDalam",
    "s": 0,
    "v": 0,
    "p": [

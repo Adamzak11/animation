@@ -5,7 +5,7 @@ export { TP };
 export const MIN = { x: TP.pusat[0], n: TP.pusat[1] }; // pusat gelombang warna
 const PK = TP.petak, f4 = v => Number(v).toFixed(4);
 const V = v => ({ value: v });
-export const U = { wave: V(1e5), scanH: V(1e4), wet: V(0), sun: V(new THREE.Vector3(0, 1, 0)), sunC: V(new THREE.Color()), ao: V(null), og: V(null), or: V(null), om: V(null), hor: V(null), horG: V(1), horR: V(0), refl: V(null), reflM: V(new THREE.Matrix4()), reflOn: V(0), time: V(0), wind: V(0), rainA: V(0), neon: V(0), wn: V(null), lampR: V(0), lp: V(null), pal: V(Array.from({ length: 6 }, () => new THREE.Vector3())) };
+export const U = { kam: V(new THREE.Vector3()), wave: V(1e5), scanH: V(1e4), wet: V(0), sun: V(new THREE.Vector3(0, 1, 0)), sunC: V(new THREE.Color()), ao: V(null), og: V(null), or: V(null), om: V(null), hor: V(null), horG: V(1), horR: V(0), refl: V(null), reflM: V(new THREE.Matrix4()), reflOn: V(0), time: V(0), wind: V(0), rainA: V(0), neon: V(0), wn: V(null), lampR: V(0), lp: V(null), pal: V(Array.from({ length: 6 }, () => new THREE.Vector3())) };
 export const NYALA = []; // bahan yang menyala waktu malam: {m, k (kuat), r (jejari dari jambatan)}
 export const nyala = (m, warna, k, r = 0) => { m.emissive.set(warna); m.emissiveIntensity = 0; NYALA.push({ m, k, r }); return m; };
 const TX = {}, AVG = {}, L = new THREE.TextureLoader();
