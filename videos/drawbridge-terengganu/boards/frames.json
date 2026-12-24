@@ -1,0 +1,132 @@
+[
+ {
+  "s": 2.6,
+  "t": "0–6 s",
+  "n": "Imbasan biru",
+  "a": "Skrin gelap. Garisan cahaya biru naik dari air dan melukis menara satu demi satu.",
+  "k": "Rendah atas sungai, kemudian mula naik",
+  "b": "Denyut bas, desir imbasan"
+ },
+ {
+  "s": 6.7,
+  "t": "6 s",
+  "n": "Warna merebak",
+  "a": "DROP PERTAMA: gelombang cahaya pecah dari tengah jambatan dan menukar garisan biru kepada warna sebenar.",
+  "k": "Tinggi di sebelah barat daya, mula menjunam",
+  "b": "Drop, dentuman, desir gelombang"
+ },
+ {
+  "s": 8.9,
+  "t": "7–9 s",
+  "n": "Menuju jambatan",
+  "a": "Terbang laju di atas jalan dari arah bandar, ikut arah kereta. Tulisan KUALA TERENGGANU keluar.",
+  "k": "Rendah atas dek, senget ikut selekoh",
+  "b": "Rentak penuh",
+  "x": "mula"
+ },
+ {
+  "s": 10.3,
+  "t": "10–11 s",
+  "n": "Bawah jambatan kaca",
+  "a": "Menyelinap di bawah dua jambatan kaca berturut-turut.",
+  "k": "Lurus di tengah jalan, 32 m atas air",
+  "b": "Desir kiri kanan setiap kali lalu"
+ },
+ {
+  "s": 15.0,
+  "t": "12–15 s",
+  "n": "Ribut turun",
+  "a": "Awan gelap, hujan lebat, titik air pada lensa.",
+  "k": "Turun rendah atas air di sebelah barat",
+  "b": "Hujan, angin, dram laju"
+ },
+ {
+  "s": 17.56,
+  "t": "16–17.5 s",
+  "n": "Kilat",
+  "a": "Dua kilat menyambar di belakang jambatan. Seluruh sungai menyala sekejap.",
+  "k": "Hampir diam, 4 m atas air",
+  "b": "Guruh tepat pada kilat"
+ },
+ {
+  "s": 20.6,
+  "t": "18–21 s",
+  "n": "Hujan reda",
+  "a": "Langit terbuka, cahaya petang kena pada corak bintang di menara.",
+  "k": "Naik mengelilingi menara utara",
+  "b": "Muzik perlahan, melodi mula"
+ },
+ {
+  "s": 23.6,
+  "t": "21–24 s",
+  "n": "Jambatan diangkat",
+  "a": "Kereta berhenti beratur dan jambatan mula terbuka.",
+  "k": "Dari atas bumbung, berpusing ke timur",
+  "b": "Muzik membina, dram makin rapat"
+ },
+ {
+  "s": 25.2,
+  "t": "24–26 s",
+  "n": "Matahari terbenam",
+  "a": "Matahari turun di belakang jambatan yang terbuka. Langit makin gelap.",
+  "k": "Melihat ke barat, menghala ke celah jambatan",
+  "b": "Muzik naik, senyap sekejap sebelum drop"
+ },
+ {
+  "s": 26.4,
+  "t": "26 s",
+  "n": "LAMPU MENYALA",
+  "a": "DROP KEDUA: malam. Lampu jambatan berkelip sekali, kemudian semuanya menyala. Bandar menyusul.",
+  "k": "Mula terjun ke celah jambatan",
+  "b": "Drop paling besar, bunyi suis lampu"
+ },
+ {
+  "s": 27.3,
+  "t": "27–28 s",
+  "n": "Terjun di celah jambatan",
+  "a": "Terbang di antara dua daun jambatan yang terangkat. Bot bercahaya lalu di bawah.",
+  "k": "Laju, 30 m atas air",
+  "b": "Rentak penuh, desir"
+ },
+ {
+  "s": 30.35,
+  "t": "29–30 s",
+  "n": "Menara dari dekat",
+  "a": "Warna lampu bertukar ikut rentak. Garisan LED dan corak bintang bercahaya.",
+  "k": "Berpusing rapat pada menara selatan",
+  "b": "Hentakan tepat pada tukar warna"
+ },
+ {
+  "s": 32.9,
+  "t": "31–33 s",
+  "n": "Pantulan di sungai",
+  "a": "Jambatan ditutup semula. Warna lampu berkilau pada air.",
+  "k": "Rendah di sebelah barat, menghala ke utara",
+  "b": "Melodi utama"
+ },
+ {
+  "s": 35.2,
+  "t": "34–35 s",
+  "n": "Naik di sisi menara",
+  "a": "Warna bertukar lagi, merah dan putih. Kereta bergerak semula dengan lampu menyala.",
+  "k": "Naik dari dek ke puncak menara",
+  "b": "Dram makin laju"
+ },
+ {
+  "s": 37.6,
+  "t": "36–38 s",
+  "n": "Bandar bercahaya",
+  "a": "Lampu Kuala Terengganu nampak sampai ke ufuk, lalu lintas mengalir di atas jambatan.",
+  "k": "Atas puncak, 115 m",
+  "b": "Kemuncak muzik"
+ },
+ {
+  "s": 43,
+  "t": "38–44 s",
+  "n": "Babak akhir",
+  "a": "Pukulan akhir, dron undur. Jambatan penuh bercahaya dengan pantulan, tajuk keluar.",
+  "k": "Undur dan turun perlahan",
+  "b": "Pukulan akhir, gema panjang",
+  "x": true
+ }
+]

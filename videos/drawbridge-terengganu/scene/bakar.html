@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Bakar pokok 3D (CC0, Poly Haven) kepada atlas imej: 4 azimut x 3 ketinggian pandangan, warna + normal
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const S = 512, R = new THREE.WebGLRenderer({ alpha: true, preserveDrawingBuffer: true, antialias: false }); R.setSize(S * 4, S * 3); document.body.append(R.domElement); R.outputColorSpace = THREE.LinearSRGBColorSpace;
+window.bake = async (name, pick) => {
+  const g = (await new GLTFLoader().loadAsync(`/assets/model/${name}/${name}.gltf`)).scene; let root = g; const kids = g.children; if (pick != null && kids[pick]) root = kids[pick];
+  const list = []; root.traverse(o => o.isMesh && list.push(o)); const sc = new THREE.Scene(); root.position.set(0, 0, 0); sc.add(root); sc.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(root), c = bb.getCenter(new THREE.Vector3()), z = bb.getSize(new THREE.Vector3()), r = Math.max(Math.hypot(z.x, z.z), Math.hypot(z.y, Math.min(z.x, z.z) * .6)) / 2 * 1.0;
+  const mk = n => { for (const o of list) { const t = o.userData.m ||= o.material; o.material = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { m: { value: t.map }, h: { value: z.y } }, vertexShader: 'varying vec2 u;varying vec3 n;varying float y;void main(){u=uv;n=normalMatrix*normal;y=(modelMatrix*vec4(position,1.)).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: n ? 'varying vec2 u;varying vec3 n;uniform sampler2D m;void main(){vec4 t=texture2D(m,u);if(t.a<.5)discard;vec3 q=normalize(n);if(!gl_FrontFacing)q=-q;gl_FragColor=vec4(q*.5+.5,1.);}' : 'varying vec2 u;varying float y;uniform sampler2D m;uniform float h;void main(){vec4 t=texture2D(m,u);if(t.a<.5)discard;gl_FragColor=vec4(pow(t.rgb,vec3(1./2.2)),1.);}' }); } };
+  const out = {}; for (const n of [0, 1]) { mk(n); R.setClearColor(n ? 0x8080ff : 0x000000, 0); R.setScissorTest(false); R.clear(); R.setScissorTest(true); R.autoClear = false;
+    for (let e = 0; e < 3; e++) for (let a = 0; a < 4; a++) { const el = [.06, .5, 1.0][e], az = a * Math.PI / 2 + .3, d = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)); const cam = new THREE.OrthographicCamera(-r, r, r, -r, .1, r * 8); cam.position.copy(c).addScaledVector(d, r * 4); cam.lookAt(c); R.setViewport(a * S, e * S, S, S); R.setScissor(a * S, e * S, S, S); R.render(sc, cam); }
+    out[n ? 'n' : 'd'] = R.domElement.toDataURL('image/png').split(',')[1]; }
+  return { ...out, h: z.y, w: Math.hypot(z.x, z.z), r, cy: c.y - bb.min.y, kids: kids.map(k => k.name), mats: list.map(o => (o.userData.m.name + ':' + (o.geometry.index?.count || 0) / 3)) };
+}; window.ready = 1;
+</script>

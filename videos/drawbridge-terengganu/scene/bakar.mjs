@@ -1,0 +1,7 @@
+// node scene/bakar.mjs <model> [anak]  ->  data/pokok-<model>.png dan -n.png
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
+const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright'), root = path.resolve(import.meta.dirname, '..'), [, , name, pick] = process.argv, T = { '.html': 'text/html', '.js': 'text/javascript', '.gltf': 'application/json' };
+const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('console', m => m.type() === 'error' && console.log('ERR', m.text().slice(0, 400)));
+await p.goto(`http://localhost:${srv.address().port}/scene/bakar.html`); await p.waitForFunction('window.ready'); const r = await p.evaluate(([n, k]) => window.bake(n, k), [name, pick ? +pick : null]);
+fs.writeFileSync(`${root}/data/pokok-${name}.png`, Buffer.from(r.d, 'base64')); fs.writeFileSync(`${root}/data/pokok-${name}-n.png`, Buffer.from(r.n, 'base64')); delete r.d; delete r.n; console.log(name, JSON.stringify(r)); await b.close(); srv.close();
