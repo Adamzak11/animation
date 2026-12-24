@@ -22,7 +22,7 @@ Helaian: `boards/storyboard.jpg`
 
 ## Keputusan gaya
 - Tenang: kamera perlahan, sambungan pudar, tiada cop, emoji atau kilauan putih.
-- Watak dari belakang, dari sisi atau sebagai bayang. Muka tidak ditunjuk.
+- Watak dari belakang, dari sisi atau sebagai bayang. Muka tidak ditonjolkan; sisi muka nampak sedikit dalam syot 10 dan 11.
 - Tiada azan, bacaan al-Quran atau nyanyian yang dijana AI.
 - Teks dalam zon selamat TikTok (160 atas, 480 bawah, 60 kiri, 140 kanan pada 1080x1920).
 
