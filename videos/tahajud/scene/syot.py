@@ -9,7 +9,8 @@ def kopiah(loc,rot=0):
         for i in range(N_): a=2*math.pi*i/N_; v.append((rx*k*math.cos(a),ry*k*math.sin(a),h))
     for j in range(len(prof)-1):
         for i in range(N_): i2=(i+1)%N_; f.append((j*N_+i,j*N_+i2,(j+1)*N_+i2,(j+1)*N_+i))
-    m=polos('kopiah',(.80,.78,.72),.85,Sheen_Weight=.3); N=m.node_tree.nodes; L=m.node_tree.links; vo=N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=330; tc=N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Object'],vo.inputs['Vector']); bp=N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.6; bp.inputs['Distance'].default_value=.0015; L.new(vo.outputs['Distance'],bp.inputs['Height']); L.new(bp.outputs[0],bsdf(m).inputs['Normal'])
+    f.append(tuple(range((len(prof)-1)*N_,len(prof)*N_)))
+    m=polos('kopiah',(.80,.78,.72),.85,Sheen_Weight=.3); N=m.node_tree.nodes; L=m.node_tree.links; vo=N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=620; tc=N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Object'],vo.inputs['Vector']); bp=N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.4; bp.inputs['Distance'].default_value=.0015; L.new(vo.outputs['Distance'],bp.inputs['Height']); L.new(bp.outputs[0],bsdf(m).inputs['Normal'])
     o=jar('kopiah',v,f,m,True); o.modifiers.new('s','SOLIDIFY').thickness=.002; o.modifiers.new('ss','SUBSURF').render_levels=2; o.location=loc; o.rotation_euler=(math.radians(3),0,math.radians(rot)); return o
 def tasbih(loc,rot=0,nb=33,seed=3):
     kb=polos('manik',(.11,.045,.018),.28,Coat_Weight=.5); P=[]; random.seed(seed)
@@ -67,7 +68,7 @@ elif n in (3,12):
         from orang import kepala_tidur; kepala_tidur((-1.29,-1.20,0)); jam((-.30,-1.90,zt),78,3,12); lampu('isi','AREA',(.9,-.7,1.6),3.2,(.45,.62,1),(math.radians(-50),math.radians(35),0),.8)
         kamera((.10,-1.70,zt+.17),(-.52,-1.96,zt+.075),40,3.2,(-.28,-1.90,zt+.08)); ev=2.0
     else:
-        jam((-.27,-1.97,zt),134,10,45); kopiah((-.46,-1.83,zt),30); kamera((.16,-1.42,zt+.30),(-.42,-2.02,zt+.11),40,4,(-.31,-1.92,zt+.08)); tasbih((-.17,-1.84,zt),70); lampu('isi2','AREA',(.55,-1.1,1.5),2.6,(1,.74,.50),V((-.8,-.85,-.75)).to_track_quat('-Z','Y').to_euler(),.5); ev=.15
+        jam((-.255,-1.985,zt),134,10,45); kopiah((-.515,-1.90,zt),30); kamera((.16,-1.42,zt+.30),(-.42,-2.02,zt+.11),40,4,(-.31,-1.92,zt+.08)); tasbih((-.345,-1.842,zt),150); lampu('isi2','AREA',(.55,-1.1,1.5),2.6,(1,.74,.50),V((-.8,-.85,-.75)).to_track_quat('-Z','Y').to_euler(),.5); ev=.15
 else:
     tj={4:5,6:3.5,7:4,8:4,9:3.5,10:3,11:3.5}[n]; bl={4:3,6:7,7:7,8:7,9:6,10:7,11:7}[n]
     bilik('B',True,tj,bl); malam_luar(); lampu('isi','AREA',(.6,1.6,2.3),{4:6,6:4,7:5,8:9,9:4,10:6,11:6}[n],(.50,.64,1),(math.radians(25),0,0),1.4)

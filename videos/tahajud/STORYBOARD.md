@@ -35,3 +35,9 @@ Helaian: `boards/storyboard.jpg`
 ## Bina semula
 Aset besar (`aset/`) tidak masuk git. Senarai ada dalam `RUJUKAN.md`.
 `scene/figur.py` (badan dan jubah, simulasi kain) → `scene/barang.py` (selimut) → `scene/syot.py <syot> <lebar> <sampel> <folder>` → `tools/papan.cjs`.
+`tools/py.sh` menunjuk kepada Python yang ada `bpy` 5.3.1; tukar laluannya jika persekitaran lain.
+
+## Masa render (diukur pada 4 teras CPU, tiada GPU)
+- Panel 720x1280, 40 sampel: 71 hingga 279 s setiap satu, dua serentak.
+- Ujian: bingkai antara dua bingkai kunci boleh dibina daripada kedalaman (33 dB berbanding render sebenar, peta kedalaman suku saiz; tepi masih bergerigi dan perlu kedalaman saiz penuh). Jadi filem tidak perlu merender semua bingkai.
+- Kecuali syot 5: air bergerak, jadi perlu dirender bingkai demi bingkai.
