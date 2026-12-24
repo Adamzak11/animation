@@ -9,22 +9,26 @@ const TYPES = {
   mpv: { L: 4.6, w: .89, belt: [[-2.3, .9], [-2.2, 1.06], [1.1, 1.0], [1.75, .88], [2.18, .7], [2.3, .5]], roof: [1.42, .62, -1.85, -2.2, 1.78] },
 };
 function body(t) {
-  const { L, w, belt, roof: [w0, r0, r1, w1, H] } = TYPES[t], X = [-L / 2, -L / 2 + .05, -L / 2 + .16, w1, (w1 + r1) / 2, r1, r1 + .1, -.55, -.45, .35, r0 - .08, r0, (w0 + r0) / 2, w0, w0 + .12, (w0 + L / 2) / 2 + .1, L / 2 - .3, L / 2 - .12, L / 2 - .04, L / 2].sort((a, b) => a - b), N = 9, v = [], ix = [[], [], [], [], []], end = x => Math.pow(1 - Math.pow(Math.min(1, Math.abs(x) / (L / 2 + .06)), 7), .5);
-  for (const x of X) {
-    const e = .72 + .28 * end(x), W = w * e, yb = lerp(belt, x), c = x > r0 ? Math.max(0, 1 - (x - r0) / (w0 - r0)) : x < r1 ? Math.max(0, 1 - (r1 - x) / (r1 - w1)) : 1, yr = yb + (H - yb) * Math.pow(c, .85), Wr = W * (.94 - .2 * c), lo = .24 + .1 * (1 - end(x));
-    for (const p of [[W * .9, lo], [W, lo + .12], [W, .52], [W * .985, yb - .12], [W * .95, yb], [Wr + .02, yr - .06 * c], [Wr * .93, yr - .012], [Wr * .5, yr + .025], [0, yr + .035]]) v.push(x, p[1], p[0]);
+  // gelung roda dipotong pada badan sebenar, roda duduk di dalam, lampu belakang dan depan sebagai blok berasingan
+  const { L, w, belt, roof: [w0, r0, r1, w1, H] } = TYPES[t], ax = L / 2 - .8, RA = .385, X = [...new Set([...Array(45)].map((_, i) => +(-L / 2 + L * i / 44).toFixed(3)).concat([-L / 2 + .04, w1, r1, -.55, -.47, r0, w0, L / 2 - .04, -ax - RA, -ax + RA, ax - RA, ax + RA]))].sort((a, b) => a - b), N = 9, v = [], ix = [[], [], [], [], []], end = x => Math.pow(1 - Math.pow(Math.min(1, Math.abs(x) / (L / 2 + .05)), 8), .5);
+  const lb = x => (.7 + .3 * end(x)) * w; for (const x of X) {
+    const W = lb(x), yb = lerp(belt, x), c = x > r0 ? Math.max(0, 1 - (x - r0) / (w0 - r0)) : x < r1 ? Math.max(0, 1 - (r1 - x) / (r1 - w1)) : 1, yr = yb + (H - yb) * Math.pow(c, .82), Wr = W * (.94 - .19 * c), dx = Math.abs(Math.abs(x) - ax), gel = dx < RA ? .3 + Math.sqrt(RA * RA - dx * dx) : 0, lo = Math.min(yb - .16, Math.max(.21 + .13 * (1 - end(x)), gel)), bl = dx < RA + .12 ? .018 : 0, y = f => lo + (yb - lo) * f;
+    for (const p of [[W * .955 + bl, lo], [W * .99 + bl, y(.14)], [W + bl * .5, y(.52)], [W * .992, y(.86)], [W * .95, yb], [Wr + .012, yr - .055 * c], [Wr * .93, yr - .012], [Wr * .5, yr + .025], [0, yr + .035]]) v.push(x, p[1], p[0]);
   }
   const n = X.length, half = v.length / 3; for (let i = 0; i < half; i++) v.push(v[i * 3], v[i * 3 + 1], -v[i * 3 + 2]);
   const q = (g, a, b, c, d, f) => f ? ix[g].push(a, b, c, a, c, d) : ix[g].push(a, c, b, a, d, c);
   for (let i = 1; i < n; i++) for (let j = 1; j < N; j++) { const xm = (X[i] + X[i - 1]) / 2, a = (i - 1) * N + j - 1, b = i * N + j - 1, c = i * N + j, d = (i - 1) * N + j; let g = 0;
-    const inC = X[i - 1] >= w1 - .01 && X[i] <= w0 + .01; if (j === 5 && inC && !(X[i - 1] >= -.56 && X[i] <= -.44)) g = 1; if (inC && j > 5 && (xm > r0 || xm < r1)) g = 1; if (j === 1) g = 2; if (j <= 2 && Math.abs(xm) > L / 2 - .05) g = 2;
-    if (j === 4 && xm > L / 2 - .3) g = 4; if (j === 4 && xm < -L / 2 + .17) g = 3; q(g, a, b, c, d, true); q(g, a + half, b + half, c + half, d + half, false); }
+    const inC = xm >= w1 && xm <= w0, tiang = (xm > -.56 && xm < -.46) || (xm > r0 - .02 && xm < r0 + .07) || (xm < r1 + .05 && xm > r1 - .1); if (j === 5 && inC && !tiang) g = 1; if (inC && j > 5 && (xm > r0 + .02 || xm < r1 - .02) && (j > 6 || true)) g = 1; if (j === 1) g = 2;
+    if (j === 4 && xm > L / 2 - .34) g = 4; q(g, a, b, c, d, true); q(g, a + half, b + half, c + half, d + half, false); }
   for (const [i, f] of [[0, 1], [n - 1, 0]]) for (let j = 1; j < N; j++) q(j < 3 ? 2 : 0, i * N + j - 1, i * N + j, i * N + j + half, i * N + j - 1 + half, !f);
   const all = new THREE.BufferGeometry(); all.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); all.setIndex(ix.flat()); all.computeVertexNormals();
   const part = k => { const g = new THREE.BufferGeometry(); g.setAttribute('position', all.attributes.position); g.setAttribute('normal', all.attributes.normal); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(v.length / 3 * 2), 2)); g.setIndex(ix[k]); return g.toNonIndexed(); };
-  const wh = [], hub = [], ax = L / 2 - .78; for (const x of [-ax, ax]) for (const z of [-w + .06, w - .06]) { const g = new THREE.CylinderGeometry(.32, .32, .22, 22); g.rotateX(Math.PI / 2); g.translate(x, .32, z); wh.push(g.toNonIndexed()); const a = new THREE.CylinderGeometry(.35, .35, .02, 22); a.rotateX(Math.PI / 2); a.translate(x, .34, z + Math.sign(z) * .062); const h = new THREE.CylinderGeometry(.2, .2, .235, 10); h.rotateX(Math.PI / 2); h.translate(x, .32, z); hub.push(h.toNonIndexed()); }
-  const mir = [-1, 1].map(s => { const g = new THREE.BoxGeometry(.12, .12, .2); g.translate(w0 - .28, 1.0, s * (w + .08)); return g.toNonIndexed(); });
-  return { paint: mergeGeometries([part(0), ...mir]), glass: part(1), dark: mergeGeometries([part(2), ...wh]), red: part(3), lampu: mergeGeometries([part(4), ...hub]) };
+  const kb = (a, b, c, x, y, z, ry = 0) => { const g = new THREE.BoxGeometry(a, b, c); g.rotateY(ry); g.translate(x, y, z); return g.toNonIndexed(); }, sil = (r1, r2, h, x, y, z, k = 24) => { const g = new THREE.CylinderGeometry(r1, r2, h, k); g.rotateX(Math.PI / 2); g.translate(x, y, z); return g.toNonIndexed(); };
+  const dark = [kb(L - .5, .3, w * 1.5, 0, .36, 0)], hub = [], red = [], lampu = []; for (const x of [-ax, ax]) for (const s of [-1, 1]) { const z = s * (lb(x) - .1); dark.push(sil(.32, .32, .2, x, .32, z)); hub.push(sil(.215, .215, .204, x, .32, z, 20)); for (let k = 0; k < 5; k++) { const g = new THREE.BoxGeometry(.05, .17, .212); g.translate(0, .115, 0); g.rotateZ(k * 1.2566 + .3); g.translate(x, .32, z); dark.push(g.toNonIndexed()); } }
+  const xb = -L / 2, yt = lerp(belt, xb + .12), wb = lb(xb); for (const s of [-1, 1]) { red.push(kb(.07, .15, .34, xb + .015, yt - .13, s * (wb - .16), s * .22)); red.push(kb(.26, .12, .03, xb + .2, yt - .12, s * (lb(xb + .2) * .985), -s * .16)); lampu.push(kb(.05, .1, .34, L / 2 - .03, lerp(belt, L / 2 - .1) - .06, s * (lb(L / 2) - .18), -s * .3)); }
+  dark.push(kb(.03, .13, .5, xb - .005, yt - .32, 0), kb(.03, .16, .9, L / 2 + .002, .42, 0), kb(.05, .16, wb * 1.86, xb + .03, .36, 0)); lampu.push(...[-1, 1].map(s => kb(.012, .02, .001, 0, .5, s * w * .5)));
+  const mir = [-1, 1].map(s => kb(.13, .13, .2, w0 - .3, lerp(belt, w0 - .3) + .1, s * (w + .07))), garis = []; for (const x of [r0 - .02, -.5, r1 + .32]) for (const s of [-1, 1]) garis.push(kb(.012, .5, .012, x, .62, s * (lb(x) + .001)));
+  return { paint: mergeGeometries([part(0), ...mir]), glass: part(1), dark: mergeGeometries([part(2), ...dark, ...garis]), red: mergeGeometries(red), lampu: mergeGeometries([part(4), ...hub, ...lampu]) };
 }
 export const cars = () => Object.keys(TYPES).map(body);
 export function motor() {

@@ -1,6 +1,6 @@
 {
  "slug": "drawbridge-terengganu",
- "nama": "JAMBATAN ANGKAT",
+ "nama": "DRAWBRIDGE",
  "lat": 5.33975,
  "lon": 103.14495,
  "pusat": [
@@ -20,7 +20,7 @@
   0,
   0
  ],
- "bayang": 135,
+ "bayang": 250,
  "azSiang": 232,
  "azSenja": 262,
  "azRakaman": 232,
@@ -252,8 +252,8 @@
   "kredit": "Peta © OpenStreetMap contributors"
  },
  "papan": {
-  "tajuk": "Jambatan Angkat Kuala Terengganu",
-  "nota": "Storyboard versi 1. 44 saat, 9:16, 1080p 60 fps. Gambar diambil terus daripada model 3D, ikut laluan kamera yang akan digunakan dalam video.",
+  "tajuk": "Drawbridge Kuala Terengganu",
+  "nota": "Storyboard versi 2. 44 saat, 9:16, 1080p 60 fps. Gambar diambil terus daripada model 3D, ikut laluan kamera yang akan digunakan dalam video.",
   "kaki": "Langit, tekstur dan pokok: Poly Haven (CC0). Jalan, tebing dan bangunan jiran: © OpenStreetMap contributors (ODbL). Hujan, kilat, laju jambatan diangkat dan masa lampu menyala ialah kesan cerita."
  },
  "garis": 2.6,
@@ -1535,5 +1535,6 @@
    ]
   }
  ],
- "azBulan": 112
+ "azBulan": 112,
+ "elSiang": 39
 }

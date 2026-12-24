@@ -1,4 +1,4 @@
-# Jambatan Angkat Kuala Terengganu: storyboard versi 1
+# Drawbridge Kuala Terengganu: storyboard versi 2
 
 Status: **menunggu kelulusan. Video belum dirender.** Gambar: `boards/storyboard.jpg`.
 44 saat, 9:16, 1080p 60 fps, 120 BPM. Drop pertama 6 s, drop kedua 26 s (lampu menyala), pukulan akhir 38 s.
@@ -21,6 +21,12 @@ Status: **menunggu kelulusan. Video belum dirender.** Gambar: `boards/storyboard
 | 14 | 34–35 s | Naik di sisi menara | Warna bertukar lagi, merah dan putih. Kereta bergerak semula dengan lampu menyala. | Dram makin laju |
 | 15 | 36–38 s | Bandar bercahaya | Lampu Kuala Terengganu nampak sampai ke ufuk, lalu lintas mengalir di atas jambatan. | Kemuncak muzik |
 | 16 | 38–44 s | Babak akhir | Pukulan akhir, dron undur. Jambatan penuh bercahaya dengan pantulan, tajuk keluar. | Pukulan akhir, gema panjang |
+
+## Yang berubah daripada versi 1
+- Tajuk akhir: DRAWBRIDGE (dulu JAMBATAN ANGKAT).
+- Struktur: kon logam gelap dengan kekisi tembaga terbenam, birai nipis dengan paip, kaca gelap dengan bingkai halus, perut jambatan kaca berpanel, tiga lorong setiap arah, pasu besar berpaku-pakis, kereta dan batu dibina semula.
+- Warna: jubin putih kelabu (dulu coklat), air hijau zaitun, jalan dengan kesan tayar, lampu malam kuat di kaki menara dan malap ke atas.
+- Bayang: bayang matahari 8192 px meliputi 250 m, bayang sentuh (`scene/ao.js`) di celah dan bawah objek, matahari siang lebih rendah supaya bayang lebih panjang.
 
 ## Diukur atau disahkan
 - Bentuk menara, tingkap, balkoni, jambatan kaca, kon bumbung dan kedudukan pier: disuai pada 6 gambar pelawat, kamera setiap gambar dikira semula.
