@@ -1,0 +1,14 @@
+[
+ {"s": 3, "t": "0–4 s", "n": "Bangunan diimbas", "k": "Rendah, maju perlahan", "a": "Skrin gelap. Bangunan dibina dari bawah ke atas dalam garisan biru.", "b": "Dengung rendah dan bunyi imbasan"},
+ {"s": 5.3, "t": "4–6 s", "n": "Seluruh tapak", "k": "Naik laju", "a": "Bumbung, jalan dan kawasan muncul sebagai peta 3D.", "b": "Muzik makin tegang"},
+ {"s": 6.8, "t": "6–8 s", "n": "Gelombang warna", "k": "Menjunam", "a": "Warna sebenar merebak dari bangunan.", "b": "Drop pertama tepat pada 6 s"},
+ {"s": 9.8, "t": "8–12 s", "n": "Mengelilingi tapak", "k": "Pusingan lebar", "a": "Siang cerah, seluruh kawasan nampak.", "b": "Rentak penuh"},
+ {"s": 14.5, "t": "12–16 s", "n": "Ribut", "k": "Rendah dalam hujan", "a": "Hujan turun, jalan basah memantulkan bangunan.", "b": "Hujan dan guruh jauh"},
+ {"s": 16.05, "t": "16–18 s", "n": "Kilat", "k": "Hampir di aras tanah", "a": "Kilat menyambar di belakang bangunan.", "b": "Guruh"},
+ {"s": 21, "t": "18–22 s", "n": "Hujan reda", "k": "Naik mengelilingi puncak", "a": "Awan pecah, cahaya petang masuk.", "b": "Muzik perlahan, angin"},
+ {"s": 25, "t": "22–26 s", "n": "Dekat puncak", "k": "Dekat dan perlahan", "a": "Perincian paling menarik bangunan ini.", "b": "Muzik menaik"},
+ {"s": 27.3, "t": "26–30 s", "n": "Terjunan", "k": "Terjun merentas tapak", "a": "Kamera jatuh dari puncak dan terbang laju.", "b": "Drop kedua tepat pada 26 s"},
+ {"s": 33, "t": "30–35 s", "n": "Pusing balik", "k": "Rendah dan laju", "a": "Kembali ke bangunan waktu senja.", "b": "Rentak penuh"},
+ {"s": 37.4, "t": "35–38 s", "n": "Naik terakhir", "k": "Naik curam", "a": "Bangunan memenuhi skrin.", "b": "Binaan sebelum pukulan akhir"},
+ {"s": 42, "t": "38–44 s", "n": "Tajuk", "k": "Undur perlahan", "a": "Seluruh tapak waktu matahari terbenam.", "b": "Pukulan akhir pada 38 s, kemudian reda", "x": true}
+]
