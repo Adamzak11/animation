@@ -1,6 +1,6 @@
 # Drawbridge Kuala Terengganu: storyboard versi 3
 
-Status: **siap dirender 24 Disember 2026** (`renders/drawbridge-final.mp4`, 44 s, 1080x1920, 60 fps, -13.9 LUFS, tidak masuk git). Gambar: `boards/storyboard.jpg`, `boards/dekat.jpg`.
+Status: **siap dirender 24 Disember 2026** (versi terkini `renders/drawbridge-final-v2.mp4`, 44 s, 1080x1920, 60 fps, -13.9 LUFS, tidak masuk git). Gambar: `boards/storyboard.jpg`, `boards/dekat.jpg`.
 44 saat, 9:16, 1080p 60 fps, 120 BPM. Drop pertama 6 s, drop kedua 26 s (lampu menyala), pukulan akhir 38 s.
 
 | # | Masa | Babak | Apa yang berlaku | Bunyi |
@@ -53,3 +53,8 @@ Status: **siap dirender 24 Disember 2026** (`renders/drawbridge-final.mp4`, 44 s
 - Hentakan pada 6, 26 dan 38 s. Pembukaan asal muzik tidak digunakan kerana kedengaran seram.
 - Kain bendera, suis lampu dan deru jambatan dijana dengan kod dalam `tools/bunyi.py`.
 - `data/laluan.json` dalam git ialah laluan yang dirender.
+
+## Versi 2 (24 Disember 2026)
+- Bendera Terengganu dan Malaysia pada bot kini kain yang berkibar (`kain()` dalam `scene/bot-melayu.js`), 1.6 m lebar. Bumbung jaring bot tidak lagi bergerigi.
+- Hujan ialah titisan 3D (`scene/hujan.js`): terlindung oleh jambatan, kabur ikut laju, tirai hujan jauh, percikan di air. Hujan lama yang ditampal atas gambar dibuang.
+- Bingkai yang dirender semula: 727-1205 dan 1785-2100. Muzik, bunyi, tajuk dan laluan dron tidak berubah.
