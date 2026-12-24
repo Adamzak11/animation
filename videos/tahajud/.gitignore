@@ -3,3 +3,4 @@ kerja/
 renders/
 *.mp4
 *.blend1
+__pycache__/
