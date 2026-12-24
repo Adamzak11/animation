@@ -7,20 +7,24 @@
 - Peta: (c) OpenStreetMap contributors, ODbL. Kredit wajib dalam video atau kapsyen.
 - Langit, tekstur dan pokok: Poly Haven, CC0. Langit malam: `qwantani_moonrise_puresky`. Fail besar tidak masuk git: `assets/pbr`, `assets/sky`, `assets/model`.
 
-## Model kenderaan dan bot (calon, belum dimasukkan ke dalam video)
-Semua berlabel CC Attribution (CC BY 4.0) di Sketchfab, dimuat turun melalui set data Objaverse. Pembuat mesti dikreditkan. Warna, logo dan plat diubah oleh kami.
+## Kereta dan motosikal (calon, belum dimasukkan ke dalam video)
+Berlabel CC Attribution (CC BY 4.0) di Sketchfab, dimuat turun melalui set data Objaverse. Pembuat mesti dikreditkan. Warna diubah oleh kami.
 
 | Nama | Pembuat | Sumber |
 |---|---|---|
-| Honda City RS (Honda City RS) | 3DHA | https://sketchfab.com/3d-models/1d5a7dc0b3674e779bf88afdd2f4fd46 |
-| Honda HR-V (Honda HRV) | timadrianh | https://sketchfab.com/3d-models/387f00b59ff142ec850b993e50848e28 |
-| Suzuki Swift (Suzuki Swift) | Casacade Models | https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0 |
-| Nissan Sylphy (Nissan Sentra B17) | Davidson | https://sketchfab.com/3d-models/4e261bd2d93a438ebdabf8cc6b41cf58 |
-| Hyundai Tucson (2015 Hyundai Tucson) | razor24 | https://sketchfab.com/3d-models/7674a3bd168a451daf73fc0a33d39589 |
-| Nissan NV200 (FedEx van) | memoov | https://sketchfab.com/3d-models/554a6a4d30d342f2aca8735aaa69f954 |
-| Motosikal 125cc (125cc Naked Motorcycle) | Peter Tilley | https://sketchfab.com/3d-models/c8c2a4c00c464c99969b1fc7503b14d2 |
-| Bot nelayan besar (Fishing boat) | Aurélien Duval | https://sketchfab.com/3d-models/2f894eb760ca49eca14c38c2d49058a1 |
-| Bot nelayan kecil (Fishing Boat) | masterjack20 | https://sketchfab.com/3d-models/649c006b72e748bf84e7cda011faaff2 |
-| Bot penumpang kayu (Longtail boat) | jorandp | https://sketchfab.com/3d-models/35038e5b626b4609984f75e4cb978f7d |
-| Bot laju (Small Yacht) | Miguelangelo Rosario | https://sketchfab.com/3d-models/09a9fc4a0061464fba1bc3ba76848869 |
-| Kapal persiaran 27 m (peri yacht 27m) | ahmetksoku | https://sketchfab.com/3d-models/e9d4154300bc4fcb9580e4fea8894758 |
+| Proton Waja | thilath | https://sketchfab.com/3d-models/92443d2ccf2e44a5bbf7320d3dfe38ae |
+| SYM E-SR 110 Moped (Honda EX5) | Bandit.545 | https://sketchfab.com/3d-models/518a7d5a4a0b41218650ee0823320f5a |
+
+Set pertama (Honda, Nissan, Suzuki, Hyundai dan bot umum) ditolak kerana bukan kereta Malaysia. Myvi yang dilukis dalam kod juga ditolak kerana bentuknya tidak sama.
+
+## Bot nelayan (calon, belum dimasukkan ke dalam video)
+Dibina sendiri dalam `scene/bot-melayu.js`. Bentuk, warna dan kelengkapan ikut foto dalam berita berikut (untuk dilihat sahaja, foto tidak disimpan dalam git). Panjang bot ialah anggaran.
+
+- https://www.sinarharian.com.my/article/216799/edisi/terengganu/pelabuhan-cetek-sukarkan-pendaratan-ikan
+- https://www.sinarharian.com.my/article/238446/edisi/terengganu/mural-tukang-bot-klaut-ketengah-seni-warisan
+- https://www.sinarharian.com.my/article/699813/edisi/terengganu/13-nelayan-kampung-telaga-papan-rugi-lebih-rm1-juta-bot-dihanyut-ombak-besar
+- https://www.sinarharian.com.my/article/9911/edisi/terengganu/nelayan-tak-berani-redah-gelombang-besar
+- https://www.kosmo.com.my/2026/12/07/nelayan-perlu-bijak-silap-percaturan-kalah/
+- https://www.utusan.com.my/nasional/2022/12/musim-tengkujuh-penoreh-nelayan-tersepit/
+- https://www.utusan.com.my/nasional/2025/08/tangan-emas-bina-bot-melayu/
+- https://www.hmetro.com.my/mutakhir/2019/01/408076/hanya-mampu-termenung-melihat-ombak-metrotv
