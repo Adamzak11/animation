@@ -1,0 +1,1 @@
+import fs from 'fs'; import { BABAK, BARIS, TAMAT, BPM } from '../scene/skrip.js'; fs.writeFileSync(new URL('../data/masa.json', import.meta.url), JSON.stringify({ TAMAT, BPM, BABAK, BARIS }, null, 1)); console.log(BARIS.map(b => `${b.t0.toFixed(1)}-${b.t1.toFixed(1)} ${b.s}: ${b.P.map(p => p.K.map(k => k.w).join(' ')).join(' | ')}`).join('\n'));

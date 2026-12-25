@@ -1,0 +1,3 @@
+// node tools/bingkai.mjs <lebar gambar> <folder> <n cahaya> <saat,saat,...>  -> <folder>/<ms>.jpg pada 1080x1920
+import fs from 'fs'; import { buka } from './pelayan.mjs'; const [, , w = '1080', out = 'kerja/b', n = '16', L] = process.argv; const { p, tutup } = await buka(+w, Math.round(+w * 16 / 9)); fs.mkdirSync(out, { recursive: true });
+for (const s of L.split(',')) { const ms = await p.evaluate(([t, n]) => window.bingkai(t, n), [+s, +n]); const a = Date.now(); await p.screenshot({ path: `${out}/${String(Math.round(+s * 1000)).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 93 }); console.log(s, ms, 'ms +', Date.now() - a); } await tutup();
