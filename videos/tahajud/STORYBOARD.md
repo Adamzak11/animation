@@ -1,6 +1,6 @@
 # Tahajud: dua rakaat, malam ini
 
-Video 60 saat, 9:16, 3D semi-real (Blender Cycles). Status: **storyboard versi 1, menunggu kelulusan.** Belum ada render filem, suara atau bunyi.
+Video 60 saat, 9:16, 3D semi-real (Blender Cycles). Status: **ditangguhkan atas permintaan pemilik (25 Dis 2026). Storyboard versi 1 siap, belum diluluskan.** Belum ada render filem, suara atau bunyi.
 
 Helaian: `boards/storyboard.jpg`
 
