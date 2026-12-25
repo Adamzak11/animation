@@ -4,9 +4,17 @@
 |---|---|
 | `videos/emden-pulau-pinang/` | Video A1 pertama: "Emden di Pulau Pinang, 1914" (HyperFrames + ElevenLabs) |
 | `videos/tahajud/` | "Tahajud: dua rakaat, malam ini": 3D semi-real (Blender), peringkat storyboard |
-| `videos/app-bank-offline/` | "Kenapa bank asyik OFFLINE?": kartun 3D tanah liat MamatKilat, tanpa narator (Three.js), peringkat storyboard |
+| `videos/app-bank-offline/` | "Kenapa bank asyik OFFLINE?": kartun 3D tanah liat MamatKilat, tanpa narator (Three.js), siap |
 | `reports/` | Laporan pecahan video rujukan (rea-video) |
+| `.claude/skills/kartun-kilat/` | Skill **Kartun Kilat**: kartun 3D tanah liat MamatKilat, tanpa narator, suara "ek ok" |
 | `.claude/skills/a1/` | Skill **A1**: gaya dan aliran kerja siri "Sejarah Yang Ramai Tak Tahu" |
+
+## Buat kartun MamatKilat baharu
+```
+/kartun-kilat <topik>
+```
+
+Aliran kerjanya: semak fakta → dialog → babak dan kad → **storyboard untuk kelulusan** → render → semak → caption. Suara dan kesan bunyi percuma; muzik sedia ada boleh diguna semula.
 
 ## Buat video A1 baharu
 Dalam sesi Claude Code baharu pada repo ini, taip:
