@@ -1,6 +1,6 @@
 # Kenapa bank asyik OFFLINE?
 
-**Status: storyboard versi 1, menunggu kelulusan. Video belum dirender.** Jenama: MamatKilat.
+**Status: diluluskan 25 Dis 2026, render akhir `renders/app-bank-offline-final.mp4` (MP4 tidak masuk git).** Jenama: MamatKilat.
 
 - 43 s, 9:16, kartun 3D gaya tanah liat, 120 BPM. Rujukan gaya: `reports/threads-zafran-oren/`.
 - Watak sendiri: **Mamat** (ikut foto pemilik) dan **Kilat** (maskot). Budak dan Oren tidak disalin.
@@ -28,5 +28,15 @@ node tools/masa.mjs && python3 tools/celoteh.py
 node tools/bingkai.mjs 1080 boards/stills 20 2.8,6.15   # gambar pada saat tertentu
 node tools/watak.mjs && node tools/papan.mjs            # helaian watak dan papan cerita
 ```
+
+Render akhir (30 fps, dalaman 864 px, 12 sampel cahaya, 4 pekerja; boleh disambung):
+
+```bash
+python3 tools/bunyi.py                        # muzik + celoteh + kesan bunyi, -14 LUFS
+for k in 0 1 2; do node tools/filem.mjs 864 renders/filem 12 $k 3 & done; node tools/filem.mjs 864 renders/filem 12 0 1 balik & wait
+bash tools/gabung.sh renders/filem renders/app-bank-offline-final.mp4
+```
+
+Muzik: ElevenLabs `eleven_music_v2_5`, 120 BPM, 338 kredit. Kesan bunyi dijana kod atau diguna semula daripada projek lain.
 
 Dialog dan masa: `scene/skrip.js`. Gerakan: `scene/filem.js`. Watak: `scene/watak.js`. Set: `scene/set.js`. Kad: `scene/lapisan.js`. Enjin: `scene/liat.js`.
