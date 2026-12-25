@@ -5,6 +5,7 @@
 | `videos/emden-pulau-pinang/` | Video A1 pertama: "Emden di Pulau Pinang, 1914" (HyperFrames + ElevenLabs) |
 | `videos/tahajud/` | "Tahajud: dua rakaat, malam ini": 3D semi-real (Blender), peringkat storyboard |
 | `videos/app-bank-offline/` | "Kenapa bank asyik OFFLINE?": kartun 3D tanah liat MamatKilat, tanpa narator (Three.js), siap |
+| `videos/claude-quick-write/` | "4 trik Claude ramai tak tahu": papan kekunci 3D + tetingkap kod (Three.js), peringkat storyboard |
 | `reports/` | Laporan pecahan video rujukan (rea-video) |
 | `.claude/skills/kartun-kilat/` | Skill **Kartun Kilat**: kartun 3D tanah liat MamatKilat, tanpa narator, suara "ek ok" |
 | `.claude/skills/a1/` | Skill **A1**: gaya dan aliran kerja siri "Sejarah Yang Ramai Tak Tahu" |
