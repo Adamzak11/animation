@@ -4,6 +4,7 @@
 
 - 43 s, 9:16, kartun 3D gaya tanah liat, 120 BPM. Rujukan gaya: `reports/threads-zafran-oren/`.
 - Watak sendiri: **Mamat** (ikut foto pemilik) dan **Kilat** (maskot). Budak dan Oren tidak disalin.
+- Logo TikTok MamatKilat yang diberi pemilik (`gambar/logo-tiktok.png`) ialah gambar profil dalam babak Follow.
 - Tiada narator. Watak berceloteh "ek ok ok ek", satu bunyi 135 ms bagi setiap suku kata, dijana oleh `tools/celoteh.py` tanpa kredit.
 - Teks utama dalam zon selamat TikTok (atas 160, bawah 480, kiri 60, kanan 140 px).
 
