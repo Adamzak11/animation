@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bash tools/render.sh <keluar.mp4> [lebar 3D=864] [n cahaya=12] [folder=renders/filem]   render semua bingkai (boleh disambung), kemudian gabung. Jalankan di latar.
-set -uo pipefail; O=${1:?nama fail keluar}; W=${2:-864}; N=${3:-12}; F=${4:-renders/filem}; mkdir -p "$F" kerja; K=$(nproc); [ "$K" -gt 1 ] && J=$((K-1)) || J=1   # setiap pekerja guna kira-kira satu teras
-for k in $(seq 0 $((J-1))); do node tools/filem.mjs "$W" "$F" "$N" "$k" "$J" > "kerja/filem-$k.log" 2>&1 & done; [ "$K" -gt 1 ] && node tools/filem.mjs "$W" "$F" "$N" 0 1 balik > kerja/filem-balik.log 2>&1 & wait
-grep -h "ERR\|PAGE" kerja/filem-*.log | head -5; bash tools/gabung.sh "$F" "$O"
+# bash tools/render.sh <keluar.mp4> [folder=renders/filem]   babak terang 864 px / 12 cahaya; babak gelap di belakang tetingkap (25-48.5 s) 648 px / 8 cahaya, tak nampak beza. Boleh disambung
+set -uo pipefail; O=${1:?nama fail keluar}; F=${2:-renders/filem}; mkdir -p "$F" kerja; J=3
+for k in 0 1 2; do ( RENTANG=0-25,48.5-52.5 node tools/filem.mjs 864 "$F" 12 $k $J; RENTANG=25-48.5 node tools/filem.mjs 648 "$F" 8 $k $J ) > kerja/filem-$k.log 2>&1 & done; wait
+grep -h "ERR\|PAGE" kerja/filem-*.log | head -5; ls "$F"/*.jpg | wc -l

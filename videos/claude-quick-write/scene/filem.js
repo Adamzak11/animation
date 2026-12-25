@@ -19,4 +19,4 @@ function lukis(t, b, n) { const s = G[b.id](t, t - b.t0); cam.position.set(...s.
 const LP = .34; window.bingkai = (t, n = 24) => { const s0 = performance.now(), x = kc.getContext('2d'), i = BABAK.findIndex(b => t >= b.t0 && t < b.t1), b = BABAK[i < 0 ? BABAK.length - 1 : i], s = lukis(t, b, n); x.filter = `brightness(${s.malap ?? 1})`; x.drawImage(gl, 0, 0); x.filter = 'none';
   const a = cl((b.t1 - t) / (LP / 2)), c = i > 0 ? cl((t - b.t0) / (LP / 2)) : 1, ak = b === BABAK.at(-1) ? 0 : (1 - a) ** 2, ms = (1 - c) ** 2, e = document.querySelector('#pentas'); e.style.filter = ak + ms > .003 ? `blur(${(30 * (ak + ms)).toFixed(1)}px)` : ''; e.style.transform = `scale(${(1 + .16 * ak - .1 * ms + (ms ? .1 : 0)).toFixed(4)})`;
   lapisan(t, b, s, skrin); x.getImageData(0, 0, 1, 1); return Math.round(performance.now() - s0); };
-window.ready = true;
+await document.querySelector('#logo').decode(); await Promise.all(['500', '600', '700', '800', '900'].map(w => document.fonts.load(`${w} 40px "Inter Display"`))); window.ready = true;
