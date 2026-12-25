@@ -55,5 +55,5 @@ e=lfilter([1-np.exp(-1/(SR*.04))],[1,-np.exp(-1/(SR*.04))],np.abs(v)); e=np.mini
 y=mu*MG+fx*(.62*db(-3*duk))[:,None]+v[:,None]; y*=np.interp(t,[T-.35,T],[1,0])[:,None]; y=np.tanh(y*1.1)/1.1
 w=wave.open('kerja/adun.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes()); w.close()
 def lufs(f): o=subprocess.run(['ffmpeg','-i',f,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr.rsplit('Summary',1)[1]; return float(re.search(r'I:\s*(\S+)',o)[1]),float(re.search(r'Peak:\s*(\S+)',o)[1])
-I,_=lufs('kerja/adun.wav'); subprocess.run(['ffmpeg','-v','error','-y','-i','kerja/adun.wav','-af',f'volume={-14-I+.3:.2f}dB,alimiter=limit=0.84:attack=2:release=60:level=false','-ar','48000','assets/audio/campuran.wav'],check=True)
+I,_=lufs('kerja/adun.wav'); subprocess.run(['ffmpeg','-v','error','-y','-i','kerja/adun.wav','-af',f'volume={-14-I+.5:.2f}dB,aresample=192000,alimiter=limit=0.70:attack=1:release=50:level=false,aresample=48000','-ar','48000','assets/audio/campuran.wav'],check=True)
 bc=duk>.6; print('asal',I,'-> akhir',lufs('assets/audio/campuran.wav'),'| ketika bercakap: suara',round(rms(v[bc]),1),'muzik',round(rms((mu*MG)[bc]),1),'kesan',round(rms(fx[bc]*.62),1),'| muzik selepas suara',round(rms(mu[int(51.1*SR):int(51.55*SR)]),1))
