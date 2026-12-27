@@ -1,0 +1,13 @@
+{
+ "muzik": { "fail": "muzik-teknologi.mp3", "potong": "auto", "perlahan": [] },
+ "kesan": [
+  ["cangkuk+0.3", "taip", -7, "HAI SEMUA", 0.17],
+  ["cangkuk@semua+0.17", "nombor", -4, 2],
+  ["satu+0.9", "tekan", 1, "satu@5$+0.18"],
+  ["satu@Beli-0.4", "pop", -4, 520], ["satu@5$+0.08", "coret", -3], ["satu@5$+1.38", "pop", -3, 640], ["satu@5$+1.45", "loceng", -7],
+  ["dua+0.38", "pop", -5, 480], ["dua+0.9", "sapu", -9], ["dua@Alt-0.1", "tekan", 1, "dua@taip$+0.3"],
+  ["dua@Alt+0.95", "pop", -5, 600], ["dua@Alt+1.1", "ketik", -13, 13, 24], ["dua@taip$+0.45", "tulis", -9, 38, 56], ["dua@taip$+1.2", "loceng", -7],
+  ["simpan+0.28", "naik", -5, 2, 0.16],
+  ["follow+0.28", "pop", -5, 480], ["follow+1.6", "tutup", 0]
+ ]
+}

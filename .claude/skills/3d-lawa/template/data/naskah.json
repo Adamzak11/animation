@@ -1,0 +1,14 @@
+{
+ "tajuk": ["Contoh 3D lawa", "tukar semua ayat"],
+ "suara": { "nama": "Shahrul - Energetic Social Media Creator", "voice_id": "1uDSnuWUOvbosqTWAzfW", "model_id": "eleven_v4" },
+ "babak": [
+  { "id": "cangkuk", "ayat": ["Ini *contoh video tiga dimensi.", "Tukar *semua *ayat sebelum guna."] },
+  { "id": "satu", "langkah": true, "ayat": [
+    "Satu. Tersilap cakap? *Betulkan *terus.",
+    { "teks": "Beli 3, eh silap, beli 5.", "sebut": "Beli tiga... eh silap, beli lima.", "kad": true, "jeda": 0.4 },
+    { "teks": "Hasilnya terus *kemas.", "jeda": 0.6 } ] },
+  { "id": "dua", "langkah": true, "ayat": ["Dua. Tahan *Alt *kanan, kemudian taip.", { "teks": "Jawapan keluar *di *sini.", "jeda": 0.7 }] },
+  { "id": "simpan", "gelap": true, "mula": 0.15, "ayat": ["*Save dulu video ni."] },
+  { "id": "follow", "mula": 0.15, "ayat": ["Follow *MamatKilat untuk trik AI lagi."] }
+ ]
+}
