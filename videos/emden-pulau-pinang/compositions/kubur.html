@@ -1,0 +1,57 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:Poppins,sans-serif}
+.bg{position:absolute;inset:0}
+.abs{position:absolute}
+.row{position:absolute;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.label{background:#2B2522;color:#F6EBD3;font-weight:700;font-size:36px;line-height:1.15;padding:12px 26px;border-radius:8px;box-shadow:0 6px 0 rgba(0,0,0,.18);white-space:nowrap}
+.label.light{background:#F6EBD3;color:#2B2522}
+.title{font-family:'Archivo Black',sans-serif;font-size:104px;line-height:1;color:#F6EBD3;text-align:center;text-shadow:0 8px 0 #2B2522;white-space:nowrap}
+.title.gold{color:#F2B544}
+.title.big{font-size:150px}
+.title.ink{color:#2B2522;text-shadow:0 7px 0 rgba(255,248,232,.85)}
+.title.redink{color:#B8412E;text-shadow:0 7px 0 #2B2522}
+.stamp{font-family:'Archivo Black',sans-serif;font-size:76px;line-height:1;color:#F6EBD3;background:#B8412E;padding:14px 34px;border:6px solid #F6EBD3;box-shadow:0 0 0 6px #B8412E,0 14px 0 rgba(0,0,0,.25);border-radius:10px;white-space:nowrap}
+.stamp.gold{background:#F2B544;color:#2B2522;box-shadow:0 0 0 6px #F2B544,0 14px 0 rgba(0,0,0,.25);border-color:#2B2522}
+.tag{background:#F6EBD3;color:#2B2522;font-family:'Archivo Black',sans-serif;font-size:40px;padding:8px 20px;border-radius:8px;border:4px solid #2B2522;white-space:nowrap}
+</style>
+  <div id="root" data-composition-id="kubur" data-width="1080" data-height="1920">
+
+    <div class="bg" style="background:linear-gradient(180deg,#5E4E6E 0%,#B9788A 45%,#EBAA82 70%)"></div>
+    <div class="abs" style="left:640px;top:1080px"><div id="k-sun" style="width:200px;height:200px;border-radius:50%;background:#F6C27A;opacity:.9"></div></div>
+    <svg class="abs" style="left:0;top:0;width:1080px;height:1920px" viewBox="0 0 1080 1920" data-layout-ignore><path d="M-20,1300 L-20,1150 C120,970 260,920 420,1000 C540,1060 600,1100 700,1070 C820,1030 960,1100 1100,1180 L1100,1300 Z" fill="#4A3E52"/><path d="M-20,1300 L-20,1240 C160,1130 300,1150 460,1190 C620,1230 800,1150 1100,1240 L1100,1300 Z" fill="#3A3044"/></svg>
+    <div class="bg" style="top:1300px;background:#3E3A2E"></div>
+    <div class="abs" style="left:330px;top:820px"><svg id="k-stone" width="420" height="520" viewBox="0 0 420 520">
+      <path d="M210,0 V120 M175,30 H245 M160,70 H260 M182,100 L238,88" stroke="#CFC8B8" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M60,500 V230 Q60,130 210,130 Q360,130 360,230 V500 Z" fill="#9C978C"/>
+      <path d="M90,500 V240 Q90,160 210,160 Q330,160 330,240 V500 Z" fill="#B3AEA2"/>
+      <text x="210" y="300" text-anchor="middle" font-family="Archivo Black" font-size="64" fill="#5A554C">1914</text>
+      <rect x="160" y="340" width="100" height="66" fill="#F4EEE0" stroke="#5A554C" stroke-width="4"/><path d="M160,340 L260,406 M260,340 L160,406" stroke="#2F5DA8" stroke-width="12"/>
+      <rect x="20" y="490" width="380" height="30" rx="6" fill="#7C776C"/>
+    </svg></div>
+    <div class="abs" style="left:250px;top:1230px"><svg id="k-fl1" width="110" height="110" viewBox="0 0 110 110"><circle cx="35" cy="40" r="16" fill="#E9DCC0"/><circle cx="60" cy="30" r="16" fill="#F2B544"/><circle cx="80" cy="50" r="16" fill="#E9DCC0"/><path d="M50,60 L55,110 M70,60 L60,110" stroke="#5B7B55" stroke-width="6"/></svg></div>
+    <div class="abs" style="left:740px;top:1230px"><svg id="k-fl2" width="110" height="110" viewBox="0 0 110 110"><circle cx="35" cy="40" r="16" fill="#F2B544"/><circle cx="60" cy="30" r="16" fill="#E9DCC0"/><circle cx="80" cy="50" r="16" fill="#C8372D"/><path d="M50,60 L55,110 M70,60 L60,110" stroke="#5B7B55" stroke-width="6"/></svg></div>
+    <div class="row" style="top:330px"><div id="k-l1" class="label" >Sampai hari ini...</div></div>
+    <div class="row" style="top:420px"><div id="k-title" class="title">KUBUR KELASI<br><span style="color:#F2B544">RUSIA</span></div></div>
+    <div class="row" style="top:660px"><div id="k-l2" class="label light" >📍 masih ada di Pulau Pinang</div></div>
+
+  </div>
+  <script>
+    const S = 51.9;
+    const T = (t) => Math.max(0, +(t - S).toFixed(3));
+    const tl = gsap.timeline({ paused: true });
+    const pop = (sel, t, extra = {}) => tl.fromTo(sel, { autoAlpha: 0, scale: 0.6, y: 20 }, Object.assign({ autoAlpha: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(2.2)" }, extra), T(t));
+    const out = (sel, t, d = 0.25) => tl.to(sel, { autoAlpha: 0, y: -16, duration: d, ease: "power2.in" }, T(t));
+    const stamp = (sel, t, rot = -8) => tl.fromTo(sel, { autoAlpha: 0, scale: 2.2, rotation: rot - 6 }, { autoAlpha: 1, scale: 1, rotation: rot, duration: 0.28, ease: "power4.in" }, T(t));
+    const count = (sel, t, to, d, suffix = "") => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v) + suffix; } }, T(t)); };
+
+    tl.fromTo("#k-sun", { y: 0 }, { y: 80, duration: 4.7, ease: "sine.in" }, 0);
+    tl.fromTo("#k-stone", { y: 140, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out" }, T(52.0));
+    tl.fromTo(["#k-fl1", "#k-fl2"], { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.4, stagger: 0.15, ease: "back.out(2)" }, T(52.6));
+    pop("#k-l1", 52.07);
+    pop("#k-title", 53.44);
+    pop("#k-l2", 54.74);
+
+    window.__timelines["kubur"] = tl;
+  </script>
+</template>

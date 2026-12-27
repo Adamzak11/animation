@@ -1,0 +1,11 @@
+{
+ "muzik": { "fail": "muzik-komedi.mp3", "potong": "auto", "rentak": "masuk", "cerah": "follow", "gelap": [], "senyap": [] },
+ "peralihan": ["satu"],
+ "kesan": [
+  [0.02, "pop", -7, 560], [0.12, "pop", -7, 620], [0.22, "pop", -7, 680], [0.55, "getar", -15, 0.22],
+  ["masuk", "jatuh", -3], ["masuk+0.4", "land", -1], ["masuk+0.44", "boing", -5, 150, 0.5],
+  ["satu+0.55", "stamp", -8], ["satu+0.82", "pop", -8, 700], ["satu+1.52", "pop", -8, 750], ["satu+2.22", "pop", -8, 800], ["satu+2.82", "pop", -8, 850],
+  ["follow+0.1", "pop", -7, 620], ["follow+0.3", "pop", -7, 760], ["follow+0.42", "desir", -7, 0.45, 0.55], ["follow+0.68", "boing", -6, 210, 0.4],
+  ["follow+3.47", "click", 2], ["follow+3.53", "loceng", -3, 1318.5, 1568, 2093], ["follow+4", "boing", -13, 280, 0.26], ["follow+4.5", "boing", -13, 300, 0.26]
+ ]
+}

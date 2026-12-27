@@ -1,0 +1,3 @@
+{"L":4.465,"depan":"-z","anggul":0.0495,"buang":["interior","brakedisk"],"lampuX":1.75,"lipat":34,
+"kumpulan":{"carpaint":"paint","windowglass":"glass","black":"dark","tire":"dark","brakedisk":"dark","redglass":"red","clearglass":"lampu?","chrome":"krom","gold":"krom","blue":"krom","green":"krom","material":"krom","mirror":"krom","orangeglass":"krom"},
+"tahap":[{"paint":15000,"glass":1500,"dark":6000,"red":500,"lampu":900,"krom":7000},{"paint":1500,"glass":180,"dark":500,"red":60,"lampu":90,"krom":360}]}

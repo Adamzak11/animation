@@ -1,0 +1,9 @@
+node_modules/
+renders/
+kerja/
+rujukan/
+*.mp4
+*.wav
+assets/pbr/
+assets/sky/
+assets/model/

@@ -1,0 +1,31 @@
+{
+ "slug": "contoh",
+ "nama": "NAMA BANGUNAN",
+ "lat": 3.75345, "lon": 103.26255,
+
+ "pusat": [0, 0],
+ "tinggi": 18,
+ "jejari": 45,
+ "petak": { "x0": -70, "x1": 70, "n0": -74, "n1": 74, "tinggiMaks": 20 },
+ "cahaya": [8, 0],
+ "bayang": 85,
+ "azSiang": 200, "azSenja": 246, "azRakaman": 330,
+ "kilat": [[180, 60, 250, 7], [100, 175, 260, 4242]],
+
+ "kawasan": [[-32, -34], [42, -34], [42, 32], [-32, 32]],
+ "pagar": true,
+ "rumah": [],
+ "gayaRumah": { "bumbung": ["#5b443c", "#644b40", "#51413c", "#6b4d41", "#7d2f2b", "#5e4c44"], "dinding": ["#e9e2d2", "#dcd3bd", "#e8d3b0", "#cfd8d2"] },
+ "sungai": [],
+ "tiadaPokok": [],
+ "pokok": { "bilangan": 14000, "mula": 60, "semak": 3500, "palma": 60, "palmaTetap": [] },
+
+ "masa": { "tamat": 44, "drop": 6, "hujan": 12, "kilatJauh": 13, "kilat": [16, 17.5], "reda": 18, "drop2": 26, "akhir": 38, "tajukMula": 9.8 },
+ "halangan": [],
+ "teraAir": [], "bumbungRakaman": [], "buangTanah": [],
+ "desir": [[7.8, 0, -0.4], [8.9, -2, 0.5], [13.4, 3, 0.6], [14.4, 1, -0.6], [26.7, 3, 0.5], [28.3, 1, -0.3], [29.4, 3, 0.4], [30.6, 0, -0.6], [33.5, 2, 0.5], [34.7, 2, -0.5], [37, 1, 0.3]],
+ "muzik": { "potong": [[0, 0, 44.5]] },
+
+ "tajuk": { "mula": "BANDAR, NEGERI", "tempat": "Kawasan, Bandar", "tanda": "Adamzak11", "kredit": "Peta © OpenStreetMap contributors" },
+ "papan": { "tajuk": "Nama Bangunan", "nota": "Storyboard versi 1. 44 saat, 9:16.", "kaki": "Langit, tekstur dan pokok: Poly Haven (CC0). Jalan: © OpenStreetMap contributors (ODbL)." }
+}

@@ -1,0 +1,2 @@
+// node tools/masa.mjs   skrip.js -> data/masa.json (dibaca oleh gabung.sh, semak.py, bunyi.py) dan senarai sari kata
+import fs from 'fs'; import { TAMAT, BABAK, SARI } from '../scene/skrip.js'; fs.writeFileSync(new URL('../data/masa.json', import.meta.url), JSON.stringify({ TAMAT, BPM: 120, BABAK }, null, 1)); for (const s of SARI) console.log(`${s.a.toFixed(2)}-${s.b.toFixed(2)} hilang ${s.off.toFixed(2)}  ${s.W.map(w => w.w).join(' ')}`);

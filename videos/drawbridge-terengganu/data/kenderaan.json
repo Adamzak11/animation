@@ -1,0 +1,56 @@
+[
+ {
+  "id": "92443d2c",
+  "L": 4.465,
+  "depan": "-z",
+  "nama": "Proton Waja",
+  "mat": {
+   "carpaint": {
+    "cat": "#b9bcc0",
+    "met": 0.6,
+    "r": 0.34
+   },
+   "windowglass": {
+    "kaca": 0.86
+   },
+   "tire": {
+    "c": "#1b1b1c",
+    "r": 0.9
+   },
+   "chrome": {
+    "m": 0.95,
+    "r": 0.22
+   },
+   "black": {
+    "c": "#17181a",
+    "r": 0.6
+   },
+   "clearglass": {
+    "c": "#8f989d",
+    "o": 0.45,
+    "r": 0.06
+   },
+   "redglass": {
+    "c": "#860c0f",
+    "r": 0.18
+   }
+  },
+  "anggul": 0.0495,
+  "uid": "92443d2ccf2e44a5bbf7320d3dfe38ae",
+  "oleh": "thilath",
+  "asal": "Proton Waja",
+  "sumber": "https://sketchfab.com/3d-models/92443d2ccf2e44a5bbf7320d3dfe38ae",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-089/92443d2ccf2e44a5bbf7320d3dfe38ae.glb"
+ },
+ {
+  "id": "518a7d5a",
+  "L": 1.86,
+  "depan": "z",
+  "nama": "Honda EX5",
+  "uid": "518a7d5a4a0b41218650ee0823320f5a",
+  "oleh": "Bandit.545",
+  "asal": "SYM E-SR 110 Moped (Honda EX5)",
+  "sumber": "https://sketchfab.com/3d-models/518a7d5a4a0b41218650ee0823320f5a",
+  "fail": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-046/518a7d5a4a0b41218650ee0823320f5a.glb"
+ }
+]

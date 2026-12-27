@@ -1,0 +1,64 @@
+{
+ "nota": "Jambatan Angkat Kuala Terengganu. Meter; x = merentas (timur +), y = sepanjang jalan (utara +) dari tengah sungai, z = atas air. Diselesaikan daripada 6 foto awam (ralat median 0.8-1.3 px pada skala 1280 px), dibanding dengan angka terbitan 72.5 m, 89.1 m, 16.6 m. Tapak dan dek: satelit + OSM.",
+ "titik": {
+  "portal": [
+   19.73,
+   38.85
+  ],
+  "portalLebar": [
+   2.08,
+   4.18
+  ],
+  "aras": [
+   75.49,
+   78.41,
+   92.04,
+   94.76,
+   110.74
+  ],
+  "tapak": [
+   25.58,
+   2.71,
+   -2.92
+  ],
+  "tiangDalam": [
+   14.4,
+   -3.0,
+   1.6
+  ],
+  "kacaLangit": [
+   61.6,
+   67.8
+  ],
+  "balkoni": [
+   25.1,
+   63.5,
+   65.3,
+   68.0,
+   70.0
+  ],
+  "tingkapDarat": [
+   58.6,
+   55.3,
+   49.9,
+   45.9,
+   40.0,
+   35.9,
+   29.2
+  ],
+  "tingkapSungai": [
+   58.9,
+   53.6,
+   50.1,
+   44.2,
+   40.3,
+   34.0,
+   29.5
+  ],
+  "tapakBujur": [
+   37.8,
+   15.1
+  ]
+ },
+ "kereta": []
+}

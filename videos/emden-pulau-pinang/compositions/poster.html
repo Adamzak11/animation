@@ -1,0 +1,60 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:Poppins,sans-serif}
+.bg{position:absolute;inset:0}
+.abs{position:absolute}
+.row{position:absolute;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.label{background:#2B2522;color:#F6EBD3;font-weight:700;font-size:36px;line-height:1.15;padding:12px 26px;border-radius:8px;box-shadow:0 6px 0 rgba(0,0,0,.18);white-space:nowrap}
+.label.light{background:#F6EBD3;color:#2B2522}
+.title{font-family:'Archivo Black',sans-serif;font-size:104px;line-height:1;color:#F6EBD3;text-align:center;text-shadow:0 8px 0 #2B2522;white-space:nowrap}
+.title.gold{color:#F2B544}
+.title.big{font-size:150px}
+.title.ink{color:#2B2522;text-shadow:0 7px 0 rgba(255,248,232,.85)}
+.title.redink{color:#B8412E;text-shadow:0 7px 0 #2B2522}
+.stamp{font-family:'Archivo Black',sans-serif;font-size:76px;line-height:1;color:#F6EBD3;background:#B8412E;padding:14px 34px;border:6px solid #F6EBD3;box-shadow:0 0 0 6px #B8412E,0 14px 0 rgba(0,0,0,.25);border-radius:10px;white-space:nowrap}
+.stamp.gold{background:#F2B544;color:#2B2522;box-shadow:0 0 0 6px #F2B544,0 14px 0 rgba(0,0,0,.25);border-color:#2B2522}
+.tag{background:#F6EBD3;color:#2B2522;font-family:'Archivo Black',sans-serif;font-size:40px;padding:8px 20px;border-radius:8px;border:4px solid #2B2522;white-space:nowrap}
+</style>
+  <div id="root" data-composition-id="poster" data-width="1080" data-height="1920">
+
+    <div class="bg" style="background:#8E3A2C"></div><svg class="abs" style="left:-660px;top:-1040px;width:2400px;height:4000px" viewBox="-660 -1040 2400 4000" data-layout-ignore><g class="rays"><path d="M540,960 L2940,960 L2880,1494 Z M540,960 L2702,2001 L2416,2456 Z M540,960 L2036,2836 L1581,3122 Z M540,960 L1074,3300 L540,3360 Z M540,960 L6,3300 L-501,3122 Z M540,960 L-956,2836 L-1336,2456 Z M540,960 L-1622,2001 L-1800,1494 Z M540,960 L-1860,960 L-1800,426 Z M540,960 L-1622,-81 L-1336,-536 Z M540,960 L-956,-916 L-501,-1202 Z M540,960 L6,-1380 L540,-1440 Z M540,960 L1074,-1380 L1581,-1202 Z M540,960 L2036,-916 L2416,-536 Z M540,960 L2702,-81 L2880,426 Z" fill="#7A2F24" opacity="0.6"/></g></svg>
+    <div class="abs" style="left:150px;top:330px"><div id="p-card" style="width:780px;height:830px;background:#F3E6C8;border-radius:10px;box-shadow:0 22px 0 rgba(0,0,0,.28);position:relative">
+      <div style="position:absolute;left:30px;top:30px;right:30px;bottom:30px;border:4px solid #2B2522;border-radius:6px"></div>
+      <div style="position:absolute;left:0;right:0;top:60px;text-align:center;font:900 44px 'Archivo Black';color:#2B2522;letter-spacing:6px">— 1914 —</div>
+      <div style="position:absolute;left:70px;top:150px;width:640px;height:260px;display:flex;align-items:center;justify-content:center">
+        <img id="p-ship" src="assets/img/emden.svg" style="width:620px;height:186px" alt="">
+      </div>
+      <div style="position:absolute;left:0;right:0;top:430px;display:flex;justify-content:center"><div id="p-q" style="font:900 120px 'Archivo Black';color:#2B2522">?</div></div>
+      <div style="position:absolute;left:0;right:0;top:440px;display:flex;justify-content:center"><div id="p-name" style="font:900 104px 'Archivo Black';color:#2B2522;white-space:nowrap">SMS EMDEN</div></div>
+      <div style="position:absolute;left:0;right:0;top:590px;display:flex;justify-content:center"><div id="p-de" style="display:flex;align-items:center;gap:18px;font:700 44px Poppins;color:#2B2522"><svg width="78" height="48" viewBox="0 0 60 36"><rect width="60" height="12" fill="#1E1A18"/><rect y="12" width="60" height="12" fill="#F4EEE0"/><rect y="24" width="60" height="12" fill="#C8372D"/><rect width="60" height="36" fill="none" stroke="#1E1A18" stroke-width="2"/></svg><span>Kapal perang Jerman</span></div></div>
+      <div style="position:absolute;left:50px;top:-24px"><div style="width:40px;height:40px;border-radius:50%;background:#B8412E;border:4px solid #2B2522"></div></div>
+      <div style="position:absolute;right:50px;top:-24px"><div style="width:40px;height:40px;border-radius:50%;background:#B8412E;border:4px solid #2B2522"></div></div>
+    </div></div>
+    <div class="row" style="top:1045px"><div id="p-dib" class="stamp" style="font-size:84px">PALING DIBURU</div></div>
+    <div class="row" style="top:1215px"><div id="p-l1" class="label light" >Ia sebenarnya...</div></div>
+    <div class="row" style="top:1215px"><div id="p-l2" class="label light" >...di Lautan Hindi</div></div>
+
+  </div>
+  <script>
+    const S = 17.0;
+    const T = (t) => Math.max(0, +(t - S).toFixed(3));
+    const tl = gsap.timeline({ paused: true });
+    const pop = (sel, t, extra = {}) => tl.fromTo(sel, { autoAlpha: 0, scale: 0.6, y: 20 }, Object.assign({ autoAlpha: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(2.2)" }, extra), T(t));
+    const out = (sel, t, d = 0.25) => tl.to(sel, { autoAlpha: 0, y: -16, duration: d, ease: "power2.in" }, T(t));
+    const stamp = (sel, t, rot = -8) => tl.fromTo(sel, { autoAlpha: 0, scale: 2.2, rotation: rot - 6 }, { autoAlpha: 1, scale: 1, rotation: rot, duration: 0.28, ease: "power4.in" }, T(t));
+    const count = (sel, t, to, d, suffix = "") => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v) + suffix; } }, T(t)); };
+
+    tl.fromTo(".rays", { rotation: 0, transformOrigin: "1200px 2000px" }, { rotation: -12, duration: 5.7, ease: "none" }, 0);
+    tl.fromTo("#p-card", { y: 80, rotation: 4, autoAlpha: 0 }, { y: 0, rotation: -2, autoAlpha: 1, duration: 0.6, ease: "back.out(1.5)" }, T(17.05));
+    tl.fromTo("#p-ship", { filter: "brightness(0)" }, { filter: "brightness(0)", duration: 0.01 }, 0);
+    pop("#p-l1", 17.19);
+    tl.fromTo("#p-q", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.15 }, T(18.0));
+    tl.to("#p-ship", { filter: "brightness(1)", duration: 0.5, ease: "power2.out" }, T(18.07));
+    pop("#p-name", 18.07);
+    pop("#p-de", 19.48);
+    stamp("#p-dib", 20.74, -8);
+    out("#p-l1", 20.6, 0.15); pop("#p-l2", 21.55);
+
+    window.__timelines["poster"] = tl;
+  </script>
+</template>
