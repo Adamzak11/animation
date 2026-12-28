@@ -1,6 +1,6 @@
 # Claude PERCUMA boleh buat apa je?
 
-Status: **diluluskan, sedang dirender** (1080p 60 fps, 12 Mbps).
+Status: **siap** (`renders/claude-percuma-final.mp4`: 45.5 s, 1080x1920, 60 fps, 12 Mbps, -14 LUFS). MP4 tidak masuk git.
 
 Format soal jawab dua watak: **sotong Claude bertanya, MamatKilat menjawab** (permintaan pemilik). 9:16, 45.5 saat, 8 babak. Watak daripada `karakter/mamatkilat/`.
 

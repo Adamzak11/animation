@@ -6,7 +6,7 @@
 | `videos/tahajud/` | "Tahajud: dua rakaat, malam ini": 3D semi-real (Blender), peringkat storyboard |
 | `videos/app-bank-offline/` | "Kenapa bank asyik OFFLINE?": kartun 3D tanah liat MamatKilat, tanpa narator (Three.js), siap |
 | `videos/claude-quick-write/` | "4 trik Claude ramai tak tahu": papan kekunci 3D + tetingkap kod (Three.js), suara Shahrul, 52 s |
-| `videos/claude-percuma/` | Claude percuma boleh buat apa je? Soal jawab sotong Claude dan MamatKilat 3D (storyboard) |
+| `videos/claude-percuma/` | Claude percuma boleh buat apa je? Soal jawab sotong Claude dan MamatKilat 3D, suara Aisyah dan Shahrul, 45 s 60 fps |
 | `karakter/mamatkilat/` | Watak MamatKilat 3D (blok, topi terbalik): model, ekspresi, pose dan mulut ikut suara |
 | `reports/` | Laporan pecahan video rujukan (rea-video) |
 | `.claude/skills/3d-lawa/` | Skill **3D Lawa**: papan kekunci 3D, tetingkap terapung, suara Shahrul, sari kata ikut suara |
