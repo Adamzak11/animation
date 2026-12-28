@@ -1,6 +1,7 @@
 {
  "tajuk": ["Claude PERCUMA", "boleh buat apa je?"],
  "suara": { "M": { "nama": "Shahrul - Energetic Social Media Creator", "voice_id": "1uDSnuWUOvbosqTWAzfW" }, "C": { "nama": "belum dipilih" } },
+ "kuatkan": { "C": [[10.62, 10.75, 10], [10.74, 10.88, 4]] },
  "babak": [
   { "id": "cangkuk", "ayat": [
     { "s": "C", "teks": "Mamat… aku Claude|yang *percuma." },

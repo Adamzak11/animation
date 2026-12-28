@@ -1,8 +1,8 @@
 # Claude PERCUMA boleh buat apa je?
 
-Status: **storyboard versi 3, menunggu kelulusan.** Suara, muzik dan filem belum dijana.
+Status: **diluluskan, sedang dirender** (1080p 60 fps, 12 Mbps).
 
-Format soal jawab dua watak: **sotong Claude bertanya, MamatKilat menjawab** (permintaan pemilik). 9:16, kira-kira 41 saat, 8 babak. Watak daripada `karakter/mamatkilat/`.
+Format soal jawab dua watak: **sotong Claude bertanya, MamatKilat menjawab** (permintaan pemilik). 9:16, 45 saat, 8 babak. Watak daripada `karakter/mamatkilat/`.
 
 | Fail | Isi |
 |---|---|
@@ -12,7 +12,9 @@ Format soal jawab dua watak: **sotong Claude bertanya, MamatKilat menjawab** (pe
 | `scene/prop.js` | prop 3D: fail, carian, gelombang suara, game, kalendar, bateri, jadual |
 | `boards/storyboard.jpg` | 18 panel: `node tools/papan.mjs 1` |
 
-Selepas lulus: suara Mamat (Shahrul) dan sotong (Aisyah – Energetic Anime Character, `AHZrC3koSCQHU4zbOI0Z`, pilihan pemilik), gerak mulut ikut suara sebenar, muzik sedia ada, kemudian render 1080p 30 fps.
+Render: `python3 tools/suara.py` (masa dan mulut ikut suara sebenar), `python3 tools/bunyi.py`, `bash tools/render.sh`, `bash tools/gabung.sh renders/filem renders/claude-percuma-final.mp4`.
+
+Suara: Mamat = Shahrul (`1uDSnuWUOvbosqTWAzfW`), sotong = Aisyah – Energetic Anime Character (`AHZrC3koSCQHU4zbOI0Z`), eleven_v4, kira-kira 315 kredit. Muzik `muzik-teknologi.mp3` diguna semula dan kesan bunyi dijana kod: 0 kredit.
 
 **Versi 2:** panel 15 ikut permintaan pemilik. Warna oren sotong surut jadi kelabu malap, cahaya padam, mata jadi X dan dia jatuh. Dia menyala semula pada awal panel 16. Urutan: `boards/panel15.jpg`.
 
