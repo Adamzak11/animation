@@ -2,7 +2,7 @@
 
 Status: **diluluskan, sedang dirender** (1080p 60 fps, 12 Mbps).
 
-Format soal jawab dua watak: **sotong Claude bertanya, MamatKilat menjawab** (permintaan pemilik). 9:16, 47 saat, 8 babak. Watak daripada `karakter/mamatkilat/`.
+Format soal jawab dua watak: **sotong Claude bertanya, MamatKilat menjawab** (permintaan pemilik). 9:16, 45.5 saat, 8 babak. Watak daripada `karakter/mamatkilat/`.
 
 | Fail | Isi |
 |---|---|
@@ -20,4 +20,4 @@ Suara: Mamat = Shahrul (`1uDSnuWUOvbosqTWAzfW`), sotong = Aisyah – Energetic A
 
 **Versi 3:** sotong kini ada mulut (permintaan pemilik). Diam: garis panjang lurus. Bercakap: terbuka ikut suku kata. Pelekat RM0 dipindah ke dahi supaya tidak menutup mulut. Ujian dengan suara: `tools/uji-mulut.mjs`.
 
-**Penutup:** ayat akhir ditukar atas permintaan pemilik kepada "Follow untuk tahu lebih lagi tentang AI!".
+**Penutup:** ayat akhir ditukar atas permintaan pemilik kepada "Follow untuk tahu lebih lagi tentang AI!", dan "Nak tahu caranya?" dibuang.
