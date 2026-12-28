@@ -9,8 +9,12 @@ export const ayat = t => DATA.AYAT.find(a => t >= a.W[0].a && t < a.W.at(-1).b),
 // mulut ikut suara sebenar (tools/suara.py): [bukaan, separuh lebar, gigi, kuat] 60 kali sesaat
 const baca = (T, t) => { const x = Math.max(0, Math.min(T.length - 1.001, t * 60)), i = Math.floor(x), u = x - i; return T[i].map((v, k) => v + (T[i + 1][k] - v) * u); };
 export const mulut = t => { const [o, w, g, e] = baca(MULUT.M, t), b = cl(o / .03); return { m: { w: w * (1.2 - .2 * b), o: o * 1.08, s: .05 - .038 * b, gigi: g }, e: Math.min(1, e) }; };
-export const pantul = t => { const a = ayat(t), w = a?.s === 'C' && kata(a, t); if (!w) return [0, 0]; const u = (t - w.a) / (w.b - w.a) * w.n; return [Math.abs(Math.sin(Math.PI * u)), Math.floor(u) + a.W.indexOf(w)]; };
+// goyangan sotong bila bercakap: satu hayunan lembut setiap perkataan, condong bersilih ganti. Kembali [kuat 0-1, condong -1..1]; tepat 0 di luar ayatnya
+const KUMP = []; DATA.AYAT.forEach((a, i) => { if (a.s !== 'C') return; const l = DATA.AYAT[i - 1], g = l && l.s === 'C' && l.babak === a.babak ? KUMP.at(-1) : (KUMP.push([]), KUMP.at(-1)); g.push(...a.W); });
+export const pantul = t => { for (const g of KUMP) { const a = g[0].a - .08, z = g.at(-1).b + .06; if (t <= a || t >= z) continue; const w = kel(cl((t - a) / .12)) * kel(cl((z - t) / .13)); let b = 0, c = 0; g.forEach((k, i) => { const m = (k.a + k.b) / 2, q = Math.exp(-.5 * ((t - m) / Math.max(.085, (k.b - k.a) * .36)) ** 2); b += q; c += (i % 2 ? -1 : 1) * q; }); return [Math.min(1, b) * w, Math.max(-1, Math.min(1, c)) * w]; } return [0, 0]; };
 // mulut sotong: garis panjang bila diam, terbuka ikut suara
 export const mulutC = t => { const [m, w] = baca(MULUT.C, t), o = Math.min(1.95, m / .235 * 2); return { w: 2.5 + (Math.max(.85, (w - .1) / .145 * 1.4 + .85) - 2.5) * Math.min(1, o * 1.6), o: o < .05 ? 0 : o }; };
 export const kelip = (t, k = 0) => { const T = 2.7, u = (t + k) % T; return Math.max(0, 1 - Math.abs(u - .1) / .09); };
 export const lompat = (t, a, d, h) => t > a && t < a + d ? h * 4 * ((t - a) / d) * (1 - (t - a) / d) : 0, kemek = (t, a, d) => (t > a - .12 && t <= a ? .13 * Math.sin((t - a + .12) / .12 * Math.PI) : 0) + (t >= a + d && t < a + d + .35 ? .16 * Math.exp(-(t - a - d) / .08) * Math.cos((t - a - d) * 28) : 0) - (t > a && t < a + d ? .07 : 0);
+// pendaratan lembut untuk syot dekat (beberapa bingkai, bukan satu)
+export const kemekHalus = (t, a, d) => (t > a - .12 && t <= a ? .13 * Math.sin((t - a + .12) / .12 * Math.PI) : 0) + (t > a && t < a + d ? -.07 * Math.min(1, (t - a) / .06, (a + d - t) / .07) : 0) + (t >= a + d && t < a + d + .4 ? .13 * kel(cl((t - a - d) / .055)) * Math.exp(-(t - a - d) / .1) * Math.cos((t - a - d) * 22) : 0);
