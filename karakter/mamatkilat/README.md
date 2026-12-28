@@ -27,7 +27,8 @@ Contoh ekspresi dan pose siap ada dalam `gaya.json`.
 ## Sotong Claude
 Kadar ikut sprite dalam program Claude Code: badan 12×8 piksel, mata 1×2, tangan 2×2, empat kaki 1×2, warna `rgb(215,119,87)`. Bucu dibulatkan dan badan menyala atas permintaan pemilik. Kedalaman badan dan kedudukan dua kaki di belakang ialah tafsiran sendiri, sebab sprite asal rata.
 
-- `mata`: `petak | senang | besar | geram | sedih | picing | pejam`, atau `[N, K]`; `kelip` 0–1; `pandang: [x, y]`
+- `mata`: `petak | senang | besar | geram | sedih | picing | pejam | silang` (X), atau `[N, K]`; `kelip` 0–1; `pandang: [x, y]`
+- `mati` 0–1 (oren surut dari atas ke bawah jadi kelabu; turunkan `cahaya` sekali) dan `rebah` 0–1 (kaki terkangkang, badan jatuh)
 - `K`, `N`: `{ a: sudut angkat, d: ke depan, p: panjang }`; `kaki: [depan N, depan K, belakang N, belakang K]`
 - `picit`: positif kemek, negatif meninggi; `lompat`, `tubuh`, `pusing`, `di`, `saiz`
 - `cahaya`: nyala badan, halo dan pantulan di lantai (0 padam, 1 biasa, 1.5 terang)
