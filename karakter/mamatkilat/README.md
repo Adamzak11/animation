@@ -29,9 +29,10 @@ Kadar ikut sprite dalam program Claude Code: badan 12×8 piksel, mata 1×2, tang
 
 - `mata`: `petak | senang | besar | geram | sedih | picing | pejam | silang` (X), atau `[N, K]`; `kelip` 0–1; `pandang: [x, y]`
 - `mati` 0–1 (oren surut dari atas ke bawah jadi kelabu; turunkan `cahaya` sekali) dan `rebah` 0–1 (kaki terkangkang, badan jatuh)
+- `mulut: { w, o }` dalam piksel sprite (separuh lebar, bukaan). Lalai `{ w: 2.5, o: 0 }` = garis panjang bila diam; bercakap: o 0.7–1.9, w 0.9–2.2 ikut vokal
 - `K`, `N`: `{ a: sudut angkat, d: ke depan, p: panjang }`; `kaki: [depan N, depan K, belakang N, belakang K]`
 - `picit`: positif kemek, negatif meninggi; `lompat`, `tubuh`, `pusing`, `di`, `saiz`
 - `cahaya`: nyala badan, halo dan pantulan di lantai (0 padam, 1 biasa, 1.5 terang)
-- Tiada mulut, sama macam yang asal. Bila bercakap, badan memantul dan menyala ikut suku kata
+- Maskot asal tiada mulut; mulut di sini tambahan pemilik. Bila bercakap, mulut terbuka, badan memantul dan menyala ikut suku kata
 
 Contoh siap ada dalam `gaya-sotong.json`. Maskot ini milik Anthropic: jangan guna sebagai logo MamatKilat atau tunjuk seolah-olah video itu rasmi.
