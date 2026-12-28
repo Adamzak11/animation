@@ -30,6 +30,6 @@
   { "id": "follow", "ayat": [
     { "s": "C", "teks": "Video ni guna|yang *mana?" },
     { "s": "M", "teks": "Claude Code!|Nak tahu caranya?" },
-    { "s": "M", "teks": "*Follow *MamatKilat!" } ] }
+    { "s": "M", "teks": "*Follow untuk|tahu lebih lagi|tentang *AI!" } ] }
  ]
 }

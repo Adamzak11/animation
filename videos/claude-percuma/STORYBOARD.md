@@ -2,7 +2,7 @@
 
 Status: **diluluskan, sedang dirender** (1080p 60 fps, 12 Mbps).
 
-Format soal jawab dua watak: **sotong Claude bertanya, MamatKilat menjawab** (permintaan pemilik). 9:16, 45 saat, 8 babak. Watak daripada `karakter/mamatkilat/`.
+Format soal jawab dua watak: **sotong Claude bertanya, MamatKilat menjawab** (permintaan pemilik). 9:16, 47 saat, 8 babak. Watak daripada `karakter/mamatkilat/`.
 
 | Fail | Isi |
 |---|---|
@@ -14,8 +14,10 @@ Format soal jawab dua watak: **sotong Claude bertanya, MamatKilat menjawab** (pe
 
 Render: `python3 tools/suara.py` (masa dan mulut ikut suara sebenar), `python3 tools/bunyi.py`, `bash tools/render.sh`, `bash tools/gabung.sh renders/filem renders/claude-percuma-final.mp4`.
 
-Suara: Mamat = Shahrul (`1uDSnuWUOvbosqTWAzfW`), sotong = Aisyah – Energetic Anime Character (`AHZrC3koSCQHU4zbOI0Z`), eleven_v4, kira-kira 315 kredit. Muzik `muzik-teknologi.mp3` diguna semula dan kesan bunyi dijana kod: 0 kredit.
+Suara: Mamat = Shahrul (`1uDSnuWUOvbosqTWAzfW`), sotong = Aisyah – Energetic Anime Character (`AHZrC3koSCQHU4zbOI0Z`), eleven_v4, kira-kira 351 kredit (termasuk ayat penutup baharu). Muzik `muzik-teknologi.mp3` diguna semula dan kesan bunyi dijana kod: 0 kredit.
 
 **Versi 2:** panel 15 ikut permintaan pemilik. Warna oren sotong surut jadi kelabu malap, cahaya padam, mata jadi X dan dia jatuh. Dia menyala semula pada awal panel 16. Urutan: `boards/panel15.jpg`.
 
 **Versi 3:** sotong kini ada mulut (permintaan pemilik). Diam: garis panjang lurus. Bercakap: terbuka ikut suku kata. Pelekat RM0 dipindah ke dahi supaya tidak menutup mulut. Ujian dengan suara: `tools/uji-mulut.mjs`.
+
+**Penutup:** ayat akhir ditukar atas permintaan pemilik kepada "Follow untuk tahu lebih lagi tentang AI!".
