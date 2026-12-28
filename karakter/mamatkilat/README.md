@@ -6,10 +6,12 @@ Model blok yang dibina ikut `rujukan.png` (lembaran depan, kiri, kanan, belakang
 |---|---|
 | `scene/mamat.js` | Watak dan kawalannya: `new Mamat()`, kemudian `mamat.set(gaya)` setiap bingkai |
 | `scene/blok.js` | Blok bersegi bucu tajam (satah → muka rata, tepi serong) dan poligon tebal |
-| `scene/pentas.js` | Pentas hitam dengan lantai grid emas, dan `papar({kam, sasar, fov, gaya, n})` |
+| `scene/sotong.js` | "Sotong" Claude, maskot Claude Code: `new Sotong()`, kemudian `sotong.set(gaya)` |
+| `scene/pentas.js` | Pentas hitam dengan lantai grid emas, dan `papar({kam, sasar, fov, gaya, sotong, n})` (`gaya: null` sorok Mamat) |
 | `scene/uji-cakap.js` | Contoh bercakap 7 saat dengan gerak tangan |
+| `scene/uji-dua.js`, `tools/celoteh-sotong.py` | Contoh dua watak bercakap 7 saat, dengan celoteh kod (0 kredit) |
 | `tools/mulut.py` | Suara + masa perkataan → bentuk mulut setiap bingkai |
-| `tools/gambar.mjs`, `tools/klip.mjs`, `tools/lembar.mjs` | Gambar pegun, bingkai video, lembaran |
+| `tools/gambar.mjs`, `tools/klip.mjs`, `tools/lembar.mjs`, `tools/lembar-sotong.mjs` | Gambar pegun, bingkai video, lembaran |
 
 ## Kawalan `gaya`
 - `kepala`, `dada`, `tubuh`: putaran `[x, y, z]`; `di`, `pusing`, `lompat`, `kaki: [N, K]`, `topi`
@@ -21,3 +23,13 @@ Model blok yang dibina ikut `rujukan.png` (lembaran depan, kiri, kanan, belakang
 - `besar` (saiz tangan) dan `ruas: [lengan atas, lengan bawah]` (panjang) untuk pose yang menghala ke kamera
 
 Contoh ekspresi dan pose siap ada dalam `gaya.json`.
+
+## Sotong Claude
+Kadar ikut sprite dalam program Claude Code: badan 12×8 piksel, mata 1×2, tangan 2×2, empat kaki 1×2, warna `rgb(215,119,87)`. Kedalaman badan dan kedudukan dua kaki di belakang ialah tafsiran sendiri, sebab sprite asal rata.
+
+- `mata`: `petak | senang | besar | geram | sedih | picing | pejam`, atau `[N, K]`; `kelip` 0–1; `pandang: [x, y]`
+- `K`, `N`: `{ a: sudut angkat, d: ke depan, p: panjang }`; `kaki: [depan N, depan K, belakang N, belakang K]`
+- `picit`: positif kemek, negatif meninggi; `lompat`, `tubuh`, `pusing`, `di`, `saiz`
+- Tiada mulut, sama macam yang asal. Bila bercakap, badan memantul ikut suku kata
+
+Contoh siap ada dalam `gaya-sotong.json`. Maskot ini milik Anthropic: jangan guna sebagai logo MamatKilat atau tunjuk seolah-olah video itu rasmi.
