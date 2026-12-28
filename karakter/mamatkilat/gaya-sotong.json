@@ -1,14 +1,14 @@
 {
  "Biasa": {},
- "Suka": {"mata": "senang", "tubuh": [0, 0, 0.04]},
- "Terkejut": {"mata": "besar", "picit": -0.07, "K": {"a": 0.75}, "N": {"a": 0.75}},
- "Sedih": {"mata": "sedih", "picit": 0.07, "K": {"a": -0.75}, "N": {"a": -0.75}, "pandang": [0, -0.5], "tubuh": [0.05, 0, 0]},
+ "Suka": {"mata": "senang", "tubuh": [0, 0, 0.04], "cahaya": 1.3},
+ "Terkejut": {"mata": "besar", "picit": -0.07, "K": {"a": 0.75}, "N": {"a": 0.75}, "cahaya": 1.3},
+ "Sedih": {"mata": "sedih", "picit": 0.07, "K": {"a": -0.75}, "N": {"a": -0.75}, "pandang": [0, -0.5], "tubuh": [0.05, 0, 0], "cahaya": 0.6},
  "Geram": {"mata": "geram", "K": {"a": -0.4}, "N": {"a": -0.4}, "tubuh": [0.06, 0, 0]},
  "Fikir": {"mata": ["petak", "petak"], "kelip": 0.0, "pandang": [0.6, 0.8], "tubuh": [0, 0, -0.06], "N": {"a": 1.0, "d": 0.9}},
  "Tak tahan": {"mata": "picing", "picit": 0.05, "K": {"a": 0.9}, "N": {"a": 0.9}},
- "Mengantuk": {"mata": "pejam", "picit": 0.1, "K": {"a": -0.6}, "N": {"a": -0.6}, "tubuh": [0.03, 0, 0.05]},
+ "Mengantuk": {"mata": "pejam", "picit": 0.1, "K": {"a": -0.6}, "N": {"a": -0.6}, "tubuh": [0.03, 0, 0.05], "cahaya": 0.45},
  "Melambai": {"mata": "senang", "N": {"a": 1.2, "p": 1.5}, "tubuh": [0, 0, -0.05]},
  "Tunjuk": {"mata": "petak", "pandang": [1, 0.4], "K": {"a": 0.5, "p": 1.6}, "tubuh": [0, 0, 0.04], "di": [-0.25, 0, 0]},
- "Lompat": {"mata": "senang", "lompat": 0.8, "picit": -0.08, "K": {"a": 0.95}, "N": {"a": 0.95}, "kaki": [-0.35, -0.35, 0.35, 0.35]},
+ "Lompat": {"mata": "senang", "lompat": 0.8, "picit": -0.08, "K": {"a": 0.95}, "N": {"a": 0.95}, "kaki": [-0.35, -0.35, 0.35, 0.35], "cahaya": 1.3},
  "Jalan": {"pusing": 0.75, "mata": "petak", "kaki": [0.5, -0.5, -0.5, 0.5], "tubuh": [0.03, 0, 0.04], "K": {"a": 0.25}, "N": {"a": -0.25}}
 }

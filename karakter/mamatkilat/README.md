@@ -25,11 +25,12 @@ Model blok yang dibina ikut `rujukan.png` (lembaran depan, kiri, kanan, belakang
 Contoh ekspresi dan pose siap ada dalam `gaya.json`.
 
 ## Sotong Claude
-Kadar ikut sprite dalam program Claude Code: badan 12×8 piksel, mata 1×2, tangan 2×2, empat kaki 1×2, warna `rgb(215,119,87)`. Kedalaman badan dan kedudukan dua kaki di belakang ialah tafsiran sendiri, sebab sprite asal rata.
+Kadar ikut sprite dalam program Claude Code: badan 12×8 piksel, mata 1×2, tangan 2×2, empat kaki 1×2, warna `rgb(215,119,87)`. Bucu dibulatkan dan badan menyala atas permintaan pemilik. Kedalaman badan dan kedudukan dua kaki di belakang ialah tafsiran sendiri, sebab sprite asal rata.
 
 - `mata`: `petak | senang | besar | geram | sedih | picing | pejam`, atau `[N, K]`; `kelip` 0–1; `pandang: [x, y]`
 - `K`, `N`: `{ a: sudut angkat, d: ke depan, p: panjang }`; `kaki: [depan N, depan K, belakang N, belakang K]`
 - `picit`: positif kemek, negatif meninggi; `lompat`, `tubuh`, `pusing`, `di`, `saiz`
-- Tiada mulut, sama macam yang asal. Bila bercakap, badan memantul ikut suku kata
+- `cahaya`: nyala badan, halo dan pantulan di lantai (0 padam, 1 biasa, 1.5 terang)
+- Tiada mulut, sama macam yang asal. Bila bercakap, badan memantul dan menyala ikut suku kata
 
 Contoh siap ada dalam `gaya-sotong.json`. Maskot ini milik Anthropic: jangan guna sebagai logo MamatKilat atau tunjuk seolah-olah video itu rasmi.
