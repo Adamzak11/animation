@@ -97,7 +97,7 @@ Give the user:
 Templates are in `references/terbit.md`.
 
 ### 10. Save
-Commit the project and push it to the working branch: sources, assets, compositions, storyboard and tools. Leave out raw takes and MP4s.
+**Do not commit the video project.** The user wants only skills and workflow on GitHub; `videos/` is git-ignored for new projects. If they may want changes in a later session, offer the project folder as a zip. Commit only improvements to this skill (kit, templates, lessons) and push them to the working branch.
 
 ## Credits (ElevenLabs, rough guide)
 | Item | Credits |
