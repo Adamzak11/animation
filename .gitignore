@@ -1,0 +1,5 @@
+# Hanya skill dan workflow disimpan di GitHub. Projek video baharu dan MP4 kekal di luar git.
+# (Folder video lama yang sudah ada dalam git tidak terjejas; ia rujukan untuk skill.)
+videos/*
+*.mp4
+node_modules/

@@ -71,7 +71,7 @@ python3 tools/kemajuan.py                                                       
 ### 7. Check and deliver
 - `python3 tools/semak.py renders/<slug>-final.mp4`, then look at `kerja/semak.jpg`. Expect 1080×1920, 30 fps, −14 LUFS, and big jumps only at scene cuts and planned flashes.
 - Send the MP4 with a caption (template in `references/cerita.md`). Remind the user to keep the file, because MP4s stay out of git, and to turn on TikTok's AI-generated label.
-- Write `STORYBOARD.md` and `RUJUKAN.md`, add a row to the repo `README.md`, commit and push to the working branch.
+- Keep `STORYBOARD.md` and `RUJUKAN.md` in the project folder. **Do not commit the video project.** The user wants only skills and workflow on GitHub; `videos/` is git-ignored for new projects. If they may want changes in a later session, offer the project folder as a zip. Commit only improvements to this skill (new props, lessons, tool fixes) and push them to the working branch.
 
 ## Cost and time
 | Item | Guide |

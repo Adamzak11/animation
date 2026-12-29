@@ -78,7 +78,7 @@ For a later fix, delete and re-render only the frames that changed. Sound and ti
 
 ### 9. Deliver and save
 - Send the MP4. Remind the user to keep it, because MP4s stay out of git, and to put "Peta © OpenStreetMap contributors" in the caption: TikTok's own caption can cover the line at the bottom.
-- Write `STORYBOARD.md` (measured, estimated, dropped) and `RUJUKAN.md` (sources). Commit and push to the working branch.
+- Keep `STORYBOARD.md` (measured, estimated, dropped) and `RUJUKAN.md` (sources) in the project folder. **Do not commit the video project.** The user wants only skills and workflow on GitHub; `videos/` is git-ignored for new projects. If they may want changes in a later session, offer the project folder as a zip. Commit only improvements to this skill (tools, lessons) and push them to the working branch.
 
 ## Never
 - No azan and no AI-sung vocals. If the user wants azan, ask for a real recording.
