@@ -13,6 +13,7 @@
 | `.claude/skills/3d-building/` | Skill **3D Building**: filem dron 3D bangunan sebenar |
 | `.claude/skills/kartun-kilat/` | Skill **Kartun Kilat**: kartun 3D tanah liat MamatKilat, tanpa narator, suara "ek ok" |
 | `.claude/skills/soal-jawab/` | Skill **Soal Jawab**: Mamat dan sotong Claude berbual, suara Shahrul dan Aisyah, prop 3D, 60 fps |
+| `.claude/skills/realistik/` | Skill **Realistik**: 11 lapisan rupa filem (tekstur, bayang, lopak, kabus, lampu) untuk video penceritaan |
 | `.claude/skills/a1/` | Skill **A1**: gaya dan aliran kerja siri "Sejarah Yang Ramai Tak Tahu" |
 
 ## Buat video 3D Lawa baharu
@@ -28,6 +29,13 @@ Aliran kerjanya: semak fakta → naskah → babak → **storyboard untuk kelulus
 ```
 
 Sotong Claude bertanya, Mamat menjawab. Aliran kerjanya: semak fakta → dialog → **storyboard untuk kelulusan** → dua suara ElevenLabs (Aisyah dan Shahrul) → bunyi → render 60 fps → semak → caption. Selepas ayat diubah, hanya bingkai yang berubah dirender semula.
+
+## Beri rupa filem pada video penceritaan
+```
+/realistik <grafik mana, dan apa yang anda mahu>
+```
+
+Dipakai terus untuk video **penceritaan gaya filem**. Video jenis lain tidak disentuh, kecuali anda sebut sendiri, contohnya `/realistik babak hujan: lopak air dan lampu sahaja, tanpa kabus`. Bentuk model tidak diubah, dan tiada kredit digunakan.
 
 ## Buat kartun MamatKilat baharu
 ```
