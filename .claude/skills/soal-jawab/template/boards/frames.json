@@ -1,0 +1,26 @@
+[
+ {
+  "di": "cangkuk@contoh+0.3",
+  "isi": "CONTOH: sotong sedih, tajuk keluar."
+ },
+ {
+  "di": "cangkuk@bro+0.2",
+  "isi": "CONTOH: Mamat jawab."
+ },
+ {
+  "di": "satu@siap+0.3",
+  "isi": "CONTOH: kad arahan menaip sendiri."
+ },
+ {
+  "di": "dua@habis+0.6",
+  "isi": "CONTOH: sotong padam jadi kelabu, mata X."
+ },
+ {
+  "di": "dua@semula+0.3",
+  "isi": "CONTOH: menyala semula, senarai keluar."
+ },
+ {
+  "di": "follow@ai+0.3",
+  "isi": "Babak Follow."
+ }
+]

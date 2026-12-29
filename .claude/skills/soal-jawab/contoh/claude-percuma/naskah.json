@@ -1,0 +1,37 @@
+{
+ "tajuk": {"besar": ["CLAUDE", "PERCUMA"], "kecil": "boleh buat apa je?"},
+ "suara": {
+  "M": {"nama": "Shahrul - Energetic Social Media Creator", "voice_id": "1uDSnuWUOvbosqTWAzfW"},
+  "C": {"nama": "Aisyah - Energetic Anime Character", "voice_id": "AHZrC3koSCQHU4zbOI0Z"} },
+ "kuatkan": {"C": [[10.62, 10.75, 10], [10.74, 10.88, 4]]},
+ "babak": [
+  { "id": "cangkuk", "ayat": [
+    {"s": "C", "teks": "Mamat… aku Claude|yang *percuma.", "rasa": "sedih"},
+    {"s": "C", "teks": "Boleh buat *apa *je?", "rasa": "tanya"},
+    {"s": "M", "teks": "Kau tak tahu?|*Banyak, bro!"} ] },
+  { "id": "fail", "label": "BUAT FAIL", "cap": "PERCUMA ✓", "ayat": [
+    {"s": "C", "teks": "Buat *slaid boleh?", "rasa": "tanya"},
+    {"s": "M", "teks": "Slaid, Word,|Excel, PDF."},
+    {"s": "M", "teks": "Orang minta,|kau *siapkan!"} ] },
+  { "id": "web", "label": "CARI WEB", "cap": "PERCUMA ✓", "ayat": [
+    {"s": "C", "teks": "Berita *hari *ini?", "rasa": "tanya"},
+    {"s": "M", "teks": "Kau cari di internet,|siap *bagi *sumber."} ] },
+  { "id": "suara", "label": "MOD SUARA", "cap": "PERCUMA ✓", "capLewat": 0.3, "ayat": [
+    {"s": "C", "teks": "Kalau orang|malas *menaip?", "rasa": "penat"},
+    {"s": "M", "teks": "Cakap je!|*Bahasa *Melayu|pun kau faham."} ] },
+  { "id": "game", "label": "BUAT GAME", "cap": "PERCUMA ✓", "ayat": [
+    {"s": "C", "teks": "Buat *game|pun boleh?", "rasa": "teruja"},
+    {"s": "M", "teks": "Boleh! Orang|cerita idea,|kau *buatkan."} ] },
+  { "id": "ingat", "label": "MEMORI", "cap": "PERCUMA ✓", "ayat": [
+    {"s": "C", "teks": "Esok aku|*ingat dia lagi?", "rasa": "risau"},
+    {"s": "M", "teks": "*Ingat!|Memori pun *percuma."} ] },
+  { "id": "had", "label": "HAD PERCUMA", "oren": true, "ayat": [
+    {"s": "C", "teks": "Semua *percuma?!", "rasa": "teruja"},
+    {"s": "M", "teks": "Ada *had. Setiap 5 jam,|dan setiap minggu.", "sebut": "Ada had. Setiap lima jam, dan setiap minggu."},
+    {"s": "M", "teks": "Opus dan Claude Code|kena *langgan."} ] },
+  { "id": "follow", "label": "CLAUDE CODE", "cap": "LANGGAN", "oren": true, "labelMula": "jawab", "ayat": [
+    {"s": "C", "teks": "Video ni guna|yang *mana?", "rasa": "tanya"},
+    {"s": "M", "teks": "Claude *Code!"},
+    {"s": "M", "teks": "*Follow untuk|tahu lebih lagi|tentang *AI!"} ] }
+ ]
+}

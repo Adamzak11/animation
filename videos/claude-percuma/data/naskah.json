@@ -1,0 +1,35 @@
+{
+ "tajuk": ["Claude PERCUMA", "boleh buat apa je?"],
+ "suara": { "M": { "nama": "Shahrul - Energetic Social Media Creator", "voice_id": "1uDSnuWUOvbosqTWAzfW" }, "C": { "nama": "belum dipilih" } },
+ "kuatkan": { "C": [[10.62, 10.75, 10], [10.74, 10.88, 4]] },
+ "babak": [
+  { "id": "cangkuk", "ayat": [
+    { "s": "C", "teks": "Mamat… aku Claude|yang *percuma." },
+    { "s": "C", "teks": "Boleh buat *apa *je?" },
+    { "s": "M", "teks": "Kau tak tahu?|*Banyak, bro!" } ] },
+  { "id": "fail", "ayat": [
+    { "s": "C", "teks": "Buat *slaid boleh?" },
+    { "s": "M", "teks": "Slaid, Word,|Excel, PDF." },
+    { "s": "M", "teks": "Orang minta,|kau *siapkan!" } ] },
+  { "id": "web", "ayat": [
+    { "s": "C", "teks": "Berita *hari *ini?" },
+    { "s": "M", "teks": "Kau cari di internet,|siap *bagi *sumber." } ] },
+  { "id": "suara", "ayat": [
+    { "s": "C", "teks": "Kalau orang|malas *menaip?" },
+    { "s": "M", "teks": "Cakap je!|*Bahasa *Melayu|pun kau faham." } ] },
+  { "id": "game", "ayat": [
+    { "s": "C", "teks": "Buat *game|pun boleh?" },
+    { "s": "M", "teks": "Boleh! Orang|cerita idea,|kau *buatkan." } ] },
+  { "id": "ingat", "ayat": [
+    { "s": "C", "teks": "Esok aku|*ingat dia lagi?" },
+    { "s": "M", "teks": "*Ingat!|Memori pun *percuma." } ] },
+  { "id": "had", "ayat": [
+    { "s": "C", "teks": "Semua *percuma?!" },
+    { "s": "M", "teks": "Ada *had. Setiap 5 jam,|dan setiap minggu.", "sebut": "Ada had. Setiap lima jam, dan setiap minggu." },
+    { "s": "M", "teks": "Opus dan Claude Code|kena *langgan." } ] },
+  { "id": "follow", "ayat": [
+    { "s": "C", "teks": "Video ni guna|yang *mana?" },
+    { "s": "M", "teks": "Claude *Code!" },
+    { "s": "M", "teks": "*Follow untuk|tahu lebih lagi|tentang *AI!" } ] }
+ ]
+}

@@ -1,0 +1,5 @@
+node_modules/
+kerja/
+renders/
+*.mp4
+assets/audio/*.wav

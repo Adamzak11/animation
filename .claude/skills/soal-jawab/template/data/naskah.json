@@ -1,0 +1,21 @@
+{
+ "tajuk": {"besar": ["TAJUK", "CONTOH"], "kecil": "soalan pendek di sini?"},
+ "suara": {
+  "M": {"nama": "Shahrul - Energetic Social Media Creator", "voice_id": "1uDSnuWUOvbosqTWAzfW"},
+  "C": {"nama": "Aisyah - Energetic Anime Character", "voice_id": "AHZrC3koSCQHU4zbOI0Z"} },
+ "babak": [
+  { "id": "cangkuk", "ayat": [
+    {"s": "C", "rasa": "sedih", "teks": "Mamat… ini|soalan *contoh."},
+    {"s": "M", "teks": "Ini jawapan|*contoh, bro!"} ] },
+  { "id": "satu", "label": "LABEL SATU", "cap": "BETUL ✓", "ayat": [
+    {"s": "C", "rasa": "tanya", "teks": "Macam *mana tu?"},
+    {"s": "M", "teks": "Tulis arahan pendek.|Terus *siap!"} ] },
+  { "id": "dua", "label": "HAD", "oren": true, "ayat": [
+    {"s": "C", "rasa": "teruja", "teks": "Tak *habis-habis?!"},
+    {"s": "M", "teks": "Ada had. Guna lama,|bateri *habis."},
+    {"s": "M", "teks": "Esok sambung|*semula."} ] },
+  { "id": "follow", "ayat": [
+    {"s": "C", "rasa": "tanya", "teks": "Nak tahu|*lagi?"},
+    {"s": "M", "teks": "*Follow untuk|tahu lebih lagi|tentang *AI!"} ] }
+ ]
+}
