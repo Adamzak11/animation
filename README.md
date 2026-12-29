@@ -22,10 +22,16 @@
 
 Aliran kerjanya: semak fakta → naskah → babak → **storyboard untuk kelulusan** → suara ElevenLabs (Shahrul) → bunyi → render → semak → caption. Masa setiap babak ikut suara secara automatik; muzik sedia ada boleh diguna semula tanpa kredit.
 
+## Buat video soal jawab baharu
+```
+/soal-jawab <topik>
+```
+
+Sotong Claude bertanya, Mamat menjawab. Aliran kerjanya: semak fakta → dialog → **storyboard untuk kelulusan** → dua suara ElevenLabs (Aisyah dan Shahrul) → bunyi → render 60 fps → semak → caption. Selepas ayat diubah, hanya bingkai yang berubah dirender semula.
+
 ## Buat kartun MamatKilat baharu
 ```
 /kartun-kilat <topik>
-/soal-jawab <topik>
 ```
 
 Aliran kerjanya: semak fakta → dialog → babak dan kad → **storyboard untuk kelulusan** → render → semak → caption. Suara dan kesan bunyi percuma; muzik sedia ada boleh diguna semula.
