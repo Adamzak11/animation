@@ -1,0 +1,15 @@
+{
+ "muzik": {"fail": "muzik-teknologi.mp3", "potong": "auto", "perlahan": [], "kuat": 0},
+ "desir": {},
+ "kesan": [
+  ["satu@tulis", "pop", -5, 480],
+  ["satu@tulis+0.2", "ketik", -13, 10, 16],
+  ["satu@siap", "loceng", -9],
+  ["dua@guna", "pop", -6, 420],
+  ["dua@guna+0.4", "padam", -7],
+  ["dua@habis", "jatuh", -1],
+  ["dua@esok+0.1", "hidup", -5],
+  ["dua@semula", "loceng", -10],
+  ["follow@follow", "pop", -4, 480]
+ ]
+}
